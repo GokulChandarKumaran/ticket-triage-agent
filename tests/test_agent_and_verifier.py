@@ -20,7 +20,7 @@ def test_model_recovers_from_rejected_p1_and_note_verifies(tickets, out_dir):
         reply(tool_use("lookup_customer", {"customer_id": "C-317"})),
         reply(tool_use("propose_priority_and_task", {**task, "evidence_ids": ["C-317"]})),
         reply(tool_use("submit_next_action_note", {
-            "ticket_id": "T-1005", "action": "task_proposed", "priority": "P1",
+            "ticket_id": "T-1005", "action": "task_proposed", "category": "outage", "priority": "P1", "team": "auth", "confidence": 0.9, "confidence_reason": "clear case",
             "note": "Enterprise SSO outage for ~1,100 users (C-317, 2h SLA). Proposed P1 task TASK-0001 for auth.",
             "draft_reply": "", "evidence_ids": ["C-317", "TASK-0001"]})),
     ])
@@ -62,7 +62,7 @@ def test_tool_failure_then_escalation_verifies(tickets, out_dir):
     client = ScriptedClient([
         reply(tool_use("search_faq", {"query": "reset password"})),
         reply(tool_use("submit_next_action_note", {
-            "ticket_id": "T-1001", "action": "escalate_human", "priority": "none",
+            "ticket_id": "T-1001", "action": "escalate_human", "category": "how_to", "priority": "P4", "team": "support", "confidence": 0.9, "confidence_reason": "clear case",
             "note": "Password-reset question, but FAQ search was unavailable (timeout), so no answer was verified. "
                     "Please have support reply manually or rerun once search recovers.",
             "draft_reply": "", "evidence_ids": []})),
@@ -79,7 +79,7 @@ def test_faq_answer_with_unreturned_faq_id_is_rejected(tickets, out_dir):
     """The tool layer refuses an id the model never saw, so a hallucinated citation cannot be recorded."""
     client = ScriptedClient([
         reply(tool_use("submit_next_action_note", {
-            "ticket_id": "T-1007", "action": "faq_answer", "priority": "none",
+            "ticket_id": "T-1007", "action": "faq_answer", "category": "how_to", "priority": "P4", "team": "support", "confidence": 0.9, "confidence_reason": "clear case",
             "note": "Answered from FAQ F-02.", "draft_reply": "See Billing > Invoices.",
             "evidence_ids": ["F-02"]})),
         reply(text("ok")), reply(text("ok")),
@@ -96,7 +96,7 @@ def test_verifier_catches_side_effect_claim_and_priority_mismatch(tickets, out_d
             "ticket_id": "T-1006", "priority": "P3", "title": "Possible double charge", "owner_team": "billing",
             "impact_summary": "one Free-plan user", "rationale": "billing dispute", "evidence_ids": ["C-422"]})),
         reply(tool_use("submit_next_action_note", {
-            "ticket_id": "T-1006", "action": "task_proposed", "priority": "P4",
+            "ticket_id": "T-1006", "action": "task_proposed", "category": "billing", "priority": "P4", "team": "billing", "confidence": 0.9, "confidence_reason": "clear case",
             "note": "We have refunded the customer and closed it.", "draft_reply": "",
             "evidence_ids": ["C-422", "TASK-0001"]})),
     ])
@@ -126,7 +126,7 @@ def test_live_ticket_file_is_never_written(tickets, out_dir):
                                                 "missing_fields": ["device_os", "app_version", "file_details"],
                                                 "question": "Which device and app version, and what file were you uploading?"})),
         reply(tool_use("submit_next_action_note", {
-            "ticket_id": "T-1008", "action": "needs_info", "priority": "none",
+            "ticket_id": "T-1008", "action": "needs_info", "category": "unclear", "priority": "P3", "team": "support", "confidence": 0.9, "confidence_reason": "clear case",
             "note": "Crash report lacks device, version and file details. Draft D-0001 asks for them.",
             "draft_reply": "", "evidence_ids": ["D-0001"]})),
     ])

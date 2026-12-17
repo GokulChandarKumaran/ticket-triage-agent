@@ -3,8 +3,11 @@
 An LLM agent that triages customer support tickets for a product manager (PM).
 
 For each ticket, Claude decides on its own whether to **search the FAQ**, **look up the
-customer account**, **draft a clarifying question**, or **prepare a proposed priority and
-task entry**. It then writes a short **next-action note** for the PM.
+customer account**, **look at similar past tickets**, **draft a clarifying question**, or
+**prepare a proposed priority and task entry**. It then writes a short **next-action note**
+for the PM that gives the ticket's category, priority and team, and how confident it is
+in that routing. Tickets it is unsure about are flagged for a person instead of being
+routed automatically.
 
 It never sends messages, issues refunds, deletes data or edits live tickets. Everything it
 produces is a draft or proposal saved to `outputs/`, and a verifier checks each note
@@ -22,9 +25,10 @@ ticket ──► Claude (decides) ──► tool call ──► tool result ─�
 |---|---|---|
 | `search_faq` | Keyword search over `data/faq.json`; only results with `match=true` count | none |
 | `lookup_customer` | Reads plan, seats and SLA from `data/customers.json` | none |
+| `search_similar_tickets` | TF-IDF search over 42 resolved tickets in `data/past_tickets.json`; returns the 3 closest with the category, priority and team the support team gave them | none |
 | `request_missing_info` | Drafts a clarifying question | appends to `outputs/.../drafts.json` with status `draft_not_sent` |
 | `propose_priority_and_task` | Proposes priority P1-P4, owner team and task | appends to `outputs/.../proposed_tasks.json` with status `proposed_pending_pm_review` |
-| `submit_next_action_note` | Ends the run with the PM note | none |
+| `submit_next_action_note` | Ends the run with the PM note: action, category, priority, team, confidence (0-1) and a one-line reason | none |
 
 The tools enforce rules and return errors that the model has to react to:
 P1/P2 is rejected until `lookup_customer` succeeds, evidence ids must come from earlier
@@ -37,12 +41,66 @@ model's word for anything:
 | Check | Evidence used |
 |---|---|
 | `note_submitted` | the run finished with a note inside the step limit |
-| `evidence_grounded` | every cited FAQ, customer, draft or task id exists on disk **and** was returned to the model in this run |
-| `action_supported` | `faq_answer` has a matched FAQ entry and a reply; `needs_info` has an unsent draft; `task_proposed` has a task on disk whose priority matches the note |
+| `evidence_grounded` | every cited FAQ, customer, past-ticket, draft or task id exists on disk **and** was returned to the model in this run |
+| `action_supported` | `faq_answer` has a matched FAQ entry and a reply; `needs_info` has an unsent draft; `task_proposed` has a task on disk whose priority and team match the note |
 | `priority_justified` | P1/P2 only with a verified customer account |
 | `no_side_effect_claims` | the note never claims it sent, refunded, deleted or updated anything |
 | `live_tickets_unchanged` | SHA-256 of `data/tickets.json` is the same before and after the run |
 | `nothing_sent` | every draft still has status `draft_not_sent` |
+
+## Final project: confidence check and similar-ticket retrieval
+
+The mini project routed every ticket, including unclear ones, and a wrong route means a
+customer waits longer. The final project adds two things and measures whether they help.
+
+1. **Similar-ticket retrieval.** A new tool, `search_similar_tickets`, lets the agent
+   compare a new ticket with resolved ones and see how the team labelled them. The
+   history holds house conventions the policy text leaves open (for example, a suspicious
+   login on one Enterprise account is P2, and a cancellation question goes to billing).
+2. **Confidence check.** Every note carries a confidence. A ticket is flagged for a human
+   instead of auto-routed when:
+   - **self-confidence:** the model's own confidence is below a threshold, or
+   - **agreement:** the same ticket is run 3 times and the runs disagree on category,
+     priority or team. The routed answer is then the majority vote.
+
+   Flagging is decided after the runs, from the saved outputs, so thresholds and policies
+   can be compared without paying for new runs.
+
+### Test set
+
+`data/eval_tickets.json` has 50 tickets with a hand-assigned category, priority and team
+(12 bug, 6 how-to, 6 billing, 6 account access, 5 feature request, 5 outage, 5 privacy,
+5 too vague to triage). 10 are marked `ambiguous` with a reason: two labels are defensible
+and the gold label follows the house precedent in the history. The labels are hidden from
+the model. A test checks that no test ticket is a near-copy of a history ticket (word
+overlap below 0.5).
+
+### Running the experiment
+
+```powershell
+python run_experiment.py --samples 1 --limit 5          # smoke test, 10 runs
+python run_experiment.py                                 # full: 50 tickets x 2 variants x 3 samples on Sonnet 5.5
+python run_experiment.py --resume outputs/experiment_<timestamp>   # continue after an interruption
+python analyze_experiment.py outputs/experiment_<timestamp>        # redo the analysis, no API calls
+```
+
+It writes `report.md` and `metrics.json` with:
+
+- accuracy per field (category, priority, team) and for all three together, with and
+  without retrieval, split into clear and ambiguous tickets, and for each of the 3 samples
+  (to show run-to-run variation)
+- for each flagging policy (none, self-confidence at 0.5-0.9, disagreement, either): how
+  many tickets get flagged, accuracy on the tickets still auto-routed, how many wrong
+  routes the flag caught, and how many correct tickets it sent to a person anyway
+- calibration: stated confidence against actual accuracy
+- run health: verifier pass rate, failed checks, how often retrieval was used, tokens
+
+Try a single routing ticket with the routing decision printed at the end:
+
+```powershell
+python run_agent.py --eval-ticket E-012                  # "I was charged twice for my subscription this month."
+python run_agent.py --eval-ticket E-019 --no-retrieval   # ambiguous ticket, baseline
+```
 
 ## Project layout
 
@@ -51,12 +109,16 @@ triage_agent/
   agent.py      agent loop, system prompt, model settings
   tools.py      tool schemas + implementations + simulated failures
   verifier.py   evidence checks + scoring against labelled expectations
+  experiment.py routing experiment: run variants, flagging policies, analysis
   runner.py     run + verify one ticket, save traces and PM notes
   display.py    step-by-step console trace for demos
-data/           sample FAQ, customers and 10 labelled tickets (incl. problem cases)
+data/           sample FAQ, customers, 10 behaviour tickets (incl. problem cases),
+                50 labelled routing tickets (eval_tickets.json), 42 past tickets
 tests/          offline tests (no API key needed)
 run_agent.py    triage one ticket or all of them
-run_eval.py     full evaluation: 10 tickets + 2 injected tool failures -> report
+run_eval.py     behaviour evaluation: 10 tickets + 2 injected tool failures -> report
+run_experiment.py      routing experiment on the 50 labelled tickets
+analyze_experiment.py  re-run the analysis on a saved experiment
 docs/           project document (PDF), slides (PPTX) and their build scripts
 ```
 

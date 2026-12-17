@@ -48,7 +48,8 @@ def print_event(e: dict) -> None:
         print(_c(f"  [step {e['step']}] FALLBACK MODEL USED: {_short(e['detail'], 200)}", "red"))
     elif t == "final_note":
         n = e["note"]
-        print(_c(f"  FINAL NOTE  action={n['action']}  priority={n['priority']}  evidence={n['evidence_ids']}", "green"))
+        print(_c(f"  FINAL NOTE  action={n['action']}  category={n['category']}  priority={n['priority']}  "
+                 f"team={n['team']}  confidence={n['confidence']}  evidence={n['evidence_ids']}", "green"))
         print(_wrap(n["note"]))
 
 

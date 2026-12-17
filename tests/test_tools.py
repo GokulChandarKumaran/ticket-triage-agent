@@ -84,7 +84,7 @@ def test_simulated_tool_outage(tickets, out_dir):
 def test_note_cannot_claim_unbacked_action(tickets, out_dir):
     ctx = ctx_for(tickets["T-1003"], out_dir)
     res, err = execute_tool(ctx, "submit_next_action_note", {
-        "ticket_id": "T-1003", "action": "needs_info", "priority": "none",
+        "ticket_id": "T-1003", "action": "needs_info", "category": "unclear", "priority": "P3", "team": "support", "confidence": 0.9, "confidence_reason": "clear case",
         "note": "Asked customer for details.", "draft_reply": "", "evidence_ids": []})
     assert err and "no clarifying-question draft" in res
     assert ctx.final_note is None

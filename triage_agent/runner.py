@@ -30,12 +30,14 @@ def make_client():
 
 
 def triage_and_verify(ticket: dict, client, out_dir: Path, fail_tools=(), verbose: bool = True,
-                      label: str | None = None) -> dict:
+                      label: str | None = None, use_retrieval: bool = True) -> dict:
     before = file_sha256()
     result, ctx = run_ticket(ticket, client, out_dir, fail_tools=set(fail_tools),
-                             on_event=print_event if verbose else None)
+                             on_event=print_event if verbose else None, use_retrieval=use_retrieval)
     checks = verify(result, ctx, before)
-    expected = score_against_expected(result.final_note, ticket["expected"]) if "expected" in ticket else None
+    # sample tickets carry expected actions; eval tickets carry routing labels instead
+    has_actions = "actions" in ticket.get("expected", {})
+    expected = score_against_expected(result.final_note, ticket["expected"]) if has_actions else None
     if verbose:
         print_checks(checks)
         if expected:
@@ -53,6 +55,7 @@ def triage_and_verify(ticket: dict, client, out_dir: Path, fail_tools=(), verbos
         "verified": all(c.passed for c in checks),
         "checks": [c.__dict__ for c in checks],
         "expected_check": expected.__dict__ if expected else None,
+        "routing_expected": None if has_actions else ticket.get("expected"),
         "usage": result.usage,
         "served_by": result.served_by,
     }
