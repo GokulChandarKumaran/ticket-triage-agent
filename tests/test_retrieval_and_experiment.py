@@ -151,3 +151,14 @@ def test_analysis_counts_flags_and_caught_errors(out_dir):
     assert conf7["flagged"] == 2 and conf7["errors_caught"] == 1 and conf7["correct_but_flagged"] == 1
     assert conf7["routed_accuracy"] == 0.5  # B slips through: confident and wrong
     assert dis["flagged"] == 1 and dis["errors_caught"] == 1 and dis["routed_errors"] == 1
+
+
+def test_api_error_run_is_not_saved_so_resume_retries_it(out_dir):
+    class Boom:
+        beta = type("B", (), {"messages": type("M", (), {"create": staticmethod(
+            lambda **kw: (_ for _ in ()).throw(RuntimeError("401 invalid x-api-key")))})()})()
+
+    ticket = load_eval_tickets()[0]
+    r = run_one(ticket, Boom(), out_dir, "retrieval", 1, "m")
+    assert r["status"] == "api_error" and "invalid x-api-key" in r["error"]
+    assert not run_path(out_dir, "retrieval", 1, ticket["ticket_id"]).exists()

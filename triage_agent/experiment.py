@@ -40,7 +40,10 @@ def run_path(root: Path, variant: str, sample: int, ticket_id: str) -> Path:
 
 
 def run_one(ticket: dict, client: Any, root: Path, variant: str, sample: int, model: str) -> dict:
-    """Run one ticket once and save the record. Returns the saved record if it already exists."""
+    """Run one ticket once and save the record. Returns the saved record if it already exists.
+
+    A run that failed at the API (auth, network, rate limit) is not the agent's answer, so it
+    is returned but not saved: --resume retries it instead of scoring it as a wrong route."""
     path = run_path(root, variant, sample, ticket["ticket_id"])
     if path.exists():
         return json.loads(path.read_text(encoding="utf-8"))
@@ -58,8 +61,11 @@ def run_one(ticket: dict, client: Any, root: Path, variant: str, sample: int, mo
         "confidence_reason": note.get("confidence_reason"), "evidence_ids": note.get("evidence_ids", []),
         "tools_used": [e["tool"] for e in result.events if e["type"] == "tool_call"],
         "steps": result.steps, "usage": result.usage, "served_by": result.served_by,
+        "error": next((e["error"] for e in result.events if e["type"] == "api_error"), None),
         "expected": ticket["expected"],
     }
+    if result.status == "api_error":
+        return record
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps({**record, "events": result.events}, indent=2, default=str), encoding="utf-8")
     return record

@@ -36,16 +36,29 @@ def main() -> int:
     jobs = [(t, v, s) for v in args.variants for s in range(1, args.samples + 1) for t in tickets]
     print(f"{len(jobs)} runs ({len(tickets)} tickets x {len(args.variants)} variants x {args.samples} samples) "
           f"on {args.model} -> {root}")
+    api_errors = 0
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         futures = {pool.submit(run_one, t, client, root, v, s, args.model): (t["ticket_id"], v, s) for t, v, s in jobs}
         for i, fut in enumerate(as_completed(futures), 1):
             tid, v, s = futures[fut]
             r = fut.result()
+            if r["status"] == "api_error":
+                api_errors += 1
+                print(f"[{i}/{len(jobs)}] {v:12s} s{s} {tid}: API ERROR (not saved, retried on --resume): {r['error']}")
+                if "AuthenticationError" in (r["error"] or "") or "PermissionDenied" in (r["error"] or ""):
+                    for f in futures:
+                        f.cancel()
+                    print("\nThe API rejected the key, so the remaining runs were cancelled. Check ANTHROPIC_API_KEY "
+                          f"and continue with: python run_experiment.py --resume {root}")
+                    return 1
+                continue
             ok = all(r.get(f) == r["expected"][f] for f in ("category", "priority", "team"))
             print(f"[{i}/{len(jobs)}] {v:12s} s{s} {tid}: {r['status']:9s} "
                   f"{r.get('category')}/{r.get('priority')}/{r.get('team')} conf={r.get('confidence')} "
                   f"{'OK' if ok else 'WRONG'}")
 
+    if api_errors:
+        print(f"\n{api_errors} runs failed at the API and were not saved. Rerun with --resume {root} to fill them in.")
     metrics = analyze(root)
     (root / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     report = report_markdown(metrics)
