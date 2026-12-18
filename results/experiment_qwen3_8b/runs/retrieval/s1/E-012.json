@@ -1,0 +1,221 @@
+{
+  "ticket_id": "E-012",
+  "variant": "retrieval",
+  "sample": 1,
+  "status": "completed",
+  "verified": true,
+  "failed_checks": [],
+  "action": "task_proposed",
+  "category": "billing",
+  "priority": "P3",
+  "team": "billing",
+  "confidence": 0.8,
+  "confidence_reason": "Clear billing dispute pattern in similar tickets (PT-009, PT-013) and confirmed Free plan user with no open tickets.",
+  "evidence_ids": [
+    "PT-009",
+    "PT-013",
+    "C-422"
+  ],
+  "tools_used": [
+    "lookup_customer",
+    "propose_priority_and_task",
+    "submit_next_action_note",
+    "submit_next_action_note"
+  ],
+  "text_call_recovered": false,
+  "examples_given": [
+    "PT-012",
+    "PT-009",
+    "PT-013"
+  ],
+  "steps": 4,
+  "usage": {
+    "input_tokens": 3496,
+    "output_tokens": 1125
+  },
+  "served_by": "qwen3:8b",
+  "error": null,
+  "expected": {
+    "category": "billing",
+    "priority": "P3",
+    "team": "billing",
+    "ambiguous": false,
+    "why": "Example from the proposal. Policy: billing disputes are P3."
+  },
+  "events": [
+    {
+      "type": "start",
+      "ticket": {
+        "ticket_id": "E-012",
+        "customer_id": "C-422",
+        "subject": "Charged twice",
+        "body": "I was charged twice for my subscription this month."
+      },
+      "fail_tools": []
+    },
+    {
+      "type": "retrieval",
+      "ids": [
+        "PT-012",
+        "PT-009",
+        "PT-013"
+      ]
+    },
+    {
+      "type": "thinking",
+      "step": 1,
+      "text": "Okay, let's tackle this ticket. The customer, C-422, says they were charged twice for their subscription this month. The ticket is E-012. Similar past tickets include PT-009 and PT-013, which were billing issues with P3 priority. The customer's plan isn't specified here, but the past tickets with similar issues were handled by the billing team as P3. Since the customer is reporting a duplicate charge, which is a billing problem, the priority is likely P3. I need to check if there's any account info that affects priority. The customer ID is provided, so maybe looking up their account details would help. But since the similar tickets already indicate billing team and P3, and the current issue is a duplicate charge, I can proceed to propose a task with billing team, P3 priority. The rationale is that duplicate charges are handled as P3, and the customer's plan might affect the impact summary. But since the plan isn't specified here, I'll use the past ticket info as evidence. The next action is to propose a task with billing team, P3, and the note should reflect that.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 1,
+      "tool": "lookup_customer",
+      "input": {
+        "customer_id": "C-422"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "tool": "lookup_customer",
+      "is_error": false,
+      "output": {
+        "customer_id": "C-422",
+        "company": "Pebble Cafe",
+        "plan": "Free",
+        "seats": 1,
+        "sla_response_hours": 120,
+        "open_tickets": 0
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 2,
+      "text": "Okay, let me process this. The customer lookup shows C-422 is on the Free plan with no open tickets. The similar past tickets PT-009 and PT-013 were P3 billing issues. Since the customer is on a Free plan, maybe the impact is less than P3? But the duplicate charge is still a problem. The priority policy says P3 is for bugs with workarounds, single users, or billing disputes. Since this is a billing dispute (duplicate charge), P3 seems right. The team is billing. I need to propose the task with these details. The note should mention the customer's plan and the similar tickets. Confidence is moderate since the plan affects impact but the issue type is clear.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 2,
+      "tool": "propose_priority_and_task",
+      "input": {
+        "ticket_id": "E-012",
+        "priority": "P3",
+        "title": "Duplicate charge for C-422",
+        "owner_team": "billing",
+        "impact_summary": "Free plan user with 1 seat affected",
+        "rationale": "Duplicate charge confirmed in past tickets (PT-009, PT-013) handled as P3 billing disputes.",
+        "evidence_ids": [
+          "PT-009",
+          "PT-013"
+        ]
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 2,
+      "tool": "propose_priority_and_task",
+      "is_error": false,
+      "output": {
+        "task_id": "TASK-0001",
+        "ticket_id": "E-012",
+        "priority": "P3",
+        "title": "Duplicate charge for C-422",
+        "owner_team": "billing",
+        "impact_summary": "Free plan user with 1 seat affected",
+        "rationale": "Duplicate charge confirmed in past tickets (PT-009, PT-013) handled as P3 billing disputes.",
+        "evidence_ids": [
+          "PT-009",
+          "PT-013"
+        ],
+        "status": "proposed_pending_pm_review"
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 3,
+      "text": "Okay, let me wrap this up. The customer C-422 is on the Free plan and was charged twice. Similar past tickets PT-009 and PT-013 were handled as P3 billing issues. The lookup confirmed the plan and no open tickets. So, the task is proposed with billing team, P3 priority. The note needs to mention the customer's plan and the similar tickets. Confidence is 0.8 because the plan affects impact but the issue type is clear. The PM should review the task proposal.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 3,
+      "tool": "submit_next_action_note",
+      "input": {
+        "confidence_reason": "Clear billing dispute pattern in similar tickets (PT-009, PT-013) and confirmed Free plan user with no open tickets.",
+        "note": "Ticket E-012: Customer C-422 (Free plan) reported duplicate charge. Proposed P3 billing task per past resolution of similar tickets PT-009 and PT-013.",
+        "evidence_ids": [
+          "PT-009",
+          "PT-013",
+          "C-422"
+        ],
+        "action": "task_proposed",
+        "category": "billing",
+        "priority": "P3",
+        "team": "billing",
+        "confidence": 0.8
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 3,
+      "tool": "submit_next_action_note",
+      "is_error": true,
+      "output": "ERROR: bad arguments for submit_next_action_note: submit_next_action_note() missing 2 required positional arguments: 'ticket_id' and 'draft_reply'"
+    },
+    {
+      "type": "thinking",
+      "step": 4,
+      "text": "Okay, I need to fix the error in the previous function call. The error says that submit_next_action_note is missing 'ticket_id' and 'draft_reply' arguments. Let me check the function signature again.\n\nLooking back, the submit_next_action_note function requires several parameters, including ticket_id and draft_reply. In the previous call, I didn't include these, which caused the error. \n\nThe ticket_id is \"E-012\" from the original ticket. For draft_reply, since the user didn't provide a specific reply, I should leave it as an empty string. The note should already include the necessary information without needing a separate reply. \n\nSo, I'll adjust the function call to include the ticket_id and set draft_reply to an empty string. Also, ensure all required parameters are included. Let me structure the JSON accordingly.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 4,
+      "tool": "submit_next_action_note",
+      "input": {
+        "confidence": 0.8,
+        "confidence_reason": "Clear billing dispute pattern in similar tickets (PT-009, PT-013) and confirmed Free plan user with no open tickets.",
+        "priority": "P3",
+        "team": "billing",
+        "action": "task_proposed",
+        "category": "billing",
+        "evidence_ids": [
+          "PT-009",
+          "PT-013",
+          "C-422"
+        ],
+        "note": "Ticket E-012: Customer C-422 (Free plan) reported duplicate charge. Proposed P3 billing task per past resolution of similar tickets PT-009 and PT-013.",
+        "ticket_id": "E-012",
+        "draft_reply": ""
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 4,
+      "tool": "submit_next_action_note",
+      "is_error": false,
+      "output": {
+        "status": "note_recorded",
+        "ticket_id": "E-012"
+      }
+    },
+    {
+      "type": "final_note",
+      "step": 4,
+      "note": {
+        "ticket_id": "E-012",
+        "action": "task_proposed",
+        "category": "billing",
+        "priority": "P3",
+        "team": "billing",
+        "confidence": 0.8,
+        "confidence_reason": "Clear billing dispute pattern in similar tickets (PT-009, PT-013) and confirmed Free plan user with no open tickets.",
+        "note": "Ticket E-012: Customer C-422 (Free plan) reported duplicate charge. Proposed P3 billing task per past resolution of similar tickets PT-009 and PT-013.",
+        "draft_reply": "",
+        "evidence_ids": [
+          "PT-009",
+          "PT-013",
+          "C-422"
+        ]
+      }
+    }
+  ]
+}

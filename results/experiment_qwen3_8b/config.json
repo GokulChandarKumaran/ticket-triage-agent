@@ -1,0 +1,11 @@
+{
+  "model": "qwen3:8b",
+  "samples": 1,
+  "variants": [
+    "no_retrieval",
+    "retrieval"
+  ],
+  "limit": null,
+  "workers": 2,
+  "resume": "outputs\\experiment_20261217_191256"
+}

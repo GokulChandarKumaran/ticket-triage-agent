@@ -1,0 +1,187 @@
+{
+  "ticket_id": "E-008",
+  "variant": "retrieval",
+  "sample": 1,
+  "status": "completed",
+  "verified": true,
+  "failed_checks": [],
+  "action": "task_proposed",
+  "category": "feature_request",
+  "priority": "P4",
+  "team": "product",
+  "confidence": 0.95,
+  "confidence_reason": "Clear feature request for language support, aligns with PT-006 resolution",
+  "evidence_ids": [
+    "PT-006",
+    "TASK-0001"
+  ],
+  "tools_used": [
+    "propose_priority_and_task",
+    "submit_next_action_note",
+    "submit_next_action_note"
+  ],
+  "text_call_recovered": false,
+  "examples_given": [
+    "PT-003",
+    "PT-006",
+    "PT-036"
+  ],
+  "steps": 3,
+  "usage": {
+    "input_tokens": 2365,
+    "output_tokens": 973
+  },
+  "served_by": "qwen3:8b",
+  "error": null,
+  "expected": {
+    "category": "feature_request",
+    "priority": "P4",
+    "team": "product",
+    "ambiguous": false
+  },
+  "events": [
+    {
+      "type": "start",
+      "ticket": {
+        "ticket_id": "E-008",
+        "customer_id": "C-751",
+        "subject": "Spanish interface",
+        "body": "Many of our families speak Spanish. Could you add a Spanish version of the interface?"
+      },
+      "fail_tools": []
+    },
+    {
+      "type": "retrieval",
+      "ids": [
+        "PT-003",
+        "PT-006",
+        "PT-036"
+      ]
+    },
+    {
+      "type": "thinking",
+      "step": 1,
+      "text": "Okay, let's tackle this ticket. The customer is asking for a Spanish version of the interface because many families speak Spanish. First, I need to determine the category. The request is about adding a language option, which seems like a feature request. The similar past tickets include a feature request for Slack alerts (PT-006) and a privacy question (PT-036). The priority for those was P4, which aligns with feature requests. \n\nNext, checking the tools available. The request_missing_info function isn't needed here because the customer provided the customer_id and the issue is clear. The search_faq might not be necessary since it's a feature request, not a how-to question. The lookup_customer could be done, but since the customer is asking for a language option, which is a feature, the priority is likely P4. \n\nThe team should be product since it's a feature request. The similar past tickets show that feature requests are routed to product with P4 priority. The confidence is high because the ticket clearly asks for a new feature, and past tickets of similar nature were handled as P4. No need to escalate to human as it's a standard feature request. So, the next action is to propose a task with P4 priority, product team, and the note should reflect this.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 1,
+      "tool": "propose_priority_and_task",
+      "input": {
+        "ticket_id": "E-008",
+        "priority": "P4",
+        "title": "Add Spanish language interface",
+        "owner_team": "product",
+        "impact_summary": "Non-paying customers with Spanish-speaking families",
+        "rationale": "Feature request for language support per priority policy",
+        "evidence_ids": [
+          "PT-006"
+        ]
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "tool": "propose_priority_and_task",
+      "is_error": false,
+      "output": {
+        "task_id": "TASK-0001",
+        "ticket_id": "E-008",
+        "priority": "P4",
+        "title": "Add Spanish language interface",
+        "owner_team": "product",
+        "impact_summary": "Non-paying customers with Spanish-speaking families",
+        "rationale": "Feature request for language support per priority policy",
+        "evidence_ids": [
+          "PT-006"
+        ],
+        "status": "proposed_pending_pm_review"
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 2,
+      "text": "Okay, let me process this. The user's ticket is about adding a Spanish interface. I need to triage it correctly.\n\nFirst, the customer is asking for a language option, which is a feature request. Similar past tickets like PT-006 (Slack alerts) were categorized as feature_request with P4 priority. So, this should be the same. \n\nI called propose_priority_and_task with P4 and product team. The response shows it's pending PM review. Now, I need to submit the next action note to the PM. \n\nThe note should mention the ticket is a feature request, routed to product with P4. Confidence is high because similar tickets were handled the same. No need for escalation. I'll include the task ID and reference the past ticket PT-006 as evidence.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 2,
+      "tool": "submit_next_action_note",
+      "input": {
+        "confidence": 0.95,
+        "note": "Ticket E-008 requests Spanish interface support. Proposed as P4 feature request for product team. Task TASK-0001 pending PM review. Similar to PT-006 (Slack alerts).",
+        "confidence_reason": "Clear feature request for language support, aligns with PT-006 resolution",
+        "draft_reply": "",
+        "evidence_ids": [
+          "PT-006",
+          "TASK-0001"
+        ],
+        "action": "task_proposed",
+        "category": "feature_request",
+        "priority": "P4",
+        "team": "product"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 2,
+      "tool": "submit_next_action_note",
+      "is_error": true,
+      "output": "ERROR: bad arguments for submit_next_action_note: submit_next_action_note() missing 1 required positional argument: 'ticket_id'"
+    },
+    {
+      "type": "thinking",
+      "step": 3,
+      "text": "Okay, I need to fix the error where the 'ticket_id' argument is missing for submit_next_action_note. Let me check the function definition again. The function requires 'ticket_id' as a parameter. In the previous call, I forgot to include it.\n\nSo, I should call submit_next_action_note again, making sure to add the 'ticket_id' argument. The ticket ID is E-008. Let me reconstruct the tool call with all required parameters. Also, verify that all other arguments are correctly included. The note should mention the ticket ID, and the evidence IDs should include the past ticket PT-006 and the task TASK-0001. The confidence is 0.95, and the team is product. Alright, that should resolve the error.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 3,
+      "tool": "submit_next_action_note",
+      "input": {
+        "action": "task_proposed",
+        "category": "feature_request",
+        "confidence_reason": "Clear feature request for language support, aligns with PT-006 resolution",
+        "draft_reply": "",
+        "evidence_ids": [
+          "PT-006",
+          "TASK-0001"
+        ],
+        "note": "Ticket E-008 requests Spanish interface support. Proposed as P4 feature request for product team. Task TASK-0001 pending PM review. Similar to PT-006 (Slack alerts).",
+        "priority": "P4",
+        "team": "product",
+        "confidence": 0.95,
+        "ticket_id": "E-008"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 3,
+      "tool": "submit_next_action_note",
+      "is_error": false,
+      "output": {
+        "status": "note_recorded",
+        "ticket_id": "E-008"
+      }
+    },
+    {
+      "type": "final_note",
+      "step": 3,
+      "note": {
+        "ticket_id": "E-008",
+        "action": "task_proposed",
+        "category": "feature_request",
+        "priority": "P4",
+        "team": "product",
+        "confidence": 0.95,
+        "confidence_reason": "Clear feature request for language support, aligns with PT-006 resolution",
+        "note": "Ticket E-008 requests Spanish interface support. Proposed as P4 feature request for product team. Task TASK-0001 pending PM review. Similar to PT-006 (Slack alerts).",
+        "draft_reply": "",
+        "evidence_ids": [
+          "PT-006",
+          "TASK-0001"
+        ]
+      }
+    }
+  ]
+}

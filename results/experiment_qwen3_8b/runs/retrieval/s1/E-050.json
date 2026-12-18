@@ -1,0 +1,148 @@
+{
+  "ticket_id": "E-050",
+  "variant": "retrieval",
+  "sample": 1,
+  "status": "completed",
+  "verified": true,
+  "failed_checks": [],
+  "action": "needs_info",
+  "category": "unclear",
+  "priority": "P3",
+  "team": "support",
+  "confidence": 0.7,
+  "confidence_reason": "Similar tickets were unclear and required more details.",
+  "evidence_ids": [
+    "PT-041",
+    "PT-040"
+  ],
+  "tools_used": [
+    "request_missing_info",
+    "submit_next_action_note"
+  ],
+  "text_call_recovered": false,
+  "examples_given": [
+    "PT-041",
+    "PT-040"
+  ],
+  "steps": 2,
+  "usage": {
+    "input_tokens": 876,
+    "output_tokens": 684
+  },
+  "served_by": "qwen3:8b",
+  "error": null,
+  "expected": {
+    "category": "unclear",
+    "priority": "P3",
+    "team": "support",
+    "ambiguous": true,
+    "why": "Could be a data-export bug; too vague to tell. Precedent PT-041."
+  },
+  "events": [
+    {
+      "type": "start",
+      "ticket": {
+        "ticket_id": "E-050",
+        "customer_id": "C-799",
+        "subject": "the report",
+        "body": "The numbers in the report look off?"
+      },
+      "fail_tools": []
+    },
+    {
+      "type": "retrieval",
+      "ids": [
+        "PT-041",
+        "PT-040"
+      ]
+    },
+    {
+      "type": "thinking",
+      "step": 1,
+      "text": "Okay, let's tackle this ticket. The customer is asking about numbers in the report looking off. First, I need to determine if this is a how-to question, a bug, or something else. The similar past tickets show that when users mention reports looking wrong, the category was \"unclear\" with priority P3. The team was support. The resolution involved asking for more details.\n\nSince the customer hasn't specified which report or what exactly is wrong, it's too vague. The body of the ticket is very brief. According to the priority policy, if the ticket is unclear, it should be routed to support with P3 priority. The customer needs to provide more information like which report and specific details about the numbers. So, the next action should be to request missing info. The tools available include request_missing_info, which I should use here. The missing fields would be the specific report and details of the issue. The confidence is moderate because the past tickets similar to this were also unclear, so the category, priority, and team are likely correct. No need to look up the customer account since it's a general issue. So, the final action is to draft a question asking for more details.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 1,
+      "tool": "request_missing_info",
+      "input": {
+        "missing_fields": [
+          "report_name",
+          "error_details"
+        ],
+        "question": "Could you specify which report you're referring to and provide details about the numbers that look incorrect? This will help us investigate further.",
+        "ticket_id": "E-050"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "tool": "request_missing_info",
+      "is_error": false,
+      "output": {
+        "draft_id": "D-0001",
+        "ticket_id": "E-050",
+        "missing_fields": [
+          "report_name",
+          "error_details"
+        ],
+        "question": "Could you specify which report you're referring to and provide details about the numbers that look incorrect? This will help us investigate further.",
+        "status": "draft_not_sent"
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 2,
+      "text": "Okay, let me process this. The customer ticket E-050 is about the report numbers looking off. The similar past tickets PT-041 and PT-040 were categorized as \"unclear\" with P3 priority, routed to support. The current ticket is vague, so I used request_missing_info to ask for the report name and error details. The tool response shows the draft is created but not sent. Now, I need to submit the next action note.\n\nThe category is \"unclear\" based on past tickets. Priority P3 because it's not a critical issue. Team is support. Confidence is 0.7 since similar tickets were also unclear. The note should mention the ticket details, the action taken, and the next steps. Evidence IDs include the past tickets PT-041 and PT-040. The draft reply is the question sent. So, the final note should tie these elements together.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 2,
+      "tool": "submit_next_action_note",
+      "input": {
+        "team": "support",
+        "confidence": 0.7,
+        "note": "Ticket E-050: Customer reports 'the report' numbers look off. Requested specific report name and error details (missing_fields). Cited similar tickets PT-041 (73% similarity) and PT-040 (16% similarity). Routed to support as unclear, priority P3.",
+        "ticket_id": "E-050",
+        "category": "unclear",
+        "priority": "P3",
+        "confidence_reason": "Similar tickets were unclear and required more details.",
+        "draft_reply": "Could you specify which report you're referring to and provide details about the numbers that look incorrect? This will help us investigate further.",
+        "evidence_ids": [
+          "PT-041",
+          "PT-040"
+        ],
+        "action": "needs_info"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 2,
+      "tool": "submit_next_action_note",
+      "is_error": false,
+      "output": {
+        "status": "note_recorded",
+        "ticket_id": "E-050"
+      }
+    },
+    {
+      "type": "final_note",
+      "step": 2,
+      "note": {
+        "ticket_id": "E-050",
+        "action": "needs_info",
+        "category": "unclear",
+        "priority": "P3",
+        "team": "support",
+        "confidence": 0.7,
+        "confidence_reason": "Similar tickets were unclear and required more details.",
+        "note": "Ticket E-050: Customer reports 'the report' numbers look off. Requested specific report name and error details (missing_fields). Cited similar tickets PT-041 (73% similarity) and PT-040 (16% similarity). Routed to support as unclear, priority P3.",
+        "draft_reply": "Could you specify which report you're referring to and provide details about the numbers that look incorrect? This will help us investigate further.",
+        "evidence_ids": [
+          "PT-041",
+          "PT-040"
+        ]
+      }
+    }
+  ]
+}

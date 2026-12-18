@@ -1,0 +1,184 @@
+{
+  "ticket_id": "E-028",
+  "variant": "retrieval",
+  "sample": 1,
+  "status": "completed",
+  "verified": true,
+  "failed_checks": [],
+  "action": "task_proposed",
+  "category": "outage",
+  "priority": "P1",
+  "team": "platform",
+  "confidence": 0.95,
+  "confidence_reason": "Matches PT-022 pattern: paying account outage blocking all users",
+  "evidence_ids": [
+    "PT-022",
+    "C-799"
+  ],
+  "tools_used": [
+    "lookup_customer",
+    "propose_priority_and_task",
+    "submit_next_action_note"
+  ],
+  "text_call_recovered": false,
+  "examples_given": [
+    "PT-022",
+    "PT-026",
+    "PT-007"
+  ],
+  "steps": 3,
+  "usage": {
+    "input_tokens": 3045,
+    "output_tokens": 1191
+  },
+  "served_by": "qwen3:8b",
+  "error": null,
+  "expected": {
+    "category": "outage",
+    "priority": "P1",
+    "team": "platform",
+    "ambiguous": true,
+    "why": "Starter plan; P1 by policy (whole paying account blocked), precedent PT-022."
+  },
+  "events": [
+    {
+      "type": "start",
+      "ticket": {
+        "ticket_id": "E-028",
+        "customer_id": "C-799",
+        "subject": "Down for the whole team",
+        "body": "The app won't load for me or any of my five teammates."
+      },
+      "fail_tools": []
+    },
+    {
+      "type": "retrieval",
+      "ids": [
+        "PT-022",
+        "PT-026",
+        "PT-007"
+      ]
+    },
+    {
+      "type": "thinking",
+      "step": 1,
+      "text": "Okay, let's tackle this ticket. The customer says the app won't load for them and their five teammates. So that's a total of six users. The similar past tickets show that PT-022 was an outage with a Starter plan, affecting four users, categorized as P1 under platform. PT-026 was a mobile app bug affecting one user, P3. PT-007 is a feature request, P4.\n\nFirst, I need to determine if this is an outage or a bug. The customer mentions the entire team can't access the app, which sounds like a service-wide issue. The similar ticket PT-022 was also an outage affecting multiple users. But wait, PT-022 was a regional incident. The current ticket doesn't specify if it's regional, but the customer says \"the whole team,\" which might imply a broader issue.\n\nNext, check the customer's plan. The similar tickets had Starter and Business plans. The current customer's plan isn't mentioned here. Wait, the ticket data includes customer_id \"C-799\" but not the plan. So I need to look up the customer's account to check their plan and SLA. That's important for priority. If they're on a paying account, especially Enterprise, the priority might be higher. But the similar PT-022 was Starter, which is a paying plan but not Enterprise.\n\nSince the customer has five teammates, maybe they're on a team plan. But without looking up the customer, I can't confirm. The priority policy says P1 is for outages blocking most users of a paying account. So if this is an outage affecting multiple users, even if not Enterprise, it might be P1. However, the similar PT-022 was P1 because it was a paying account. So I should check the customer's plan.\n\nSo, the next step is to look up the customer's account using lookup_customer with customer_id C-799. That will tell me their plan, SLA, and if it's a paying account. If they're on a paying plan with SLA, it's more critical. If it's an Enterprise account, priority might be higher. But the similar tickets show that even Starter plans can be P1 for outages.\n\nOnce I have the plan, I can determine the priority. If it's an outage affecting multiple users, P1 or P2. If it's a bug, maybe P3. But the customer says the app won't load, which is more indicative of an outage. So the team would be platform. \n\nBut I need to confirm the customer's plan first. So the action is to call lookup_customer with C-799. Then, based on the result, decide the priority. If the customer is on a paying plan, it's P1. Otherwise, maybe P2 or P3. However, the similar PT-022 was P1 for a Starter plan, so even non-Enterprise accounts can be P1 if the outage affects many users.\n\nSo the next step is to look up the customer's account to check their plan and SLA. Then, proceed accordingly. If the lookup is successful, then propose the priority and team as platform, P1 if it's a paying account with multiple affected users.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 1,
+      "tool": "lookup_customer",
+      "input": {
+        "customer_id": "C-799"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "tool": "lookup_customer",
+      "is_error": false,
+      "output": {
+        "customer_id": "C-799",
+        "company": "Nimbus Games",
+        "plan": "Starter",
+        "seats": 6,
+        "sla_response_hours": 48,
+        "open_tickets": 0
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 2,
+      "text": "Okay, let's process this. The customer is on a Starter plan with 6 seats, which is a paying account. The issue is the app not loading for all six users. Similar past tickets show that outages affecting multiple users (like PT-022) are P1 under the platform team. Since this is a Starter plan, which is a paying account, and the outage affects all users, it fits P1. The team is platform because it's a service outage. The confidence is high because the similar ticket PT-022 had the same scenario. So the next action is to propose P1, platform team, and confirm the outage.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 2,
+      "tool": "propose_priority_and_task",
+      "input": {
+        "ticket_id": "E-028",
+        "priority": "P1",
+        "title": "App outage affecting Nimbus Games team",
+        "owner_team": "platform",
+        "impact_summary": "All 6 Starter plan users blocked",
+        "rationale": "P1: Paying account outage blocking all users",
+        "evidence_ids": [
+          "PT-022"
+        ]
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 2,
+      "tool": "propose_priority_and_task",
+      "is_error": false,
+      "output": {
+        "task_id": "TASK-0001",
+        "ticket_id": "E-028",
+        "priority": "P1",
+        "title": "App outage affecting Nimbus Games team",
+        "owner_team": "platform",
+        "impact_summary": "All 6 Starter plan users blocked",
+        "rationale": "P1: Paying account outage blocking all users",
+        "evidence_ids": [
+          "PT-022"
+        ],
+        "status": "proposed_pending_pm_review"
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 3,
+      "text": "Okay, let me wrap this up. The customer has a Starter plan with 6 users, all affected by the app outage. Similar past tickets show that such cases are P1 under the platform team. I called lookup_customer to confirm the plan and seats, which supported the P1 priority. Now, I need to submit the next action note to the PM. The note should mention the ticket details, the proposed P1 priority, the platform team, and the evidence from PT-022. Confidence is high because the scenario matches the past ticket. No need for more actions since the task is proposed.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 3,
+      "tool": "submit_next_action_note",
+      "input": {
+        "team": "platform",
+        "confidence_reason": "Matches PT-022 pattern: paying account outage blocking all users",
+        "evidence_ids": [
+          "PT-022",
+          "C-799"
+        ],
+        "action": "task_proposed",
+        "category": "outage",
+        "priority": "P1",
+        "confidence": 0.95,
+        "draft_reply": "",
+        "note": "Ticket E-028: App outage affecting Nimbus Games' 6 users. Proposed P1 priority for platform team. Evidence: PT-022 (Starter plan outage).",
+        "ticket_id": "E-028"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 3,
+      "tool": "submit_next_action_note",
+      "is_error": false,
+      "output": {
+        "status": "note_recorded",
+        "ticket_id": "E-028"
+      }
+    },
+    {
+      "type": "final_note",
+      "step": 3,
+      "note": {
+        "ticket_id": "E-028",
+        "action": "task_proposed",
+        "category": "outage",
+        "priority": "P1",
+        "team": "platform",
+        "confidence": 0.95,
+        "confidence_reason": "Matches PT-022 pattern: paying account outage blocking all users",
+        "note": "Ticket E-028: App outage affecting Nimbus Games' 6 users. Proposed P1 priority for platform team. Evidence: PT-022 (Starter plan outage).",
+        "draft_reply": "",
+        "evidence_ids": [
+          "PT-022",
+          "C-799"
+        ]
+      }
+    }
+  ]
+}

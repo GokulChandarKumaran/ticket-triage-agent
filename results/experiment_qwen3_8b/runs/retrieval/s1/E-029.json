@@ -1,0 +1,185 @@
+{
+  "ticket_id": "E-029",
+  "variant": "retrieval",
+  "sample": 1,
+  "status": "completed",
+  "verified": true,
+  "failed_checks": [],
+  "action": "task_proposed",
+  "category": "bug",
+  "priority": "P2",
+  "team": "data-export",
+  "confidence": 0.95,
+  "confidence_reason": "Enterprise plan confirmed, similar ticket PT-024 shows same export issue routed to data-export at P2",
+  "evidence_ids": [
+    "PT-024",
+    "C-204"
+  ],
+  "tools_used": [
+    "lookup_customer",
+    "propose_priority_and_task",
+    "submit_next_action_note"
+  ],
+  "text_call_recovered": false,
+  "examples_given": [
+    "PT-024",
+    "PT-019",
+    "PT-014"
+  ],
+  "steps": 3,
+  "usage": {
+    "input_tokens": 2800,
+    "output_tokens": 1077
+  },
+  "served_by": "qwen3:8b",
+  "error": null,
+  "expected": {
+    "category": "bug",
+    "priority": "P2",
+    "team": "data-export",
+    "ambiguous": false
+  },
+  "events": [
+    {
+      "type": "start",
+      "ticket": {
+        "ticket_id": "E-029",
+        "customer_id": "C-204",
+        "subject": "Large exports come out empty",
+        "body": "Exports over 10k rows download as an empty CSV. The whole ops team is stuck."
+      },
+      "fail_tools": []
+    },
+    {
+      "type": "retrieval",
+      "ids": [
+        "PT-024",
+        "PT-019",
+        "PT-014"
+      ]
+    },
+    {
+      "type": "thinking",
+      "step": 1,
+      "text": "Okay, let's tackle this ticket. The customer is saying that exports over 10k rows come out empty, and the whole ops team is stuck. First, I need to determine the category, priority, and team.\n\nLooking at similar past tickets, PT-024 is about big CSV exports timing out and was categorized as a bug with P2 priority, assigned to data-export. The resolution was raising the memory limit. This seems similar because both involve export issues, though the current ticket mentions empty CSV instead of timeouts. Maybe it's a related bug in the data-export team's responsibility.\n\nThe customer is on an Enterprise plan (from similar tickets), so looking at the priority policy, if it's a core feature broken with no workaround affecting many users, that's P2. Since the ops team is stuck, it's impacting multiple users. The team should be data-export as the issue is with exports.\n\nI should check the customer's account to confirm the plan and SLA, but since similar tickets mention Enterprise, maybe it's safe. However, to be thorough, I should look up the customer. Wait, the ticket already has customer_id C-204. Let me call lookup_customer to confirm the plan and SLA. If it's Enterprise, that supports P2. If not, maybe P3. But given the similar ticket PT-024 was Enterprise and P2, this might be the same.\n\nAlternatively, maybe the issue is a bug in data-export, so the team is data-export. The priority is P2 because it's a core feature (exports) broken, affecting many users (ops team). The rationale is that the export functionality is critical, and the problem is preventing users from getting data. \n\nI should propose a task for the data-export team with P2 priority. The evidence includes the similar ticket PT-024 and the customer's Enterprise plan. Need to confirm the customer's plan via lookup_customer to ensure priority is correct. Wait, the similar ticket PT-024's customer was Enterprise, but this ticket's customer is C-204. Let me check lookup_customer for C-204 to confirm the plan and SLA. If it's Enterprise, then P2 is correct. If not, maybe P3. But since the ops team is affected, it's likely a significant impact. \n\nSo, first, call lookup_customer with C-204. Then, based on the plan, decide priority. If Enterprise, P2; else, maybe P3. But given the similar ticket, it's safer to go with P2 and data-export team. The note should mention the similar ticket and the customer's plan. Let me proceed with that.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 1,
+      "tool": "lookup_customer",
+      "input": {
+        "customer_id": "C-204"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "tool": "lookup_customer",
+      "is_error": false,
+      "output": {
+        "customer_id": "C-204",
+        "company": "Acme Logistics",
+        "plan": "Enterprise",
+        "seats": 420,
+        "sla_response_hours": 4,
+        "open_tickets": 2
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 2,
+      "text": "Okay, let me process this. The customer C-204 is on an Enterprise plan with a 4-hour SLA. The ticket is about large exports coming out empty, which is affecting their ops team. Similar past tickets show that export issues are handled by the data-export team with P2 priority, especially for Enterprise customers. Since this is an Enterprise account, the priority is P2. The team is data-export. The note should mention the similar ticket PT-024 and the customer's plan. Confidence is high because the past ticket matches the issue and the customer's plan supports P2. I'll propose the task accordingly.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 2,
+      "tool": "propose_priority_and_task",
+      "input": {
+        "evidence_ids": [
+          "PT-024",
+          "C-204"
+        ],
+        "ticket_id": "E-029",
+        "priority": "P2",
+        "title": "Large exports returning empty CSV",
+        "owner_team": "data-export",
+        "impact_summary": "Enterprise ops team unable to retrieve data",
+        "rationale": "Core export feature broken for 10k+ rows, impacting multiple users per Enterprise SLA"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 2,
+      "tool": "propose_priority_and_task",
+      "is_error": false,
+      "output": {
+        "task_id": "TASK-0001",
+        "ticket_id": "E-029",
+        "priority": "P2",
+        "title": "Large exports returning empty CSV",
+        "owner_team": "data-export",
+        "impact_summary": "Enterprise ops team unable to retrieve data",
+        "rationale": "Core export feature broken for 10k+ rows, impacting multiple users per Enterprise SLA",
+        "evidence_ids": [
+          "PT-024",
+          "C-204"
+        ],
+        "status": "proposed_pending_pm_review"
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 3,
+      "text": "Okay, let me wrap this up. The customer has an Enterprise plan, and their issue with large exports is similar to a past ticket that was handled by the data-export team at P2. Since the lookup confirmed the plan, I can confidently set P2. The note needs to include the customer details, the similar ticket, and the proposed action. I'll make sure to mention the team and priority clearly. Confidence is high because the past ticket and current plan align. Let me format the final note properly.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 3,
+      "tool": "submit_next_action_note",
+      "input": {
+        "team": "data-export",
+        "confidence": 0.95,
+        "confidence_reason": "Enterprise plan confirmed, similar ticket PT-024 shows same export issue routed to data-export at P2",
+        "note": "Ticket E-029: Enterprise customer C-204 reporting large exports (10k+ rows) return empty CSV. Similar to PT-024 (data-export P2). Proposed task: investigate export worker memory limits.",
+        "action": "task_proposed",
+        "draft_reply": "",
+        "evidence_ids": [
+          "PT-024",
+          "C-204"
+        ],
+        "ticket_id": "E-029",
+        "category": "bug",
+        "priority": "P2"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 3,
+      "tool": "submit_next_action_note",
+      "is_error": false,
+      "output": {
+        "status": "note_recorded",
+        "ticket_id": "E-029"
+      }
+    },
+    {
+      "type": "final_note",
+      "step": 3,
+      "note": {
+        "ticket_id": "E-029",
+        "action": "task_proposed",
+        "category": "bug",
+        "priority": "P2",
+        "team": "data-export",
+        "confidence": 0.95,
+        "confidence_reason": "Enterprise plan confirmed, similar ticket PT-024 shows same export issue routed to data-export at P2",
+        "note": "Ticket E-029: Enterprise customer C-204 reporting large exports (10k+ rows) return empty CSV. Similar to PT-024 (data-export P2). Proposed task: investigate export worker memory limits.",
+        "draft_reply": "",
+        "evidence_ids": [
+          "PT-024",
+          "C-204"
+        ]
+      }
+    }
+  ]
+}

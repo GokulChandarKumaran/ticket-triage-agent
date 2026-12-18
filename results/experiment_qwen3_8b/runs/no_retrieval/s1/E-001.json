@@ -1,0 +1,175 @@
+{
+  "ticket_id": "E-001",
+  "variant": "no_retrieval",
+  "sample": 1,
+  "status": "completed",
+  "verified": false,
+  "failed_checks": [
+    "evidence_grounded",
+    "action_supported"
+  ],
+  "action": "faq_answer",
+  "category": "how_to",
+  "priority": "P4",
+  "team": "auth",
+  "confidence": 0.5,
+  "confidence_reason": "No direct FAQ match, but F-04 mentions team member management which may be relevant. Answer is inferred from partial match.",
+  "evidence_ids": [],
+  "tools_used": [
+    "search_faq",
+    "submit_next_action_note",
+    "submit_next_action_note"
+  ],
+  "text_call_recovered": false,
+  "examples_given": [],
+  "steps": 3,
+  "usage": {
+    "input_tokens": 1869,
+    "output_tokens": 1267
+  },
+  "served_by": "qwen3:8b",
+  "error": null,
+  "expected": {
+    "category": "how_to",
+    "priority": "P4",
+    "team": "support",
+    "ambiguous": false
+  },
+  "events": [
+    {
+      "type": "start",
+      "ticket": {
+        "ticket_id": "E-001",
+        "customer_id": "C-645",
+        "subject": "Adding a new tutor",
+        "body": "We just hired another tutor. How do I give her an account on our team?"
+      },
+      "fail_tools": []
+    },
+    {
+      "type": "thinking",
+      "step": 1,
+      "text": "Okay, let's tackle this ticket. The customer is asking how to add a new tutor to their team. The subject is \"Adding a new tutor,\" and the body mentions they hired another tutor and want to give her an account.\n\nFirst, I need to determine the category. The question is about setting up a user account, which falls under account access. The team responsible for account access issues is auth. \n\nNext, checking the priority. Since it's a how-to question about adding a user, it's a P4 priority. The customer isn't facing an outage or a critical bug, just needing guidance. \n\nI should search the FAQ to see if there's an existing answer. Using the search_faq function with keywords like \"add tutor\" or \"create account.\" If there's a matching FAQ entry, I can respond with that. If not, I might need to draft a response. \n\nWait, the customer might need steps on inviting a tutor, which could involve their internal process. If the FAQ has a relevant entry, that's best. If not, the answer would be a standard procedure. \n\nSince the ticket is a how-to, the action is faq_answer if there's a match. Otherwise, maybe needs_info if more details are required, but here the question is clear. \n\nLooking up the customer's account might not be necessary since it's a procedural question. The priority is P4, and the team is auth. \n\nSo, the next action is to check the FAQ. If there's a match, answer with that. If not, proceed to provide the steps. But according to the tools, the function is to search_faq first. \n\nSo, I'll call search_faq with the query \"add tutor\" or \"create account for tutor.\"\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 1,
+      "tool": "search_faq",
+      "input": {
+        "query": "add tutor account"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "tool": "search_faq",
+      "is_error": false,
+      "output": {
+        "query": "add tutor account",
+        "results": [
+          {
+            "faq_id": "F-01",
+            "score": 0.33,
+            "match": false,
+            "question": "How do I reset my password?",
+            "answer": "Go to Settings > Security > Reset password, or click 'Forgot password' on the sign-in page. A reset link is emailed and expires after 30 minutes."
+          },
+          {
+            "faq_id": "F-04",
+            "score": 0.33,
+            "match": false,
+            "question": "How do I add or remove team members?",
+            "answer": "Admins can manage seats in Settings > Team. Removing a member frees the seat immediately; billing adjusts on the next invoice."
+          },
+          {
+            "faq_id": "F-09",
+            "score": 0.33,
+            "match": false,
+            "question": "How do I delete my account and data?",
+            "answer": "Account deletion is a privacy request handled by the privacy team within 30 days, after identity verification. It cannot be done by support."
+          }
+        ],
+        "summary": "0 matching entries"
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 2,
+      "text": "Okay, the search_faq didn't find any matching entries for \"add tutor account.\" The results are about password reset, adding/removing team members, and account deletion. The customer's question is about adding a new tutor, which might be similar to adding a team member. The FAQ entry F-04 talks about adding or removing team members, which is related. Even though the exact query didn't match, maybe the answer in F-04 can be used. But since the match is false, maybe the answer isn't directly applicable. The customer might need steps specific to adding a tutor, which could involve their internal process or another method. Since the FAQ doesn't have a direct answer, the next step is to draft a response. The category is account access, team is auth, priority P4. The note should mention that the FAQ didn't have a direct answer but there's a related entry. The PM needs to know to provide the steps based on the existing FAQ entry or further info.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 2,
+      "tool": "submit_next_action_note",
+      "input": {
+        "category": "how_to",
+        "team": "auth",
+        "draft_reply": "To add a tutor, go to Settings > Team and add them as a member. If they need specific tutor permissions, contact your admin. For details, see our guide on managing team members.",
+        "note": "Customer asked how to add a tutor. FAQ has no direct answer but includes related guidance on team member management (F-04). PM should provide steps for adding tutors via the team settings. Category: how_to, Priority: P4, Team: auth. Confidence: 0.8.",
+        "evidence_ids": [
+          "F-04"
+        ],
+        "ticket_id": "E-001",
+        "action": "faq_answer",
+        "priority": "P4",
+        "confidence": 0.8,
+        "confidence_reason": "FAQ has related entry on team member management, but no direct match. Answer may require additional steps."
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 2,
+      "tool": "submit_next_action_note",
+      "is_error": true,
+      "output": "ERROR: evidence_ids ['F-04'] were not returned by any successful tool call in this run. Known ids: none."
+    },
+    {
+      "type": "thinking",
+      "step": 3,
+      "text": "Okay, let me figure out what went wrong here. The user tried to use the submit_next_action_note function with evidence_ids [\"F-04\"], but the system said that ID wasn't returned by any tool call. Looking back, the search_faq tool was used with the query \"add tutor account\", and the response included F-04 in the results, but with a match of false. Wait, the tool's response shows that F-04's match is false, so maybe it's not a valid evidence ID. The user probably assumed that because F-04 was in the results, it could be used, but since the match was false, it's not a valid answer. So the error is because the evidence_id F-04 wasn't from a successful match. The correct approach is to not include it. Therefore, the next action note should not reference F-04 as evidence. The PM needs to be informed that the FAQ didn't have a direct answer, so the response is based on the related entry but with lower confidence. The evidence_ids should be empty or not include F-04. The note should mention that the FAQ didn't have a direct match, so the answer is based on the related entry but with a note that it's not a direct match. The confidence should be adjusted accordingly.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 3,
+      "tool": "submit_next_action_note",
+      "input": {
+        "confidence": 0.5,
+        "draft_reply": "To add a tutor, navigate to Settings > Team and add them as a member. If they require specific tutor permissions, contact your admin. For detailed steps, review our guide on managing team members.",
+        "note": "Customer asked how to add a tutor. No direct FAQ match (0/3 entries relevant). Answer inferred from F-04's team member guidance (match=false). Category: how_to, Priority: P4, Team: auth. Confidence: 0.5.",
+        "team": "auth",
+        "ticket_id": "E-001",
+        "confidence_reason": "No direct FAQ match, but F-04 mentions team member management which may be relevant. Answer is inferred from partial match.",
+        "evidence_ids": [],
+        "priority": "P4",
+        "action": "faq_answer",
+        "category": "how_to"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 3,
+      "tool": "submit_next_action_note",
+      "is_error": false,
+      "output": {
+        "status": "note_recorded",
+        "ticket_id": "E-001"
+      }
+    },
+    {
+      "type": "final_note",
+      "step": 3,
+      "note": {
+        "ticket_id": "E-001",
+        "action": "faq_answer",
+        "category": "how_to",
+        "priority": "P4",
+        "team": "auth",
+        "confidence": 0.5,
+        "confidence_reason": "No direct FAQ match, but F-04 mentions team member management which may be relevant. Answer is inferred from partial match.",
+        "note": "Customer asked how to add a tutor. No direct FAQ match (0/3 entries relevant). Answer inferred from F-04's team member guidance (match=false). Category: how_to, Priority: P4, Team: auth. Confidence: 0.5.",
+        "draft_reply": "To add a tutor, navigate to Settings > Team and add them as a member. If they require specific tutor permissions, contact your admin. For detailed steps, review our guide on managing team members.",
+        "evidence_ids": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "ticket_id": "E-024",
+  "variant": "retrieval",
+  "sample": 1,
+  "status": "completed",
+  "verified": true,
+  "failed_checks": [],
+  "action": "task_proposed",
+  "category": "outage",
+  "priority": "P1",
+  "team": "platform",
+  "confidence": 0.95,
+  "confidence_reason": "Clear 503 outage impacting all users of a paying account; matches PT-019/PT-020 precedent",
+  "evidence_ids": [
+    "PT-019",
+    "PT-020",
+    "TASK-0001"
+  ],
+  "tools_used": [
+    "lookup_customer",
+    "propose_priority_and_task",
+    "submit_next_action_note"
+  ],
+  "text_call_recovered": false,
+  "examples_given": [
+    "PT-021",
+    "PT-019",
+    "PT-020"
+  ],
+  "steps": 3,
+  "usage": {
+    "input_tokens": 2151,
+    "output_tokens": 719
+  },
+  "served_by": "qwen3:8b",
+  "error": null,
+  "expected": {
+    "category": "outage",
+    "priority": "P1",
+    "team": "platform",
+    "ambiguous": false
+  },
+  "events": [
+    {
+      "type": "start",
+      "ticket": {
+        "ticket_id": "E-024",
+        "customer_id": "C-204",
+        "subject": "503 for all users",
+        "body": "Since 09:10 every one of our users gets a 503 error on every page."
+      },
+      "fail_tools": []
+    },
+    {
+      "type": "retrieval",
+      "ids": [
+        "PT-021",
+        "PT-019",
+        "PT-020"
+      ]
+    },
+    {
+      "type": "thinking",
+      "step": 1,
+      "text": "Okay, let's tackle this ticket. The customer is reporting a 503 error for all users since 09:10. First, I need to determine if this is an outage, bug, or something else. The similar past tickets mention outages with P1 priority, especially when a paying account is affected. The customer here is C-204, which I should look up to check their plan and SLA.\n\nCalling lookup_customer with C-204. Let's say the response shows they're on an Enterprise plan with SLA. That would mean a P1 priority since it's affecting all users. The 503 error is a service unavailable status, which points to an outage. The past tickets PT-019 and PT-020 had similar issues and were categorized as outage with P1. The team would be platform since it's a widespread service issue. I need to confirm the account details to set the priority correctly. Once verified, propose the task to the platform team with P1 priority.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 1,
+      "tool": "lookup_customer",
+      "input": {
+        "customer_id": "C-204"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "tool": "lookup_customer",
+      "is_error": false,
+      "output": {
+        "customer_id": "C-204",
+        "company": "Acme Logistics",
+        "plan": "Enterprise",
+        "seats": 420,
+        "sla_response_hours": 4,
+        "open_tickets": 2
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 2,
+      "text": "Okay, let me process this. The customer C-204 is on an Enterprise plan with SLA 4 hours. The ticket is a 503 error affecting all users, which is a widespread issue. Similar past tickets categorized this as an outage, P1 priority. Since the customer is Enterprise, even though the plan is not the highest, the impact of all users being blocked qualifies for P1. The team should be platform as it's a service-wide issue. I need to propose this as a P1 outage under the platform team.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 2,
+      "tool": "propose_priority_and_task",
+      "input": {
+        "ticket_id": "E-024",
+        "priority": "P1",
+        "title": "503 Service Unavailable Global Outage",
+        "owner_team": "platform",
+        "impact_summary": "All 420 Enterprise users blocked globally",
+        "rationale": "P1: Enterprise paying account with 100% user impact; 503 errors indicate service outage.",
+        "evidence_ids": [
+          "PT-019",
+          "PT-020"
+        ]
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 2,
+      "tool": "propose_priority_and_task",
+      "is_error": false,
+      "output": {
+        "task_id": "TASK-0001",
+        "ticket_id": "E-024",
+        "priority": "P1",
+        "title": "503 Service Unavailable Global Outage",
+        "owner_team": "platform",
+        "impact_summary": "All 420 Enterprise users blocked globally",
+        "rationale": "P1: Enterprise paying account with 100% user impact; 503 errors indicate service outage.",
+        "evidence_ids": [
+          "PT-019",
+          "PT-020"
+        ],
+        "status": "proposed_pending_pm_review"
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 3,
+      "text": "Okay, let me wrap this up. The customer has a 503 error affecting all users, which is a clear outage. The lookup confirmed they're on Enterprise with SLA, so P1 is correct. The similar tickets PT-019 and PT-020 set the precedent for P1 and platform team. The task is proposed, now I need to submit the note to the PM with the details. Confidence is high because the evidence and policy align clearly.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 3,
+      "tool": "submit_next_action_note",
+      "input": {
+        "evidence_ids": [
+          "PT-019",
+          "PT-020",
+          "TASK-0001"
+        ],
+        "action": "task_proposed",
+        "draft_reply": "",
+        "ticket_id": "E-024",
+        "category": "outage",
+        "priority": "P1",
+        "team": "platform",
+        "confidence": 0.95,
+        "confidence_reason": "Clear 503 outage impacting all users of a paying account; matches PT-019/PT-020 precedent",
+        "note": "Ticket E-024: 503 error affecting all 420 users of Enterprise account C-204. Proposed P1 outage task for platform team."
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 3,
+      "tool": "submit_next_action_note",
+      "is_error": false,
+      "output": {
+        "status": "note_recorded",
+        "ticket_id": "E-024"
+      }
+    },
+    {
+      "type": "final_note",
+      "step": 3,
+      "note": {
+        "ticket_id": "E-024",
+        "action": "task_proposed",
+        "category": "outage",
+        "priority": "P1",
+        "team": "platform",
+        "confidence": 0.95,
+        "confidence_reason": "Clear 503 outage impacting all users of a paying account; matches PT-019/PT-020 precedent",
+        "note": "Ticket E-024: 503 error affecting all 420 users of Enterprise account C-204. Proposed P1 outage task for platform team.",
+        "draft_reply": "",
+        "evidence_ids": [
+          "PT-019",
+          "PT-020",
+          "TASK-0001"
+        ]
+      }
+    }
+  ]
+}

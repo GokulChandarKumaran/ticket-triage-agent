@@ -1,0 +1,128 @@
+{
+  "ticket_id": "E-006",
+  "variant": "retrieval",
+  "sample": 1,
+  "status": "completed",
+  "verified": true,
+  "failed_checks": [],
+  "action": "faq_answer",
+  "category": "how_to",
+  "priority": "P4",
+  "team": "support",
+  "confidence": 1.0,
+  "confidence_reason": "FAQ directly answers status page location.",
+  "evidence_ids": [
+    "F-11"
+  ],
+  "tools_used": [
+    "search_faq"
+  ],
+  "text_call_recovered": true,
+  "examples_given": [
+    "PT-020",
+    "PT-019",
+    "PT-017"
+  ],
+  "steps": 2,
+  "usage": {
+    "input_tokens": 1153,
+    "output_tokens": 520
+  },
+  "served_by": "qwen3:8b",
+  "error": null,
+  "expected": {
+    "category": "how_to",
+    "priority": "P4",
+    "team": "support",
+    "ambiguous": false
+  },
+  "events": [
+    {
+      "type": "start",
+      "ticket": {
+        "ticket_id": "E-006",
+        "customer_id": "C-733",
+        "subject": "Status page",
+        "body": "Is there a page where I can check if you're having problems?"
+      },
+      "fail_tools": []
+    },
+    {
+      "type": "retrieval",
+      "ids": [
+        "PT-020",
+        "PT-019",
+        "PT-017"
+      ]
+    },
+    {
+      "type": "thinking",
+      "step": 1,
+      "text": "Okay, let's tackle this ticket. The customer is asking if there's a status page to check if there are issues. The similar past tickets include outage reports, which were categorized as P1 under the platform team. But this current ticket isn't about an outage; it's about the existence of a status page. The customer isn't reporting a problem but is asking for a way to check service status.\n\nLooking at the priority policy, P1 is for outages blocking most users, which doesn't apply here. The customer might be seeking a feature or information. Since there's no mention of a bug or outage, the category might be 'how_to' or 'unclear'. The FAQ should be checked if there's a status page mentioned. If the FAQ answers it, then 'faq_answer' is the action. If not, maybe a clarifying question is needed. But the similar tickets don't have a status page query, so maybe the category is 'how_to' and the team is support. However, the customer isn't reporting an issue but asking for a page. The priority would be P4 as it's a feature request or question. The team would be support. The confidence is medium since it's a straightforward question but not covered in past tickets. Need to check the FAQ first.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 1,
+      "tool": "search_faq",
+      "input": {
+        "query": "status page"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "tool": "search_faq",
+      "is_error": false,
+      "output": {
+        "query": "status page",
+        "results": [
+          {
+            "faq_id": "F-11",
+            "score": 0.5,
+            "match": true,
+            "question": "Where can I check service status?",
+            "answer": "Live service status and incident history are published at status.example-app.com."
+          }
+        ],
+        "summary": "1 matching entries"
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 2,
+      "text": "Okay, the customer asked if there's a status page to check if there are issues. I called the search_faq function with \"status page\" and got a match in FAQ entry F-11. The answer directs them to status.example-app.com. Since the FAQ provides a clear answer, the next action is to inform the customer of the status page location. The category is how_to, priority P4, team support. Confidence is high because the FAQ directly answers the query. No need for further steps.\n"
+    },
+    {
+      "type": "text",
+      "step": 2,
+      "text": "submit_next_action_note\n{\"ticket_id\": \"E-006\", \"action\": \"faq_answer\", \"category\": \"how_to\", \"priority\": \"P4\", \"team\": \"support\", \"confidence\": 1.0, \"confidence_reason\": \"FAQ directly answers status page location.\", \"draft_reply\": \"Yes, check status.example-app.com for live service status and incident history.\", \"note\": \"Customer asked about status page; FAQ F-11 provides URL. Route to support for P4 how-to.\", \"evidence_ids\": [\"F-11\"]}"
+    },
+    {
+      "type": "text_call_recovered",
+      "step": 2,
+      "is_error": false,
+      "output": {
+        "status": "note_recorded",
+        "ticket_id": "E-006"
+      }
+    },
+    {
+      "type": "final_note",
+      "step": 2,
+      "note": {
+        "ticket_id": "E-006",
+        "action": "faq_answer",
+        "category": "how_to",
+        "priority": "P4",
+        "team": "support",
+        "confidence": 1.0,
+        "confidence_reason": "FAQ directly answers status page location.",
+        "note": "Customer asked about status page; FAQ F-11 provides URL. Route to support for P4 how-to.",
+        "draft_reply": "Yes, check status.example-app.com for live service status and incident history.",
+        "evidence_ids": [
+          "F-11"
+        ]
+      }
+    }
+  ]
+}

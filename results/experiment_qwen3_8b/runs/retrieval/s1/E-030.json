@@ -1,0 +1,180 @@
+{
+  "ticket_id": "E-030",
+  "variant": "retrieval",
+  "sample": 1,
+  "status": "completed",
+  "verified": true,
+  "failed_checks": [],
+  "action": "task_proposed",
+  "category": "bug",
+  "priority": "P3",
+  "team": "data-export",
+  "confidence": 0.8,
+  "confidence_reason": "Clear bug report with workaround, non-critical for Business plan",
+  "evidence_ids": [
+    "C-538"
+  ],
+  "tools_used": [
+    "lookup_customer",
+    "propose_priority_and_task",
+    "submit_next_action_note"
+  ],
+  "text_call_recovered": false,
+  "examples_given": [
+    "PT-041",
+    "PT-005",
+    "PT-007"
+  ],
+  "steps": 3,
+  "usage": {
+    "input_tokens": 2854,
+    "output_tokens": 1150
+  },
+  "served_by": "qwen3:8b",
+  "error": null,
+  "expected": {
+    "category": "bug",
+    "priority": "P3",
+    "team": "data-export",
+    "ambiguous": false
+  },
+  "events": [
+    {
+      "type": "start",
+      "ticket": {
+        "ticket_id": "E-030",
+        "customer_id": "C-538",
+        "subject": "PDF export cuts last column",
+        "body": "PDF exports cut off the last column. Switching to landscape works for now."
+      },
+      "fail_tools": []
+    },
+    {
+      "type": "retrieval",
+      "ids": [
+        "PT-041",
+        "PT-005",
+        "PT-007"
+      ]
+    },
+    {
+      "type": "thinking",
+      "step": 1,
+      "text": "Okay, let's tackle this ticket. The customer is saying that PDF exports are cutting off the last column and switching to landscape helps for now. First, I need to figure out what category this falls into. The subject is about an export issue, which might be a bug or a feature request. But the body mentions a workaround (landscape mode), which suggests it's a bug.\n\nLooking at the similar past tickets, PT-041 and PT-005 are in the 'unclear' and 'how_to' categories, but they didn't match the current issue. PT-007 is a feature request, which isn't the same. So maybe there's no direct precedent here.\n\nNext, I should check if this is a known issue in the FAQ. Using the search_faq function with keywords like \"PDF export\" and \"column cut off\" might find relevant entries. If there's a match, I can resolve it via FAQ. If not, proceed to the next steps.\n\nSince the customer provided a customer_id (C-538), I should look up their account to check their plan and SLA. The customer might be on an Enterprise plan, which affects priority. If they are, and the issue is impacting many users, it could be P2. Otherwise, P3 or P4.\n\nThe issue is about a specific feature (PDF export), so the team would likely be 'data-export' or 'platform'. Since the problem is with the export functionality, 'data-export' seems more accurate. The priority depends on the number of affected users and the plan. If it's an Enterprise customer with significant impact, P2; else, P3.\n\nSince the customer mentioned a workaround (landscape), it's a bug with a temporary fix. So the priority might be P3. But without checking the account, I can't be sure. So, I should look up the customer's account first to determine the plan and SLA, which affects priority. If the account can't be found, proceed with P3 as default.\n\nWait, the customer_id is provided, so I should call lookup_customer to get their details. That will help determine if it's a P1, P2, or lower. If the customer is on an Enterprise plan and the issue affects many users, it's P2. Otherwise, P3.\n\nAfter checking the account, if it's a P2, then route to data-export team. Otherwise, support team for general issues. The note should include the customer's plan and the proposed priority. Also, mention the evidence IDs from the lookup_customer and any relevant past tickets.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 1,
+      "tool": "lookup_customer",
+      "input": {
+        "customer_id": "C-538"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "tool": "lookup_customer",
+      "is_error": false,
+      "output": {
+        "customer_id": "C-538",
+        "company": "Orbit Analytics",
+        "plan": "Business",
+        "seats": 60,
+        "sla_response_hours": 12,
+        "open_tickets": 3
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 2,
+      "text": "Okay, let's see. The customer is Orbit Analytics on a Business plan with 60 seats. Their SLA is 12 hours, and they have three open tickets. The main issue is PDF exports cutting off the last column, and they mention switching to landscape works as a workaround.\n\nFirst, I need to determine the category. Since it's about an export issue, it might be a bug. The similar past tickets didn't have exact matches, but PT-007 was a feature request, which isn't the same. The customer's problem seems to be a specific bug in the export functionality. \n\nLooking at the priority policy, since it's a Business plan, which is not Enterprise, and the customer has three open tickets, but the issue is a single user's problem (assuming), it might be P3. However, the customer mentioned \"PDF exports\" which could affect multiple users. But without knowing the exact impact, the lookup_customer didn't specify affected users. \n\nThe team would likely be 'data-export' since it's about export functionality. The priority is P3 because it's a bug with a workaround, affecting possibly multiple users but not a critical outage. The category is 'bug' as it's a functional issue. \n\nThe note should mention the customer's plan, the proposed priority, team, and rationale. Confidence is moderate since the ticket is a bug but not a critical issue. Evidence IDs include the customer lookup.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 2,
+      "tool": "propose_priority_and_task",
+      "input": {
+        "evidence_ids": [
+          "C-538"
+        ],
+        "ticket_id": "E-030",
+        "priority": "P3",
+        "title": "PDF export truncates last column",
+        "owner_team": "data-export",
+        "impact_summary": "Business plan user reports column truncation in PDF exports",
+        "rationale": "Bug with workaround affecting export functionality"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 2,
+      "tool": "propose_priority_and_task",
+      "is_error": false,
+      "output": {
+        "task_id": "TASK-0001",
+        "ticket_id": "E-030",
+        "priority": "P3",
+        "title": "PDF export truncates last column",
+        "owner_team": "data-export",
+        "impact_summary": "Business plan user reports column truncation in PDF exports",
+        "rationale": "Bug with workaround affecting export functionality",
+        "evidence_ids": [
+          "C-538"
+        ],
+        "status": "proposed_pending_pm_review"
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 3,
+      "text": "Okay, let me wrap this up. The customer has a Business plan, so it's not Enterprise. The issue is a PDF export bug with a workaround, which fits P3. The team is data-export. I need to submit the note with the details. Confidence is 0.8 because it's a clear bug but not a critical issue. Cite the customer lookup as evidence.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 3,
+      "tool": "submit_next_action_note",
+      "input": {
+        "action": "task_proposed",
+        "category": "bug",
+        "team": "data-export",
+        "confidence_reason": "Clear bug report with workaround, non-critical for Business plan",
+        "draft_reply": "",
+        "note": "Ticket E-030: Business plan user reports PDF export truncates last column. Proposed P3 task for data-export team. Evidence: customer C-538.",
+        "evidence_ids": [
+          "C-538"
+        ],
+        "ticket_id": "E-030",
+        "priority": "P3",
+        "confidence": 0.8
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 3,
+      "tool": "submit_next_action_note",
+      "is_error": false,
+      "output": {
+        "status": "note_recorded",
+        "ticket_id": "E-030"
+      }
+    },
+    {
+      "type": "final_note",
+      "step": 3,
+      "note": {
+        "ticket_id": "E-030",
+        "action": "task_proposed",
+        "category": "bug",
+        "priority": "P3",
+        "team": "data-export",
+        "confidence": 0.8,
+        "confidence_reason": "Clear bug report with workaround, non-critical for Business plan",
+        "note": "Ticket E-030: Business plan user reports PDF export truncates last column. Proposed P3 task for data-export team. Evidence: customer C-538.",
+        "draft_reply": "",
+        "evidence_ids": [
+          "C-538"
+        ]
+      }
+    }
+  ]
+}

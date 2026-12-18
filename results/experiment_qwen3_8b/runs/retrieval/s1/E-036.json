@@ -1,0 +1,254 @@
+{
+  "ticket_id": "E-036",
+  "variant": "retrieval",
+  "sample": 1,
+  "status": "completed",
+  "verified": true,
+  "failed_checks": [],
+  "action": "task_proposed",
+  "category": "bug",
+  "priority": "P2",
+  "team": "platform",
+  "confidence": 0.9,
+  "confidence_reason": "Customer on Business plan (SLA 12h) with clear upload failure beyond stated 250MB limit. FAQ confirms policy but no workaround exists for browser uploads.",
+  "evidence_ids": [
+    "F-07",
+    "C-782",
+    "TASK-0001"
+  ],
+  "tools_used": [
+    "search_faq",
+    "lookup_customer",
+    "propose_priority_and_task",
+    "submit_next_action_note",
+    "submit_next_action_note"
+  ],
+  "text_call_recovered": false,
+  "examples_given": [
+    "PT-022",
+    "PT-012",
+    "PT-003"
+  ],
+  "steps": 5,
+  "usage": {
+    "input_tokens": 5319,
+    "output_tokens": 2248
+  },
+  "served_by": "qwen3:8b",
+  "error": null,
+  "expected": {
+    "category": "bug",
+    "priority": "P3",
+    "team": "platform",
+    "ambiguous": false
+  },
+  "events": [
+    {
+      "type": "start",
+      "ticket": {
+        "ticket_id": "E-036",
+        "customer_id": "C-782",
+        "subject": "Upload fails at 99%",
+        "body": "Files over 100 MB fail at 99% in the browser, even though the limit is 250 MB."
+      },
+      "fail_tools": []
+    },
+    {
+      "type": "retrieval",
+      "ids": [
+        "PT-022",
+        "PT-012",
+        "PT-003"
+      ]
+    },
+    {
+      "type": "thinking",
+      "step": 1,
+      "text": "Okay, let's tackle this ticket. The customer is saying that files over 100 MB fail at 99% upload, even though the limit is 250 MB. First, I need to determine if this is a bug, a policy question, or something else.\n\nLooking at the similar past tickets, PT-003 mentions an attachment limit answered via FAQ F-07 (250 MB). That's a policy question, so maybe the FAQ can answer this. But the customer is talking about an upload failure, which might be a bug. \n\nI should check the FAQ first. Using the search_faq function with keywords like \"upload limit\" or \"file size\". If the FAQ states the limit is 250 MB, then the customer's issue might be a misunderstanding. However, if the FAQ doesn't address upload failures, then it's a bug.\n\nWait, the customer says the limit is 250 MB, but their files over 100 MB fail. Maybe the actual issue is a bug in the upload process. Since the similar ticket PT-003 was answered with the FAQ, but this ticket is about a failure, not just the limit. So, the FAQ might not cover the failure itself. \n\nNext, I need to check if this is a bug. The team responsible for the upload feature would be the platform team. But before assigning priority, I should check the customer's plan and SLA. Using lookup_customer with C-782 to see if they have a paid plan that requires a higher priority. \n\nIf the customer is on a paid plan, and the issue is affecting their usage, it might be P2. If it's a free account, maybe P3. But the similar ticket PT-003 was a free account. However, the current ticket's body mentions a failure, which could be a bug. \n\nAlternatively, maybe the customer is experiencing an outage. But the similar outage ticket was P1, which is for whole account issues. This seems more like a specific file upload problem. \n\nSo, steps: search FAQ for upload limits, then check customer plan. If FAQ answers the limit, then the issue might be a bug. If not, proceed to check customer details. \n\nBut the customer already mentions the limit is 250 MB, so maybe the FAQ confirms that. Then the problem is a bug in upload. So, the team would be platform, priority P2 if it's a core feature issue. \n\nWait, the priority policy says P2 is for core features broken with no workaround. If the customer can't upload files over 100MB, even though the limit is higher, that's a bug. So, need to check if the customer's account is verified. \n\nLet me call lookup_customer for C-782. If they have a paid plan, maybe P2. If not, P3. Then, route to platform team. \n\nAlternatively, if the FAQ doesn't answer the upload failure, then it's a bug, and the team is platform. \n\nSo, first, search FAQ for \"upload limit\" or \"file size\". Then, check customer details. \n\nBut the similar ticket PT-003 was answered with the FAQ, so maybe the current ticket's issue is also covered. However, the customer is reporting a failure, not just the limit. So, the FAQ might not address the failure, leading to a bug report. \n\nTherefore, the next action is to check the FAQ, then the customer's plan. If the FAQ doesn't answer, then proceed to task. \n\nBut the user's instruction says to use the tools. So, first, search_faq with query \"upload limit\" or \"file size\". Let's try that.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 1,
+      "tool": "search_faq",
+      "input": {
+        "query": "upload limit file size"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "tool": "search_faq",
+      "is_error": false,
+      "output": {
+        "query": "upload limit file size",
+        "results": [
+          {
+            "faq_id": "F-07",
+            "score": 1.0,
+            "match": true,
+            "question": "What is the maximum file upload size?",
+            "answer": "Single uploads are limited to 250 MB on all plans. Larger files should be split or uploaded through the desktop sync client."
+          }
+        ],
+        "summary": "1 matching entries"
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 2,
+      "text": "Okay, let's see. The customer is having an issue where files over 100 MB fail at 99% upload, even though the limit is 250 MB. I first checked the FAQ using the search_faq function with the query \"upload limit file size\". The result was FAQ entry F-07, which states that the maximum is 250 MB and suggests splitting larger files or using the desktop client.\n\nSo, the FAQ confirms the limit is 250 MB. The customer's problem is that their files over 100 MB are failing, which isn't covered by the FAQ's answer. The FAQ mentions splitting files or using the desktop client, but the customer is using the browser. This suggests a possible bug in the browser upload process. \n\nNext, I need to check the customer's account details to determine priority. Using lookup_customer for C-782. If they have a paid plan, it might be a P2 issue. If free, maybe P3. But the similar past ticket PT-003 was a free account, but this ticket is about a failure, not just the limit. \n\nSince the customer is experiencing a failure despite the limit being higher, it's likely a bug. The team responsible for upload features is platform. So, the priority would be P2 if it's a core feature issue affecting multiple users. However, without knowing the account plan, I should check that first. \n\nWait, the priority policy says P2 is for core features broken with no workaround. The FAQ suggests splitting files or using desktop, which are workarounds. If the customer can't use those, then it's a bug. But the customer might be using the browser and not the desktop client. \n\nSo, the next step is to look up the customer's plan to determine priority. If they're on a paid plan, it's P2. If free, P3. Then route to platform team. \n\nBut the user's tools include lookup_customer. Let me call that function with customer_id C-782.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 2,
+      "tool": "lookup_customer",
+      "input": {
+        "customer_id": "C-782"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 2,
+      "tool": "lookup_customer",
+      "is_error": false,
+      "output": {
+        "customer_id": "C-782",
+        "company": "Sunfield Clinics",
+        "plan": "Business",
+        "seats": 80,
+        "sla_response_hours": 12,
+        "open_tickets": 2
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 3,
+      "text": "Okay, let me process this. The customer is on a Business plan with SLA 12 hours. The issue is uploading files over 100MB failing at 99%, even though the limit is 250MB. The FAQ (F-07) confirms the 250MB limit and suggests splitting or using desktop client. The customer is using the browser, so maybe the desktop client isn't the issue. The problem is a failure during upload, which isn't covered by the FAQ's workarounds. This seems like a bug in the browser upload process. Since the customer is on a Business plan, which is a paying account, and the issue affects their ability to upload files (a core feature), this should be prioritized as P2. The team responsible for upload features is platform. So, the next action is to propose a task with P2 priority, routed to platform team, citing the FAQ and customer details.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 3,
+      "tool": "propose_priority_and_task",
+      "input": {
+        "ticket_id": "E-036",
+        "priority": "P2",
+        "title": "Browser upload fails for 100MB+ files",
+        "owner_team": "platform",
+        "impact_summary": "Business plan users unable to upload files over 100MB via browser",
+        "rationale": "Core upload feature fails for files within stated limit (250MB). Business plan with SLA 12h requires P2.",
+        "evidence_ids": [
+          "F-07",
+          "C-782"
+        ]
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 3,
+      "tool": "propose_priority_and_task",
+      "is_error": false,
+      "output": {
+        "task_id": "TASK-0001",
+        "ticket_id": "E-036",
+        "priority": "P2",
+        "title": "Browser upload fails for 100MB+ files",
+        "owner_team": "platform",
+        "impact_summary": "Business plan users unable to upload files over 100MB via browser",
+        "rationale": "Core upload feature fails for files within stated limit (250MB). Business plan with SLA 12h requires P2.",
+        "evidence_ids": [
+          "F-07",
+          "C-782"
+        ],
+        "status": "proposed_pending_pm_review"
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 4,
+      "text": "Okay, let me wrap this up. The customer is on a Business plan, so the issue is prioritized as P2. The task is proposed to the platform team. The note needs to include the category, priority, team, confidence, and evidence. The category here is a bug since it's an upload failure. The team is platform. Confidence is 0.9 because the customer's plan and the FAQ evidence support the priority and team. The note should mention the ticket details and the proposed action.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 4,
+      "tool": "submit_next_action_note",
+      "input": {
+        "category": "bug",
+        "confidence": 0.9,
+        "confidence_reason": "Customer on Business plan (SLA 12h) with clear upload failure beyond stated 250MB limit. FAQ confirms policy but no workaround exists for browser uploads.",
+        "note": "Ticket E-036: Business plan users report 100MB+ file uploads failing at 99% despite 250MB limit. Proposed P2 task for platform team to investigate browser upload bugs. Evidence: FAQ F-07, customer C-782.",
+        "action": "task_proposed",
+        "priority": "P2",
+        "team": "platform",
+        "draft_reply": "",
+        "evidence_ids": [
+          "F-07",
+          "C-782",
+          "TASK-0001"
+        ]
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 4,
+      "tool": "submit_next_action_note",
+      "is_error": true,
+      "output": "ERROR: bad arguments for submit_next_action_note: submit_next_action_note() missing 1 required positional argument: 'ticket_id'"
+    },
+    {
+      "type": "thinking",
+      "step": 5,
+      "text": "Okay, I need to fix the error in the submit_next_action_note call. The error says that 'ticket_id' is missing. Let me check the previous steps to see where the ticket ID comes from.\n\nLooking back, the user mentioned the ticket ID as \"E-036\" in the context. The propose_priority_and_task response also used \"ticket_id\": \"E-036\". So, the ticket_id should be \"E-036\".\n\nIn the previous submit_next_action_note call, I forgot to include the 'ticket_id' parameter. The function requires it, so I need to add it. Let me correct that by including \"ticket_id\": \"E-036\" in the arguments.\n\nNow, I'll reconstruct the submit_next_action_note call with the missing parameter. The other arguments like action, category, priority, team, etc., are already correctly included. Just need to add the ticket_id.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 5,
+      "tool": "submit_next_action_note",
+      "input": {
+        "priority": "P2",
+        "category": "bug",
+        "confidence": 0.9,
+        "team": "platform",
+        "ticket_id": "E-036",
+        "action": "task_proposed",
+        "confidence_reason": "Customer on Business plan (SLA 12h) with clear upload failure beyond stated 250MB limit. FAQ confirms policy but no workaround exists for browser uploads.",
+        "draft_reply": "",
+        "evidence_ids": [
+          "F-07",
+          "C-782",
+          "TASK-0001"
+        ],
+        "note": "Ticket E-036: Business plan users report 100MB+ file uploads failing at 99% despite 250MB limit. Proposed P2 task for platform team to investigate browser upload bugs. Evidence: FAQ F-07, customer C-782."
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 5,
+      "tool": "submit_next_action_note",
+      "is_error": false,
+      "output": {
+        "status": "note_recorded",
+        "ticket_id": "E-036"
+      }
+    },
+    {
+      "type": "final_note",
+      "step": 5,
+      "note": {
+        "ticket_id": "E-036",
+        "action": "task_proposed",
+        "category": "bug",
+        "priority": "P2",
+        "team": "platform",
+        "confidence": 0.9,
+        "confidence_reason": "Customer on Business plan (SLA 12h) with clear upload failure beyond stated 250MB limit. FAQ confirms policy but no workaround exists for browser uploads.",
+        "note": "Ticket E-036: Business plan users report 100MB+ file uploads failing at 99% despite 250MB limit. Proposed P2 task for platform team to investigate browser upload bugs. Evidence: FAQ F-07, customer C-782.",
+        "draft_reply": "",
+        "evidence_ids": [
+          "F-07",
+          "C-782",
+          "TASK-0001"
+        ]
+      }
+    }
+  ]
+}

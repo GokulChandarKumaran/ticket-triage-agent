@@ -1,0 +1,185 @@
+{
+  "ticket_id": "E-026",
+  "variant": "retrieval",
+  "sample": 1,
+  "status": "completed",
+  "verified": true,
+  "failed_checks": [],
+  "action": "task_proposed",
+  "category": "outage",
+  "priority": "P1",
+  "team": "platform",
+  "confidence": 0.95,
+  "confidence_reason": "Confirmed Business plan with 140 affected users matches P1 criteria",
+  "evidence_ids": [
+    "C-751",
+    "PT-022"
+  ],
+  "tools_used": [
+    "lookup_customer",
+    "propose_priority_and_task",
+    "submit_next_action_note"
+  ],
+  "text_call_recovered": false,
+  "examples_given": [
+    "PT-030",
+    "PT-022",
+    "PT-026"
+  ],
+  "steps": 3,
+  "usage": {
+    "input_tokens": 2775,
+    "output_tokens": 1038
+  },
+  "served_by": "qwen3:8b",
+  "error": null,
+  "expected": {
+    "category": "outage",
+    "priority": "P1",
+    "team": "platform",
+    "ambiguous": false
+  },
+  "events": [
+    {
+      "type": "start",
+      "ticket": {
+        "ticket_id": "E-026",
+        "customer_id": "C-751",
+        "subject": "Dashboard won't load for anyone",
+        "body": "The dashboard just spins forever for all 140 of our staff. Nobody can work."
+      },
+      "fail_tools": []
+    },
+    {
+      "type": "retrieval",
+      "ids": [
+        "PT-030",
+        "PT-022",
+        "PT-026"
+      ]
+    },
+    {
+      "type": "thinking",
+      "step": 1,
+      "text": "Okay, let's tackle this ticket. The customer is saying the dashboard won't load for anyone, and there are 140 staff affected. First, I need to determine if this is an outage or a bug. The similar past tickets include PT-022, which was an outage with a whole paying account blocked, priority P1. The similarity here is 0.22, which isn't very high, but the customer mentions all users are affected. \n\nNext, I should check if the customer's account is a paying one. The similar ticket PT-022 was a Business plan, and the current customer might be similar. I need to look up the customer account using lookup_customer. If the plan is Business or higher, and 140 users are affected, that's a significant impact. \n\nIf the lookup confirms it's a paying account with many users affected, then it's likely a P1 outage. But if it's a smaller plan or the issue is a bug with a workaround, it might be P3. However, the customer says \"spins forever\" which sounds like a loading issue, possibly an outage. \n\nI should also check the FAQ to see if there's any known issue, but the customer's problem seems specific. Since the similar tickets have varying priorities, the key here is the number of affected users. Since 140 staff can't work, it's a major issue. So, I'll look up the customer's account to confirm the plan and SLA, then decide the priority. If it's a paying account, P1 is possible. Otherwise, maybe P2 or P3. \n\nWait, the priority policy says P1 is for outages blocking most users of a paying account. The customer has 140 staff, which is a lot. So, even if it's a bug, if it's affecting all users, it might be P1. But the similar ticket PT-022 was P1 for an outage. So, the next step is to look up the customer's account to check their plan and SLA. Then, based on that, assign the priority. If the plan is Business or higher, P1. Otherwise, maybe P2. \n\nI'll call lookup_customer with the customer_id C-751. Once I get that info, I can determine the priority and team. If it's a paying account, team would be platform for dashboard issues. So, the action would be to propose a task with P1 priority if it's a paying account.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 1,
+      "tool": "lookup_customer",
+      "input": {
+        "customer_id": "C-751"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "tool": "lookup_customer",
+      "is_error": false,
+      "output": {
+        "customer_id": "C-751",
+        "company": "Tidewater Schools",
+        "plan": "Business",
+        "seats": 140,
+        "sla_response_hours": 12,
+        "open_tickets": 1
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 2,
+      "text": "Okay, let me process this. The customer lookup shows C-751 is a Business plan with 140 seats. The issue is the dashboard not loading for all users. Similar past tickets include PT-022 (P1 outage) and PT-030 (P3 bug). Since the dashboard is critical and 140 users are blocked, this fits a P1 outage. The team should be platform. I need to propose a task with P1 priority, confirm the account details, and route to platform. The confidence is high because the plan is Business and the impact is widespread.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 2,
+      "tool": "propose_priority_and_task",
+      "input": {
+        "evidence_ids": [
+          "C-751",
+          "PT-022"
+        ],
+        "ticket_id": "E-026",
+        "priority": "P1",
+        "title": "Dashboard outage affecting 140 users",
+        "owner_team": "platform",
+        "impact_summary": "All 140 Business plan users blocked, critical functionality unavailable",
+        "rationale": "P1: Outage blocking all users of a paying account (Business plan, 140 seats). Confirmed via customer lookup."
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 2,
+      "tool": "propose_priority_and_task",
+      "is_error": false,
+      "output": {
+        "task_id": "TASK-0001",
+        "ticket_id": "E-026",
+        "priority": "P1",
+        "title": "Dashboard outage affecting 140 users",
+        "owner_team": "platform",
+        "impact_summary": "All 140 Business plan users blocked, critical functionality unavailable",
+        "rationale": "P1: Outage blocking all users of a paying account (Business plan, 140 seats). Confirmed via customer lookup.",
+        "evidence_ids": [
+          "C-751",
+          "PT-022"
+        ],
+        "status": "proposed_pending_pm_review"
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 3,
+      "text": "Okay, let me wrap this up. The customer has a Business plan with 140 users affected, so it's a P1 outage. I called the right teams and confirmed the details. Now, I need to submit the next action note to the PM. The note should mention the ticket, the priority, team, and confidence. I'll reference the customer lookup and similar tickets. Confidence is high because the plan and impact are clear. Let me structure the note properly.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 3,
+      "tool": "submit_next_action_note",
+      "input": {
+        "category": "outage",
+        "confidence_reason": "Confirmed Business plan with 140 affected users matches P1 criteria",
+        "note": "Ticket E-026: Dashboard outage affecting 140 Business plan users. Proposed P1 priority for platform team. Confirmed via customer lookup (C-751) and similar ticket PT-022.",
+        "confidence": 0.95,
+        "draft_reply": "",
+        "evidence_ids": [
+          "C-751",
+          "PT-022"
+        ],
+        "priority": "P1",
+        "team": "platform",
+        "ticket_id": "E-026",
+        "action": "task_proposed"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 3,
+      "tool": "submit_next_action_note",
+      "is_error": false,
+      "output": {
+        "status": "note_recorded",
+        "ticket_id": "E-026"
+      }
+    },
+    {
+      "type": "final_note",
+      "step": 3,
+      "note": {
+        "ticket_id": "E-026",
+        "action": "task_proposed",
+        "category": "outage",
+        "priority": "P1",
+        "team": "platform",
+        "confidence": 0.95,
+        "confidence_reason": "Confirmed Business plan with 140 affected users matches P1 criteria",
+        "note": "Ticket E-026: Dashboard outage affecting 140 Business plan users. Proposed P1 priority for platform team. Confirmed via customer lookup (C-751) and similar ticket PT-022.",
+        "draft_reply": "",
+        "evidence_ids": [
+          "C-751",
+          "PT-022"
+        ]
+      }
+    }
+  ]
+}

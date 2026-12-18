@@ -1,0 +1,185 @@
+{
+  "ticket_id": "E-015",
+  "variant": "retrieval",
+  "sample": 1,
+  "status": "completed",
+  "verified": true,
+  "failed_checks": [],
+  "action": "task_proposed",
+  "category": "billing",
+  "priority": "P3",
+  "team": "billing",
+  "confidence": 0.95,
+  "confidence_reason": "Clear billing dispute for paying account with documented past resolutions",
+  "evidence_ids": [
+    "PT-009",
+    "PT-010"
+  ],
+  "tools_used": [
+    "lookup_customer",
+    "propose_priority_and_task",
+    "submit_next_action_note"
+  ],
+  "text_call_recovered": false,
+  "examples_given": [
+    "PT-009",
+    "PT-010",
+    "PT-001"
+  ],
+  "steps": 3,
+  "usage": {
+    "input_tokens": 3256,
+    "output_tokens": 1306
+  },
+  "served_by": "qwen3:8b",
+  "error": null,
+  "expected": {
+    "category": "billing",
+    "priority": "P3",
+    "team": "billing",
+    "ambiguous": false
+  },
+  "events": [
+    {
+      "type": "start",
+      "ticket": {
+        "ticket_id": "E-015",
+        "customer_id": "C-751",
+        "subject": "Card declined warning",
+        "body": "We got an email saying our card was declined and the account may be suspended, but we updated the card last week."
+      },
+      "fail_tools": []
+    },
+    {
+      "type": "retrieval",
+      "ids": [
+        "PT-009",
+        "PT-010",
+        "PT-001"
+      ]
+    },
+    {
+      "type": "thinking",
+      "step": 1,
+      "text": "Okay, let's tackle this ticket. The customer, C-751, is saying their card was declined and they might get suspended, but they updated the card last week. The subject is \"Card declined warning.\"\n\nFirst, I need to figure out the category. The issue is about a payment problem, so that points to billing. The similar past tickets include PT-009 and PT-010, which are also billing-related. The customer is on a Free plan, but the plan info isn't in the current ticket. Wait, the similar tickets have plan details, but the current ticket doesn't. Maybe I should check the customer's account to see their plan and SLA. But the user hasn't provided that yet. \n\nWait, the current ticket's customer_id is C-751. The similar tickets have past_ticket_ids PT-009 and PT-010 with plan Free and Business. But the current ticket's customer might have a different plan. However, the user hasn't provided that info. So maybe I need to look up the customer's account to determine the plan and SLA. But the user hasn't given the customer's plan. Wait, the similar past tickets have plan details, but the current ticket's customer might have a different plan. However, the current ticket doesn't mention the plan. \n\nWait, the current ticket's customer is C-751. Let me check if I can look up their account. The lookup_customer function requires the customer_id. Since the ticket has customer_id \"C-751\", I should call lookup_customer with that ID to get their plan, SLA, etc. That's necessary to determine the priority. \n\nIf the customer is on a Free plan, maybe the priority is P3. But if they're on a higher plan, maybe P2 or P1? Wait, the priority policy says P1 is for outages or security issues affecting most users of a paying account. P2 is for core features broken with no workaround for many users or Enterprise impact. P3 is bugs with workarounds, single user, or billing disputes. P4 is feature requests. \n\nThe customer's issue is about a card decline warning, which is a billing problem. The similar tickets PT-009 and PT-010 are billing issues with P3 priority. The current ticket might be a billing dispute. So the priority could be P3. But to confirm, I need to check if the customer is on a plan that affects SLA. \n\nSo the next step is to look up the customer's account using lookup_customer with customer_id C-751. That will give the plan, SLA, and any existing tickets. Once I have that info, I can determine the priority. \n\nIf the customer is on a Free plan, maybe the priority is P3. If they're on a higher plan, maybe the priority is still P3 unless there's a larger impact. Since the customer mentions their account may be suspended, which is a serious issue, but the similar tickets had P3. \n\nAlternatively, maybe the customer is experiencing a billing issue that's causing a problem, so the priority is P3. \n\nSo, the action is to call lookup_customer for C-751 to get the plan and SLA. Then, based on that, determine the priority. If the customer is on a Free plan, P3. If they're on a higher plan, maybe P2 if the impact is significant. \n\nBut the ticket doesn't mention the number of affected users, so maybe P3. \n\nSo, first step: call lookup_customer with C-751. Then proceed.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 1,
+      "tool": "lookup_customer",
+      "input": {
+        "customer_id": "C-751"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "tool": "lookup_customer",
+      "is_error": false,
+      "output": {
+        "customer_id": "C-751",
+        "company": "Tidewater Schools",
+        "plan": "Business",
+        "seats": 140,
+        "sla_response_hours": 12,
+        "open_tickets": 1
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 2,
+      "text": "Okay, let me process this. The customer is on a Business plan with SLA 12 hours. They have 140 seats and one open ticket. The issue is a card decline warning despite updating the card. Similar past tickets were billing issues with P3 priority. Since the customer is on a Business plan, which is a paying account, but the problem is a payment method issue, not an outage. The priority might be P3 as it's a billing dispute. The team should be billing. I need to check if the customer's account is affected, but since they have a Business plan, maybe P3. The next action is to propose a task for the billing team with P3 priority.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 2,
+      "tool": "propose_priority_and_task",
+      "input": {
+        "impact_summary": "Business account with 140 seats facing potential suspension due to payment issue",
+        "rationale": "Billing dispute for paying account with clear customer action (card update) but system still flagging decline. Matches P3 criteria for payment issues affecting account status.",
+        "evidence_ids": [
+          "PT-009",
+          "PT-010"
+        ],
+        "ticket_id": "E-015",
+        "priority": "P3",
+        "title": "Resolve card decline warning for C-751",
+        "owner_team": "billing"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 2,
+      "tool": "propose_priority_and_task",
+      "is_error": false,
+      "output": {
+        "task_id": "TASK-0001",
+        "ticket_id": "E-015",
+        "priority": "P3",
+        "title": "Resolve card decline warning for C-751",
+        "owner_team": "billing",
+        "impact_summary": "Business account with 140 seats facing potential suspension due to payment issue",
+        "rationale": "Billing dispute for paying account with clear customer action (card update) but system still flagging decline. Matches P3 criteria for payment issues affecting account status.",
+        "evidence_ids": [
+          "PT-009",
+          "PT-010"
+        ],
+        "status": "proposed_pending_pm_review"
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 3,
+      "text": "Okay, let me wrap this up. The customer C-751 is on a Business plan with 140 seats. They're facing a card decline warning even though they updated their card. The similar past tickets PT-009 and PT-010 were billing issues with P3 priority. Since this is a billing dispute affecting a paying account, P3 is appropriate. The billing team should handle it. I'll submit the note with the task proposed.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 3,
+      "tool": "submit_next_action_note",
+      "input": {
+        "confidence": 0.95,
+        "confidence_reason": "Clear billing dispute for paying account with documented past resolutions",
+        "note": "Ticket E-015: Business account C-751 (140 seats) faces suspension due to card decline warning despite recent card update. Proposed P3 priority for billing team to resolve payment issue. Evidence: PT-009, PT-010.",
+        "priority": "P3",
+        "action": "task_proposed",
+        "draft_reply": "",
+        "team": "billing",
+        "ticket_id": "E-015",
+        "evidence_ids": [
+          "PT-009",
+          "PT-010"
+        ],
+        "category": "billing"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 3,
+      "tool": "submit_next_action_note",
+      "is_error": false,
+      "output": {
+        "status": "note_recorded",
+        "ticket_id": "E-015"
+      }
+    },
+    {
+      "type": "final_note",
+      "step": 3,
+      "note": {
+        "ticket_id": "E-015",
+        "action": "task_proposed",
+        "category": "billing",
+        "priority": "P3",
+        "team": "billing",
+        "confidence": 0.95,
+        "confidence_reason": "Clear billing dispute for paying account with documented past resolutions",
+        "note": "Ticket E-015: Business account C-751 (140 seats) faces suspension due to card decline warning despite recent card update. Proposed P3 priority for billing team to resolve payment issue. Evidence: PT-009, PT-010.",
+        "draft_reply": "",
+        "evidence_ids": [
+          "PT-009",
+          "PT-010"
+        ]
+      }
+    }
+  ]
+}
