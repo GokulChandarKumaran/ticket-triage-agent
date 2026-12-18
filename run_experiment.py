@@ -21,7 +21,8 @@ from triage_agent.runner import make_client, new_run_dir
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--model", default="claude-sonnet-5-5")
+    p.add_argument("--model", default="claude-sonnet-5-5",
+                   help="a claude-* model (needs ANTHROPIC_API_KEY) or a local Ollama model such as qwen3:8b")
     p.add_argument("--samples", type=int, default=3, help="runs per ticket per variant (3 enables the agreement check)")
     p.add_argument("--variants", nargs="+", default=list(VARIANTS), choices=list(VARIANTS))
     p.add_argument("--limit", type=int, help="only the first N tickets")
@@ -32,7 +33,7 @@ def main() -> int:
     tickets = load_eval_tickets()[: args.limit]
     root = args.resume or new_run_dir("experiment")
     (root / "config.json").write_text(json.dumps(vars(args) | {"resume": str(args.resume)}, indent=2), encoding="utf-8")
-    client = make_client()
+    client = make_client(args.model)
     jobs = [(t, v, s) for v in args.variants for s in range(1, args.samples + 1) for t in tickets]
     print(f"{len(jobs)} runs ({len(tickets)} tickets x {len(args.variants)} variants x {args.samples} samples) "
           f"on {args.model} -> {root}")

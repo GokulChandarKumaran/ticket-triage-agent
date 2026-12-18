@@ -134,3 +134,21 @@ def test_live_ticket_file_is_never_written(tickets, out_dir):
     assert file_sha256() == before
     assert json.loads(ctx.drafts_path.read_text())[0]["status"] == "draft_not_sent"
     assert all(c.passed for c in verify(result, ctx, before))
+
+
+def test_note_written_as_text_is_run_through_the_tool(tickets, out_dir):
+    """Small local models sometimes write the call as text; it gets the same checks as a real call."""
+    args = {"ticket_id": "T-1003", "action": "needs_info", "category": "unclear", "priority": "P3", "team": "support",
+            "confidence": 0.5, "confidence_reason": "vague", "note": "Too vague.", "draft_reply": "", "evidence_ids": []}
+    client = ScriptedClient([
+        reply(text("submit_next_action_note " + json.dumps(args))),  # rejected: no draft exists
+        reply(tool_use("request_missing_info", {"ticket_id": "T-1003", "missing_fields": ["error_message"],
+                                                "question": "What exactly happens?"})),
+        reply(text("Calling submit_next_action_note " + json.dumps({**args, "evidence_ids": ["D-0001"]}))),
+    ])
+    before = file_sha256()
+    result, ctx = run_ticket(tickets["T-1003"], client, out_dir)
+    assert "rejected" in client.requests[1]["messages"][-1]["content"]
+    assert result.status == "completed" and result.final_note["evidence_ids"] == ["D-0001"]
+    assert sum(e["type"] == "text_call_recovered" for e in result.events) == 2
+    assert all(c.passed for c in verify(result, ctx, before))

@@ -60,6 +60,8 @@ def run_one(ticket: dict, client: Any, root: Path, variant: str, sample: int, mo
         "team": note.get("team"), "confidence": note.get("confidence"),
         "confidence_reason": note.get("confidence_reason"), "evidence_ids": note.get("evidence_ids", []),
         "tools_used": [e["tool"] for e in result.events if e["type"] == "tool_call"],
+        "text_call_recovered": any(e["type"] == "text_call_recovered" for e in result.events),
+        "examples_given": next((e["ids"] for e in result.events if e["type"] == "retrieval"), []),
         "steps": result.steps, "usage": result.usage, "served_by": result.served_by,
         "error": next((e["error"] for e in result.events if e["type"] == "api_error"), None),
         "expected": ticket["expected"],
@@ -192,7 +194,10 @@ def analyze(root: Path) -> dict:
             "accuracy_ambiguous_run1": accuracy_table(amb) if amb else None,
             "policies": {p: summarize_policy(rows) for p, rows in policy_decisions(by_ticket).items()},
             "calibration_all_runs": calibration(all_runs),
-            "retrieval_used_rate": sum("search_similar_tickets" in r["tools_used"] for r in all_runs) / len(all_runs),
+            "examples_given_rate": sum(bool(r.get("examples_given")) for r in all_runs) / len(all_runs),
+            "extra_search_rate": sum("search_similar_tickets" in r["tools_used"] for r in all_runs) / len(all_runs),
+            "text_call_recovered_rate": sum(bool(r.get("text_call_recovered")) for r in all_runs) / len(all_runs),
+            "cited_past_ticket_rate": sum(any(i.startswith("PT-") for i in r["evidence_ids"]) for r in all_runs) / len(all_runs),
             "status": dict(Counter(r["status"] for r in all_runs)),
             "verified_rate": sum(r["verified"] for r in all_runs) / len(all_runs),
             "failed_checks": dict(Counter(c for r in all_runs for c in r["failed_checks"])),
@@ -235,7 +240,9 @@ def report_markdown(metrics: dict) -> str:
         for c in m["calibration_all_runs"]:
             L.append(f"| {c['bin']} | {c['n']} | {_pct(c['mean_confidence'])} | {_pct(c['accuracy'])} |")
         L += ["", f"Run health: status {m['status']}, verified {_pct(m['verified_rate'])}, "
-                  f"failed checks {m['failed_checks'] or 'none'}, retrieval used in {_pct(m['retrieval_used_rate'])} of runs, "
+                  f"failed checks {m['failed_checks'] or 'none'}, examples given in {_pct(m['examples_given_rate'])} of runs, "
+                  f"extra searches in {_pct(m['extra_search_rate'])}, past tickets cited in {_pct(m['cited_past_ticket_rate'])}, "
+                  f"final note written as text (recovered by harness) in {_pct(m['text_call_recovered_rate'])}, "
                   f"tokens {m['tokens']['input']} in / {m['tokens']['output']} out.", "",
               f"Wrong on run 1 ({v}):", "", "| Ticket | Ambiguous | Expected | Got | Confidence |", "|---|---|---|---|---|"]
         for e in m["errors_run1"]:

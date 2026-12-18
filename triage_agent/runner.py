@@ -23,10 +23,17 @@ def new_run_dir(label: str = "run") -> Path:
     return d
 
 
-def make_client():
+def make_client(model: str | None = None):
+    import os
+
     import anthropic  # imported lazily so the offline tests do not need credentials
 
-    return anthropic.Anthropic()
+    from .agent import MODEL, is_claude
+
+    if is_claude(model or MODEL):
+        return anthropic.Anthropic()
+    # local model: Ollama serves the Anthropic Messages API and ignores the key
+    return anthropic.Anthropic(base_url=os.environ.get("OLLAMA_URL", "http://localhost:11434"), api_key="ollama")
 
 
 def triage_and_verify(ticket: dict, client, out_dir: Path, fail_tools=(), verbose: bool = True,

@@ -184,11 +184,27 @@ Without a live run they show the offline tests and three harness replays
 (`docs/harness_demo.py`: pre-written model choices through the real tools and verifier,
 clearly labelled as not Claude's output).
 
+### Running without an API key (local model)
+
+Any model name that does not start with `claude-` is sent to a local
+[Ollama](https://ollama.com) server through its Anthropic-compatible endpoint. Same agent,
+tools, verifier and experiment, and no key needed. The Claude-only request options
+(adaptive thinking, effort, server-side fallback) are left out for local models.
+
+```powershell
+ollama pull qwen3:8b
+$env:TRIAGE_MODEL = "qwen3:8b"; python run_agent.py --eval-ticket E-012
+python run_experiment.py --model qwen3:8b --workers 2
+```
+
+`OLLAMA_URL` overrides the server address (default `http://localhost:11434`). A local 8B
+model is much weaker than Claude, so results from it describe that model, not Claude.
+
 ### Settings
 
 | Env var | Default | Meaning |
 |---|---|---|
-| `TRIAGE_MODEL` | `claude-opus-5-5` | model id |
+| `TRIAGE_MODEL` | `claude-opus-5-5` | model id (`claude-*` uses the Anthropic API, anything else local Ollama) |
 | `TRIAGE_EFFORT` | `medium` | `low` / `medium` / `high` effort |
 
 Requests use adaptive thinking with summarized display, so the console shows a summary

@@ -41,6 +41,7 @@ def test_baseline_variant_does_not_offer_retrieval(tickets, out_dir):
         names = {t["name"] for t in client.requests[0]["tools"]}
         assert ("search_similar_tickets" in names) is expect
         assert ("past tickets" in client.requests[0]["system"]) is expect
+        assert ("<similar_past_tickets>" in client.requests[0]["messages"][0]["content"]) is expect
         assert client.requests[0]["model"] == "m"
 
 
@@ -127,7 +128,7 @@ def test_majority_vote_and_unanimity():
 
 def _fake_run(root, variant, sample, tid, expected, got, conf, status="completed"):
     rec = {"ticket_id": tid, "variant": variant, "sample": sample, "status": status, "verified": True,
-           "failed_checks": [], "confidence": conf, "tools_used": [], "usage": {"input_tokens": 1, "output_tokens": 1},
+           "failed_checks": [], "confidence": conf, "tools_used": [], "evidence_ids": [], "usage": {"input_tokens": 1, "output_tokens": 1},
            "expected": {**expected, "ambiguous": False}, **dict(zip(FIELDS, got))}
     p = run_path(root, variant, sample, tid)
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -162,3 +163,11 @@ def test_api_error_run_is_not_saved_so_resume_retries_it(out_dir):
     r = run_one(ticket, Boom(), out_dir, "retrieval", 1, "m")
     assert r["status"] == "api_error" and "invalid x-api-key" in r["error"]
     assert not run_path(out_dir, "retrieval", 1, ticket["ticket_id"]).exists()
+
+
+def test_local_model_requests_leave_out_claude_only_options(tickets, out_dir):
+    for model, extras in (("qwen3:8b", False), ("claude-sonnet-5-5", True)):
+        client = ScriptedClient([reply(tool_use("submit_next_action_note", note("T-1006")))])
+        run_ticket(tickets["T-1006"], client, out_dir / model.replace(":", "_"), model=model)
+        req = client.requests[0]
+        assert ("thinking" in req and "fallbacks" in req) is extras
