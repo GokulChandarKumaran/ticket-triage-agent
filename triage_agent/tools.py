@@ -379,12 +379,31 @@ _SIMULATED_FAILURES = {
 }
 
 
+def _enum_errors(name: str, args: dict) -> list[str]:
+    """Strict tool use enforces enums on the Anthropic API, but local models can send any
+    string (one labelled a ticket 'security'), so the allowed values are checked here too."""
+    props = next(t for t in TOOL_SCHEMAS if t["name"] == name)["input_schema"]["properties"]
+    errors = []
+    for key, spec in props.items():
+        allowed = spec.get("enum") or spec.get("items", {}).get("enum")
+        if not allowed or key not in args:
+            continue
+        values = args[key] if isinstance(args[key], list) else [args[key]]
+        bad = [v for v in values if v not in allowed]
+        if bad:
+            errors.append(f"{key} {bad} not allowed; choose from {allowed}")
+    return errors
+
+
 def execute_tool(ctx: ToolContext, name: str, args: dict) -> tuple[dict | str, bool]:
     """Run a tool. Returns (result, is_error). Never raises for tool-level problems."""
     if name not in _IMPLS:
         return f"Unknown tool {name!r}. Available: {TOOL_NAMES}", True
     if name in ctx.fail_tools:
         return _SIMULATED_FAILURES.get(name, f"TOOL_UNAVAILABLE: {name} failed."), True
+    errors = _enum_errors(name, args)
+    if errors:
+        return "ERROR: " + "; ".join(errors), True
     try:
         return _IMPLS[name](ctx, **args), False
     except ToolError as e:
