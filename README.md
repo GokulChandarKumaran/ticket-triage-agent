@@ -50,6 +50,9 @@ model's word for anything:
 
 ## Final project: confidence check and similar-ticket retrieval
 
+Report: [docs/Final_Project_Report.pdf](docs/Final_Project_Report.pdf). Results and per-run
+traces: [results/experiment_qwen3_8b/](results/experiment_qwen3_8b/report.md).
+
 The mini project routed every ticket, including unclear ones, and a wrong route means a
 customer waits longer. The final project adds two things and measures whether they help.
 
