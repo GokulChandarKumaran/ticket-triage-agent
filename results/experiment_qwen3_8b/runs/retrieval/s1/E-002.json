@@ -1,0 +1,175 @@
+{
+  "ticket_id": "E-002",
+  "variant": "retrieval",
+  "sample": 1,
+  "status": "completed",
+  "verified": true,
+  "failed_checks": [],
+  "action": "faq_answer",
+  "category": "how_to",
+  "priority": "P4",
+  "team": "support",
+  "confidence": 0.95,
+  "confidence_reason": "Direct FAQ match for 2FA setup steps in Settings > Security.",
+  "evidence_ids": [
+    "F-12"
+  ],
+  "tools_used": [
+    "search_faq",
+    "submit_next_action_note",
+    "submit_next_action_note"
+  ],
+  "text_call_recovered": false,
+  "examples_given": [
+    "PT-001",
+    "PT-015",
+    "PT-017"
+  ],
+  "steps": 3,
+  "usage": {
+    "input_tokens": 2636,
+    "output_tokens": 1015
+  },
+  "served_by": "qwen3:8b",
+  "error": null,
+  "expected": {
+    "category": "how_to",
+    "priority": "P4",
+    "team": "support",
+    "ambiguous": false
+  },
+  "events": [
+    {
+      "type": "start",
+      "ticket": {
+        "ticket_id": "E-002",
+        "customer_id": "C-799",
+        "subject": "Turning on 2FA",
+        "body": "Where do I switch on two-factor authentication for my login?"
+      },
+      "fail_tools": []
+    },
+    {
+      "type": "retrieval",
+      "ids": [
+        "PT-001",
+        "PT-015",
+        "PT-017"
+      ]
+    },
+    {
+      "type": "thinking",
+      "step": 1,
+      "text": "Okay, let's tackle this ticket. The customer is asking where to switch on two-factor authentication. The subject is \"Turning on 2FA\" and the body is asking for the location in the app or website.\n\nFirst, I need to determine if this is a how-to question. Since the user is asking for steps to enable 2FA, which is a feature, this likely falls under \"how_to\". The priority would be P4 because it's a standard feature question and not affecting many users. The team would be support since it's a general inquiry.\n\nLooking at the similar past tickets, PT-001 is about changing an email, which is also a how-to, and was categorized under support with P4. The other similar tickets are about account access issues, which are different. So the category here is definitely how_to, team support, priority P4.\n\nNo need to look up the customer account because it's a general question. The FAQ might have steps on enabling 2FA. Let me check the FAQ. If there's a match, then answer with faq_answer. If not, proceed to draft a reply.\n\nWait, the tools include search_faq. Let me call that function with the query \"two-factor authentication\" or \"2FA\". If the FAQ has steps, then use faq_answer. Otherwise, prepare a reply. But since the customer is asking where to find the setting, the answer is likely in the FAQ. So, after searching, if there's a match, answer with that. If not, then the next action is to provide the steps via support.\n\nBut according to the priority policy, how_to questions are P4. So the action would be to answer via support, but since the FAQ might have the answer, check that first. If the FAQ answers it, then use faq_answer. Otherwise, proceed to support.\n\nIn this case, the customer is asking for the location to enable 2FA, which is a standard procedure. The FAQ likely has steps. So, the next action is to search the FAQ. If there's a match, then answer with the FAQ. If not, then the note would be to provide the steps via support.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 1,
+      "tool": "search_faq",
+      "input": {
+        "query": "two-factor authentication"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "tool": "search_faq",
+      "is_error": false,
+      "output": {
+        "query": "two-factor authentication",
+        "results": [
+          {
+            "faq_id": "F-12",
+            "score": 1.0,
+            "match": true,
+            "question": "How do I enable two-factor authentication?",
+            "answer": "Enable 2FA in Settings > Security > Two-factor authentication using an authenticator app or a security key."
+          }
+        ],
+        "summary": "1 matching entries"
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 2,
+      "text": "Okay, so the user asked where to switch on two-factor authentication. I first checked if it's a how-to question, which it is. The similar past tickets showed that how-to questions are handled by the support team with P4 priority. The search_faq found a direct answer in FAQ entry F-12. Since the FAQ fully answers the question, the next action should be to provide that answer. No need for further steps or account lookup. The category is how_to, priority P4, team support. Confidence is high because the FAQ matches exactly.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 2,
+      "tool": "submit_next_action_note",
+      "input": {
+        "ticket_id": "E-002",
+        "confidence": 0.95,
+        "confidence_reason": "Direct FAQ match for 2FA setup steps in Settings > Security.",
+        "evidence_ids": [
+          "F-12"
+        ],
+        "action": "faq_answer",
+        "category": "how_to",
+        "priority": "P4",
+        "team": "support",
+        "draft_reply": "Two-factor authentication can be enabled in Settings > Security > Two-factor authentication. Use an authenticator app or security key as instructed in our FAQ (F-12)."
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 2,
+      "tool": "submit_next_action_note",
+      "is_error": true,
+      "output": "ERROR: bad arguments for submit_next_action_note: submit_next_action_note() missing 1 required positional argument: 'note'"
+    },
+    {
+      "type": "thinking",
+      "step": 3,
+      "text": "Okay, I need to fix the error where the 'note' argument is missing in the submit_next_action_note call. Let me check the function signature again. The function requires 'note' as a parameter. In my previous attempt, I included 'draft_reply' but forgot 'note'. The 'note' should be a short summary for the PM, while 'draft_reply' is the customer reply. Let me correct that by adding the 'note' field. The note should mention the FAQ answer, category, priority, team, and confidence. Let me structure it properly and ensure all required arguments are included.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 3,
+      "tool": "submit_next_action_note",
+      "input": {
+        "confidence_reason": "Direct FAQ match for 2FA setup steps in Settings > Security.",
+        "draft_reply": "Two-factor authentication can be enabled in Settings > Security > Two-factor authentication. Use an authenticator app or security key as instructed in our FAQ (F-12).",
+        "evidence_ids": [
+          "F-12"
+        ],
+        "note": "Customer asked where to enable 2FA. FAQ (F-12) provides exact steps: Settings > Security > Two-factor authentication. Categorised as how_to (P4, support).",
+        "priority": "P4",
+        "team": "support",
+        "ticket_id": "E-002",
+        "action": "faq_answer",
+        "category": "how_to",
+        "confidence": 0.95
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 3,
+      "tool": "submit_next_action_note",
+      "is_error": false,
+      "output": {
+        "status": "note_recorded",
+        "ticket_id": "E-002"
+      }
+    },
+    {
+      "type": "final_note",
+      "step": 3,
+      "note": {
+        "ticket_id": "E-002",
+        "action": "faq_answer",
+        "category": "how_to",
+        "priority": "P4",
+        "team": "support",
+        "confidence": 0.95,
+        "confidence_reason": "Direct FAQ match for 2FA setup steps in Settings > Security.",
+        "note": "Customer asked where to enable 2FA. FAQ (F-12) provides exact steps: Settings > Security > Two-factor authentication. Categorised as how_to (P4, support).",
+        "draft_reply": "Two-factor authentication can be enabled in Settings > Security > Two-factor authentication. Use an authenticator app or security key as instructed in our FAQ (F-12).",
+        "evidence_ids": [
+          "F-12"
+        ]
+      }
+    }
+  ]
+}

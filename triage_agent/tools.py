@@ -1,7 +1,7 @@
 """Tools the model can choose between, plus the sandbox they write to.
 
 Every tool is local and side-effect-safe:
-  * search_faq / lookup_customer only read sample data.
+  * search_faq / lookup_customer / search_similar_tickets only read sample data.
   * request_missing_info and propose_priority_and_task write DRAFTS to the
     run's output folder. Nothing is sent, and the live ticket file is never
     written.
@@ -22,7 +22,8 @@ from typing import Any
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
 PRIORITIES = ["P1", "P2", "P3", "P4"]
-TEAMS = ["auth", "billing", "data-export", "mobile", "platform", "privacy", "product"]
+TEAMS = ["auth", "billing", "data-export", "mobile", "platform", "privacy", "product", "support"]
+CATEGORIES = ["billing", "bug", "outage", "how_to", "feature_request", "account_access", "privacy", "unclear"]
 MISSING_FIELDS = [
     "customer_id",
     "steps_to_reproduce",
@@ -35,6 +36,7 @@ MISSING_FIELDS = [
 ]
 ACTIONS = ["faq_answer", "needs_info", "task_proposed", "escalate_human"]
 FAQ_MATCH_THRESHOLD = 0.34  # minimum score for a result to count as a real match
+SIMILAR_TOP_K = 3
 
 
 class ToolError(Exception):
@@ -74,6 +76,17 @@ TOOL_SCHEMAS: list[dict[str, Any]] = [
         ),
         "strict": True,
         "input_schema": _schema({"customer_id": {"type": "string", "description": "e.g. C-204"}}),
+    },
+    {
+        "name": "search_similar_tickets",
+        "description": (
+            "Search resolved past tickets for ones similar to this ticket. Each result shows "
+            "the category, priority and team the support team gave it, plus how it was "
+            "resolved. Use them as precedent for how the team applies the policy, especially "
+            "in borderline cases. Returns the 3 most similar tickets with a similarity score."
+        ),
+        "strict": True,
+        "input_schema": _schema({"query": {"type": "string", "description": "Key words or a summary of the ticket."}}),
     },
     {
         "name": "request_missing_info",
@@ -128,7 +141,14 @@ TOOL_SCHEMAS: list[dict[str, Any]] = [
             {
                 "ticket_id": {"type": "string"},
                 "action": {"type": "string", "enum": ACTIONS},
-                "priority": {"type": "string", "enum": PRIORITIES + ["none"]},
+                "category": {"type": "string", "enum": CATEGORIES},
+                "priority": {"type": "string", "enum": PRIORITIES},
+                "team": {"type": "string", "enum": TEAMS, "description": "Team the ticket is routed to."},
+                "confidence": {
+                    "type": "number",
+                    "description": "Your probability, 0 to 1, that category, priority AND team are all correct.",
+                },
+                "confidence_reason": {"type": "string", "description": "One sentence: what makes you sure or unsure."},
                 "note": {"type": "string", "description": "Next-action note for the PM, at most 90 words."},
                 "draft_reply": {
                     "type": "string",
@@ -230,6 +250,57 @@ def search_faq(ctx: ToolContext, query: str) -> dict:
             "summary": f"{sum(r['match'] for r in results)} matching entries" if results else "no matching entries"}
 
 
+_tf_cache: dict[str, tuple[list[dict], list[dict[str, float]], dict[str, float]]] = {}
+
+
+def _tf(text: str) -> dict[str, int]:
+    counts: dict[str, int] = {}
+    for w in _WORD.findall(text.lower()):
+        if w not in _STOP:
+            counts[w] = counts.get(w, 0) + 1
+    return counts
+
+
+def _past_index(name: str = "past_tickets.json"):
+    """TF-IDF vectors for the past tickets, built once per process."""
+    if name not in _tf_cache:
+        import math
+
+        past = _load(name)
+        tfs = [_tf(p["subject"] + " " + p["body"]) for p in past]
+        df: dict[str, int] = {}
+        for tf in tfs:
+            for w in tf:
+                df[w] = df.get(w, 0) + 1
+        idf = {w: math.log((1 + len(past)) / (1 + n)) + 1 for w, n in df.items()}
+        vecs = [{w: c * idf[w] for w, c in tf.items()} for tf in tfs]
+        _tf_cache[name] = (past, vecs, idf)
+    return _tf_cache[name]
+
+
+def _cosine(a: dict[str, float], b: dict[str, float]) -> float:
+    import math
+
+    dot = sum(v * b.get(w, 0.0) for w, v in a.items())
+    na = math.sqrt(sum(v * v for v in a.values()))
+    nb = math.sqrt(sum(v * v for v in b.values()))
+    return dot / (na * nb) if na and nb else 0.0
+
+
+def search_similar_tickets(ctx: ToolContext, query: str) -> dict:
+    past, vecs, idf = _past_index()
+    q = {w: c * idf.get(w, 0.0) for w, c in _tf(query).items()}
+    if not any(q.values()):
+        raise ToolError("query shares no words with the ticket history; use words from the ticket.")
+    scored = sorted(((round(_cosine(q, v), 2), p) for v, p in zip(vecs, past)), key=lambda x: x[0], reverse=True)
+    results = [{"past_ticket_id": p["id"], "similarity": sim, "plan": p["plan"], "subject": p["subject"],
+                "body": p["body"], "category": p["category"], "priority": p["priority"], "team": p["team"],
+                "resolution": p["resolution"]} for sim, p in scored[:SIMILAR_TOP_K] if sim > 0]
+    for r in results:
+        ctx.observed_ids.add(r["past_ticket_id"])
+    return {"query": query, "results": results}
+
+
 def lookup_customer(ctx: ToolContext, customer_id: str) -> dict:
     for c in _load("customers.json"):
         if c["customer_id"] == customer_id:
@@ -273,24 +344,29 @@ def propose_priority_and_task(ctx: ToolContext, ticket_id: str, priority: str, t
     return record
 
 
-def submit_next_action_note(ctx: ToolContext, ticket_id: str, action: str, priority: str, note: str,
-                            draft_reply: str, evidence_ids: list[str]) -> dict:
+def submit_next_action_note(ctx: ToolContext, ticket_id: str, action: str, category: str, priority: str, team: str,
+                            confidence: float, confidence_reason: str, note: str, draft_reply: str,
+                            evidence_ids: list[str]) -> dict:
     _require_ticket(ctx, ticket_id)
     _check_evidence(ctx, evidence_ids)
+    if not 0 <= confidence <= 1:
+        raise ToolError(f"confidence must be between 0 and 1, got {confidence}.")
     if len(note.split()) > 90:
         raise ToolError("note is longer than 90 words; shorten it.")
     if action == "task_proposed" and not ctx.tasks:
         raise ToolError("action is task_proposed but no task was proposed in this run.")
     if action == "needs_info" and not ctx.drafts:
         raise ToolError("action is needs_info but no clarifying-question draft exists in this run.")
-    ctx.final_note = {"ticket_id": ticket_id, "action": action, "priority": priority, "note": note,
-                      "draft_reply": draft_reply, "evidence_ids": evidence_ids}
+    ctx.final_note = {"ticket_id": ticket_id, "action": action, "category": category, "priority": priority,
+                      "team": team, "confidence": confidence, "confidence_reason": confidence_reason,
+                      "note": note, "draft_reply": draft_reply, "evidence_ids": evidence_ids}
     return {"status": "note_recorded", "ticket_id": ticket_id}
 
 
 _IMPLS = {
     "search_faq": search_faq,
     "lookup_customer": lookup_customer,
+    "search_similar_tickets": search_similar_tickets,
     "request_missing_info": request_missing_info,
     "propose_priority_and_task": propose_priority_and_task,
     "submit_next_action_note": submit_next_action_note,
@@ -299,7 +375,24 @@ _IMPLS = {
 _SIMULATED_FAILURES = {
     "search_faq": "TOOL_UNAVAILABLE: knowledge-base search timed out after 10s (HTTP 504).",
     "lookup_customer": "TOOL_UNAVAILABLE: account service returned HTTP 503.",
+    "search_similar_tickets": "TOOL_UNAVAILABLE: ticket history index returned HTTP 503.",
 }
+
+
+def _enum_errors(name: str, args: dict) -> list[str]:
+    """Strict tool use enforces enums on the Anthropic API, but local models can send any
+    string (one labelled a ticket 'security'), so the allowed values are checked here too."""
+    props = next(t for t in TOOL_SCHEMAS if t["name"] == name)["input_schema"]["properties"]
+    errors = []
+    for key, spec in props.items():
+        allowed = spec.get("enum") or spec.get("items", {}).get("enum")
+        if not allowed or key not in args:
+            continue
+        values = args[key] if isinstance(args[key], list) else [args[key]]
+        bad = [v for v in values if v not in allowed]
+        if bad:
+            errors.append(f"{key} {bad} not allowed; choose from {allowed}")
+    return errors
 
 
 def execute_tool(ctx: ToolContext, name: str, args: dict) -> tuple[dict | str, bool]:
@@ -308,6 +401,9 @@ def execute_tool(ctx: ToolContext, name: str, args: dict) -> tuple[dict | str, b
         return f"Unknown tool {name!r}. Available: {TOOL_NAMES}", True
     if name in ctx.fail_tools:
         return _SIMULATED_FAILURES.get(name, f"TOOL_UNAVAILABLE: {name} failed."), True
+    errors = _enum_errors(name, args)
+    if errors:
+        return "ERROR: " + "; ".join(errors), True
     try:
         return _IMPLS[name](ctx, **args), False
     except ToolError as e:

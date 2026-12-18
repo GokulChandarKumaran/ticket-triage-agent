@@ -1,0 +1,183 @@
+{
+  "ticket_id": "E-025",
+  "variant": "retrieval",
+  "sample": 1,
+  "status": "completed",
+  "verified": true,
+  "failed_checks": [],
+  "action": "task_proposed",
+  "category": "account_access",
+  "priority": "P1",
+  "team": "auth",
+  "confidence": 0.95,
+  "confidence_reason": "Enterprise account with 300 seats experiencing global SAML sign-in failure aligns with P1 outage criteria.",
+  "evidence_ids": [
+    "C-768",
+    "PT-021"
+  ],
+  "tools_used": [
+    "lookup_customer",
+    "propose_priority_and_task",
+    "submit_next_action_note"
+  ],
+  "text_call_recovered": false,
+  "examples_given": [
+    "PT-014",
+    "PT-021",
+    "PT-024"
+  ],
+  "steps": 3,
+  "usage": {
+    "input_tokens": 2736,
+    "output_tokens": 1053
+  },
+  "served_by": "qwen3:8b",
+  "error": null,
+  "expected": {
+    "category": "outage",
+    "priority": "P1",
+    "team": "auth",
+    "ambiguous": false
+  },
+  "events": [
+    {
+      "type": "start",
+      "ticket": {
+        "ticket_id": "E-025",
+        "customer_id": "C-768",
+        "subject": "Azure AD sign-in down",
+        "body": "Nobody at the firm can sign in through Azure AD. We get 'invalid SAML response' every time."
+      },
+      "fail_tools": []
+    },
+    {
+      "type": "retrieval",
+      "ids": [
+        "PT-014",
+        "PT-021",
+        "PT-024"
+      ]
+    },
+    {
+      "type": "thinking",
+      "step": 1,
+      "text": "Okay, let's tackle this ticket. The customer is reporting that Azure AD sign-in is down, with the error 'invalid SAML response'. First, I need to determine the category. Since it's about sign-in issues, especially with Azure AD, which is related to authentication, the category should be account_access. \n\nNext, checking the priority. The customer mentions that nobody at the firm can sign in, which suggests a widespread issue. Since the customer is an Enterprise user (from the similar past ticket PT-021 which also had an Enterprise plan), this could be a P1 outage. But I need to confirm by looking up the customer's account to check their plan and SLA. \n\nI should call lookup_customer with the customer_id C-768. If they're on an Enterprise plan, it's more likely a P1. If not, maybe P2 or P3. Also, the similar past ticket PT-021 was an outage with P1, so that's a precedent. \n\nOnce I have the customer's plan, I can decide the priority. If it's Enterprise, P1 applies. Then, the team would be auth since it's related to SSO and SAML issues. \n\nI should also check if there are any FAQs that might answer this. The error 'invalid SAML response' could be a known issue, so using search_faq with keywords like \"SAML response invalid\" might find a relevant answer. But since the customer is experiencing a complete failure, it's more likely a bug or outage rather than a how-to question. \n\nIf the FAQ doesn't provide an answer, proceed with the lookup_customer. If the customer is Enterprise, prioritize as P1 and route to auth team. If not, adjust priority accordingly. \n\nAlso, the similar tickets have low similarity scores, so they might not be directly relevant. But PT-021's category and priority for an outage with SSO issues can guide the decision. \n\nSo, the steps are: look up the customer's plan, check for any FAQ matches, then determine priority and team based on that info. If the customer is Enterprise, P1 and auth team. Otherwise, maybe P2. \n\nWait, the customer's plan isn't provided here. So I need to call lookup_customer first. Let's do that.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 1,
+      "tool": "lookup_customer",
+      "input": {
+        "customer_id": "C-768"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "tool": "lookup_customer",
+      "is_error": false,
+      "output": {
+        "customer_id": "C-768",
+        "company": "Quillon Legal",
+        "plan": "Enterprise",
+        "seats": 300,
+        "sla_response_hours": 4,
+        "open_tickets": 0
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 2,
+      "text": "Okay, let's break this down. The customer is C-768, and they're on an Enterprise plan with 300 seats. The issue is Azure AD sign-in failing with 'invalid SAML response'. Since it's an Enterprise account, the priority is likely P1 because the entire firm can't access their system. The similar past ticket PT-021 was also an Enterprise outage with P1, so that's a good precedent. The error relates to SAML, which is part of the authentication process, so the team should be auth. No need to check FAQ since it's a clear outage. Propose P1, auth team, and impact summary.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 2,
+      "tool": "propose_priority_and_task",
+      "input": {
+        "impact_summary": "300 Enterprise users unable to sign in via Azure AD; SAML authentication failing globally.",
+        "rationale": "Enterprise account with 300 seats experiencing full SAML sign-in failure. Per priority policy, P1 for production outage impacting all users of a paying account.",
+        "evidence_ids": [
+          "PT-021"
+        ],
+        "ticket_id": "E-025",
+        "priority": "P1",
+        "title": "Azure AD SAML Sign-In Outage",
+        "owner_team": "auth"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 2,
+      "tool": "propose_priority_and_task",
+      "is_error": false,
+      "output": {
+        "task_id": "TASK-0001",
+        "ticket_id": "E-025",
+        "priority": "P1",
+        "title": "Azure AD SAML Sign-In Outage",
+        "owner_team": "auth",
+        "impact_summary": "300 Enterprise users unable to sign in via Azure AD; SAML authentication failing globally.",
+        "rationale": "Enterprise account with 300 seats experiencing full SAML sign-in failure. Per priority policy, P1 for production outage impacting all users of a paying account.",
+        "evidence_ids": [
+          "PT-021"
+        ],
+        "status": "proposed_pending_pm_review"
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 3,
+      "text": "Okay, let me wrap this up. The customer has an Enterprise account, so the priority is P1. The issue is with Azure AD sign-in, which is an authentication problem. The similar past ticket PT-021 was also an auth issue with P1, so that's a good reference. I need to submit the next action note with the details. The team is auth, category is account_access, confidence is high because the customer is Enterprise and the issue is a clear outage. The note should mention the priority, team, and impact. Let me make sure all evidence IDs are included and the note is under 90 words.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 3,
+      "tool": "submit_next_action_note",
+      "input": {
+        "draft_reply": "",
+        "evidence_ids": [
+          "C-768",
+          "PT-021"
+        ],
+        "priority": "P1",
+        "ticket_id": "E-025",
+        "action": "task_proposed",
+        "category": "account_access",
+        "confidence": 0.95,
+        "confidence_reason": "Enterprise account with 300 seats experiencing global SAML sign-in failure aligns with P1 outage criteria.",
+        "note": "Ticket E-025: Azure AD sign-in outage for 300 Enterprise users. Proposed P1 priority for auth team. Evidence: PT-021 (similar outage), C-768 (Enterprise plan).",
+        "team": "auth"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 3,
+      "tool": "submit_next_action_note",
+      "is_error": false,
+      "output": {
+        "status": "note_recorded",
+        "ticket_id": "E-025"
+      }
+    },
+    {
+      "type": "final_note",
+      "step": 3,
+      "note": {
+        "ticket_id": "E-025",
+        "action": "task_proposed",
+        "category": "account_access",
+        "priority": "P1",
+        "team": "auth",
+        "confidence": 0.95,
+        "confidence_reason": "Enterprise account with 300 seats experiencing global SAML sign-in failure aligns with P1 outage criteria.",
+        "note": "Ticket E-025: Azure AD sign-in outage for 300 Enterprise users. Proposed P1 priority for auth team. Evidence: PT-021 (similar outage), C-768 (Enterprise plan).",
+        "draft_reply": "",
+        "evidence_ids": [
+          "C-768",
+          "PT-021"
+        ]
+      }
+    }
+  ]
+}

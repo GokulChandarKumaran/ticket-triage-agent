@@ -39,7 +39,7 @@ class ScriptedClient:
         self.beta = SimpleNamespace(messages=SimpleNamespace(create=self._create))
 
     def _create(self, **kwargs):
-        self.requests.append(copy.deepcopy({k: v for k, v in kwargs.items() if k == "messages"}))
+        self.requests.append(copy.deepcopy({k: v for k, v in kwargs.items() if k in ("messages", "tools", "system", "model", "thinking", "fallbacks")}))
         if not self._responses:
             raise AssertionError("scripted client ran out of responses")
         return self._responses.pop(0)

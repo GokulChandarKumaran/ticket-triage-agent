@@ -1,0 +1,139 @@
+{
+  "ticket_id": "E-004",
+  "variant": "no_retrieval",
+  "sample": 1,
+  "status": "completed",
+  "verified": true,
+  "failed_checks": [],
+  "action": "faq_answer",
+  "category": "how_to",
+  "priority": "P4",
+  "team": "support",
+  "confidence": 0.95,
+  "confidence_reason": "Direct FAQ match provides clear steps for CSV export.",
+  "evidence_ids": [
+    "F-03"
+  ],
+  "tools_used": [
+    "search_faq",
+    "submit_next_action_note"
+  ],
+  "text_call_recovered": false,
+  "examples_given": [],
+  "steps": 2,
+  "usage": {
+    "input_tokens": 696,
+    "output_tokens": 834
+  },
+  "served_by": "qwen3:8b",
+  "error": null,
+  "expected": {
+    "category": "how_to",
+    "priority": "P4",
+    "team": "support",
+    "ambiguous": false
+  },
+  "events": [
+    {
+      "type": "start",
+      "ticket": {
+        "ticket_id": "E-004",
+        "customer_id": "C-538",
+        "subject": "Getting the monthly report as CSV",
+        "body": "How can I download the monthly usage report as a CSV file?"
+      },
+      "fail_tools": []
+    },
+    {
+      "type": "thinking",
+      "step": 1,
+      "text": "Okay, let's tackle this ticket. The customer is asking how to download the monthly usage report as a CSV file. First, I need to determine if this is a how-to question or something else. The subject line is straightforward, so it's likely a how-to. The tools available include searching the FAQ, so I should use that first.\n\nI'll call the search_faq function with the query \"download monthly report CSV\". If the FAQ has a matching entry, then the answer is there, and I can mark it as a faq_answer. If not, I might need to check if the customer needs a task. But since the question is about a procedure, the FAQ is the right place to start. If the FAQ doesn't have the answer, maybe the customer needs a step-by-step guide, which would require a task. But according to the priority policy, how-to questions should be handled by the support team if the FAQ doesn't answer. Wait, the routing says how_to goes to support. But the customer might need a feature request if the CSV download isn't available. However, the user is asking for a method, not a feature. So if the FAQ doesn't answer, the next step is to request missing info or propose a task. Wait, the customer provided their customer_id, so maybe lookup_customer is needed? No, because the question is about a procedure, not an account issue. So first, check the FAQ. If no match, then maybe the answer is in the FAQ, but if not, the team is support, priority P4. Let me check the tools again. The search_faq function will return matches. If there's a match, then faq_answer. Otherwise, need to draft a reply. But the user hasn't provided any error messages or steps, so maybe the answer is in the FAQ. Let me proceed with the search_faq.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 1,
+      "tool": "search_faq",
+      "input": {
+        "query": "download monthly report CSV"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "tool": "search_faq",
+      "is_error": false,
+      "output": {
+        "query": "download monthly report CSV",
+        "results": [
+          {
+            "faq_id": "F-03",
+            "score": 0.75,
+            "match": true,
+            "question": "How do I export my data to CSV?",
+            "answer": "Open Reports, choose the report, then Export > CSV. Exports over 100k rows are emailed as a download link within 15 minutes."
+          },
+          {
+            "faq_id": "F-02",
+            "score": 0.25,
+            "match": false,
+            "question": "Where can I download my invoices?",
+            "answer": "Account owners and billing admins can download invoices as PDF from Billing > Invoices. Invoices for the last 24 months are available."
+          }
+        ],
+        "summary": "1 matching entries"
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 2,
+      "text": "Okay, so the customer is asking how to download the monthly usage report as a CSV file. I used the search_faq tool with the query \"download monthly report CSV\" and got two results. The first result (F-03) has a match and answers the question directly. The answer mentions exporting data to CSV by going to Reports, selecting the report, then exporting via CSV. It also mentions that large exports are emailed as a download link. The second result (F-02) is about invoices, which isn't relevant here.\n\nSince there's a matching FAQ entry (F-03), the correct action is to provide that answer. The customer's request is a how-to question, so the category is how_to, which routes to support. The priority is P4 because it's a standard procedure, not a bug or outage. The team is support. The confidence is high because the FAQ directly answers the question. The note should summarize the FAQ answer and suggest the support team can provide further assistance if needed. No need for a task or escalation here.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 2,
+      "tool": "submit_next_action_note",
+      "input": {
+        "note": "Customer asked how to export monthly report as CSV. FAQ F-03 provides clear steps for CSV export, including email delivery for large files. Routing to Support (P4) for confirmation.",
+        "evidence_ids": [
+          "F-03"
+        ],
+        "action": "faq_answer",
+        "team": "support",
+        "confidence_reason": "Direct FAQ match provides clear steps for CSV export.",
+        "draft_reply": "To download your monthly report as CSV: 1) Navigate to Reports, 2) Select the report, 3) Click Export > CSV. Large exports (>100k rows) will be emailed as a download link within 15 minutes. Let me know if you need further assistance!",
+        "ticket_id": "E-004",
+        "category": "how_to",
+        "priority": "P4",
+        "confidence": 0.95
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 2,
+      "tool": "submit_next_action_note",
+      "is_error": false,
+      "output": {
+        "status": "note_recorded",
+        "ticket_id": "E-004"
+      }
+    },
+    {
+      "type": "final_note",
+      "step": 2,
+      "note": {
+        "ticket_id": "E-004",
+        "action": "faq_answer",
+        "category": "how_to",
+        "priority": "P4",
+        "team": "support",
+        "confidence": 0.95,
+        "confidence_reason": "Direct FAQ match provides clear steps for CSV export.",
+        "note": "Customer asked how to export monthly report as CSV. FAQ F-03 provides clear steps for CSV export, including email delivery for large files. Routing to Support (P4) for confirmation.",
+        "draft_reply": "To download your monthly report as CSV: 1) Navigate to Reports, 2) Select the report, 3) Click Export > CSV. Large exports (>100k rows) will be emailed as a download link within 15 minutes. Let me know if you need further assistance!",
+        "evidence_ids": [
+          "F-03"
+        ]
+      }
+    }
+  ]
+}

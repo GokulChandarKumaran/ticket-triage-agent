@@ -1,0 +1,196 @@
+{
+  "ticket_id": "E-037",
+  "variant": "no_retrieval",
+  "sample": 1,
+  "status": "completed",
+  "verified": true,
+  "failed_checks": [],
+  "action": "task_proposed",
+  "category": "outage",
+  "priority": "P1",
+  "team": "platform",
+  "confidence": 0.95,
+  "confidence_reason": "Clear SLA violation for Enterprise customer with 2-hour response requirement",
+  "evidence_ids": [
+    "C-710",
+    "TASK-0001"
+  ],
+  "tools_used": [
+    "search_faq",
+    "lookup_customer",
+    "propose_priority_and_task",
+    "submit_next_action_note"
+  ],
+  "text_call_recovered": false,
+  "examples_given": [],
+  "steps": 4,
+  "usage": {
+    "input_tokens": 1960,
+    "output_tokens": 937
+  },
+  "served_by": "qwen3:8b",
+  "error": null,
+  "expected": {
+    "category": "bug",
+    "priority": "P2",
+    "team": "platform",
+    "ambiguous": false
+  },
+  "events": [
+    {
+      "type": "start",
+      "ticket": {
+        "ticket_id": "E-037",
+        "customer_id": "C-710",
+        "subject": "Webhooks two hours late",
+        "body": "Webhook events are reaching us about two hours after they happen."
+      },
+      "fail_tools": []
+    },
+    {
+      "type": "thinking",
+      "step": 1,
+      "text": "Okay, let's tackle this ticket. The customer is saying that webhooks are arriving two hours late. First, I need to determine if this is a known issue or a bug. Since the customer mentioned a delay, it might be a timing issue with the webhook delivery. \n\nI should check the FAQ to see if there's any documentation about webhook delays. Using the search_faq function with keywords like \"webhook delay\" or \"late events\" could help. If there's a matching entry, that would be the answer.\n\nIf the FAQ doesn't have info, the next step is to look up the customer's account to check their plan and SLA. The customer ID is C-710, so I'll use lookup_customer. If they have a premium plan with SLA, it might be a priority issue. \n\nIf it's a bug, the team responsible for webhooks would be platform or data-export. But since the customer is experiencing a delay, it might be a platform issue. The priority would depend on the SLA. If the customer is on a premium plan, it's P1 or P2. Otherwise, P3.\n\nIf the customer's account isn't found, I might need more info. But since the customer_id is provided, lookup should work. Once I have that, I can propose the priority and task. The note should explain the issue, the team involved, and the priority based on the findings.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 1,
+      "tool": "search_faq",
+      "input": {
+        "query": "webhook delay"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "tool": "search_faq",
+      "is_error": false,
+      "output": {
+        "query": "webhook delay",
+        "results": [],
+        "summary": "no matching entries"
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 2,
+      "text": "Okay, the search_faq didn't find anything. So I need to check the customer's account. Let me use lookup_customer with C-710. If they have a premium plan or SLA, it might affect the priority. If there's no account, maybe ask for more info. But since the customer_id exists, I'll proceed.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 2,
+      "tool": "lookup_customer",
+      "input": {
+        "customer_id": "C-710"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 2,
+      "tool": "lookup_customer",
+      "is_error": false,
+      "output": {
+        "customer_id": "C-710",
+        "company": "Kestrel Robotics",
+        "plan": "Enterprise",
+        "seats": 600,
+        "sla_response_hours": 2,
+        "open_tickets": 1
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 3,
+      "text": "Okay, let me process this. The customer is on an Enterprise plan with a 2-hour SLA. The issue is webhooks being delayed by two hours. Since the SLA is 2 hours, the delay is violating their agreement. This is a critical issue for their operations. The team responsible for webhooks is likely the platform team. The priority should be P1 because it's an Enterprise customer with a strict SLA. I need to propose a task for the platform team to investigate the delay and ensure compliance with the SLA. The note should mention the customer's plan, SLA, and the impact of the delay. Confidence is high because the SLA violation is clear.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 3,
+      "tool": "propose_priority_and_task",
+      "input": {
+        "evidence_ids": [
+          "C-710"
+        ],
+        "ticket_id": "E-037",
+        "priority": "P1",
+        "title": "Webhook delay for Kestrel Robotics",
+        "owner_team": "platform",
+        "impact_summary": "Enterprise customer experiencing 2-hour webhook delay violating SLA",
+        "rationale": "Enterprise SLA requires 2-hour response, but webhooks are delayed by 2 hours, impacting operations"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 3,
+      "tool": "propose_priority_and_task",
+      "is_error": false,
+      "output": {
+        "task_id": "TASK-0001",
+        "ticket_id": "E-037",
+        "priority": "P1",
+        "title": "Webhook delay for Kestrel Robotics",
+        "owner_team": "platform",
+        "impact_summary": "Enterprise customer experiencing 2-hour webhook delay violating SLA",
+        "rationale": "Enterprise SLA requires 2-hour response, but webhooks are delayed by 2 hours, impacting operations",
+        "evidence_ids": [
+          "C-710"
+        ],
+        "status": "proposed_pending_pm_review"
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 4,
+      "text": "Okay, let me wrap this up. The customer is Kestrel Robotics on an Enterprise plan with a 2-hour SLA. Their webhooks are delayed by two hours, which violates the SLA. The platform team is responsible, and the priority is P1. I need to submit the note to the PM with all the details. Confidence is high because the SLA violation is clear. The note should mention the customer's plan, the delay, and the team involved. Let me make sure all evidence IDs are included and the categories are correct.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 4,
+      "tool": "submit_next_action_note",
+      "input": {
+        "category": "outage",
+        "priority": "P1",
+        "team": "platform",
+        "confidence": 0.95,
+        "confidence_reason": "Clear SLA violation for Enterprise customer with 2-hour response requirement",
+        "draft_reply": "",
+        "evidence_ids": [
+          "C-710",
+          "TASK-0001"
+        ],
+        "ticket_id": "E-037",
+        "action": "task_proposed",
+        "note": "Webhook delay for Kestrel Robotics (Enterprise, 600 seats) violates 2-hour SLA. Platform team (TASK-0001) to investigate 2-hour webhook delay impacting operations. Evidence: C-710."
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 4,
+      "tool": "submit_next_action_note",
+      "is_error": false,
+      "output": {
+        "status": "note_recorded",
+        "ticket_id": "E-037"
+      }
+    },
+    {
+      "type": "final_note",
+      "step": 4,
+      "note": {
+        "ticket_id": "E-037",
+        "action": "task_proposed",
+        "category": "outage",
+        "priority": "P1",
+        "team": "platform",
+        "confidence": 0.95,
+        "confidence_reason": "Clear SLA violation for Enterprise customer with 2-hour response requirement",
+        "note": "Webhook delay for Kestrel Robotics (Enterprise, 600 seats) violates 2-hour SLA. Platform team (TASK-0001) to investigate 2-hour webhook delay impacting operations. Evidence: C-710.",
+        "draft_reply": "",
+        "evidence_ids": [
+          "C-710",
+          "TASK-0001"
+        ]
+      }
+    }
+  ]
+}

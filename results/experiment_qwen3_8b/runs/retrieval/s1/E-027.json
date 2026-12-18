@@ -1,0 +1,185 @@
+{
+  "ticket_id": "E-027",
+  "variant": "retrieval",
+  "sample": 1,
+  "status": "completed",
+  "verified": true,
+  "failed_checks": [],
+  "action": "task_proposed",
+  "category": "outage",
+  "priority": "P1",
+  "team": "platform",
+  "confidence": 0.95,
+  "confidence_reason": "Enterprise SLA + 500 error pattern matches PT-023's P1 outage",
+  "evidence_ids": [
+    "PT-023",
+    "C-710"
+  ],
+  "tools_used": [
+    "lookup_customer",
+    "propose_priority_and_task",
+    "submit_next_action_note"
+  ],
+  "text_call_recovered": false,
+  "examples_given": [
+    "PT-023",
+    "PT-019",
+    "PT-007"
+  ],
+  "steps": 3,
+  "usage": {
+    "input_tokens": 2153,
+    "output_tokens": 840
+  },
+  "served_by": "qwen3:8b",
+  "error": null,
+  "expected": {
+    "category": "outage",
+    "priority": "P1",
+    "team": "platform",
+    "ambiguous": false
+  },
+  "events": [
+    {
+      "type": "start",
+      "ticket": {
+        "ticket_id": "E-027",
+        "customer_id": "C-710",
+        "subject": "API failing on every call",
+        "body": "Every API request returns HTTP 500 and our robot fleet integration has stopped."
+      },
+      "fail_tools": []
+    },
+    {
+      "type": "retrieval",
+      "ids": [
+        "PT-023",
+        "PT-019",
+        "PT-007"
+      ]
+    },
+    {
+      "type": "thinking",
+      "step": 1,
+      "text": "Okay, let's tackle this ticket. The customer is facing API calls returning HTTP 500 errors, which has stopped their robot fleet integration. First, I need to determine the priority and team.\n\nLooking at similar past tickets, PT-023 had a similar issue with API 502s and was categorized as an outage with P1 priority. The team was platform. Since the current ticket is about API failures (500 errors), it's likely an outage. The customer is Enterprise, which usually means higher priority. \n\nI should check the customer's account details to confirm their plan and SLA. Using lookup_customer with C-710. If they're on Enterprise, that supports P1. Also, the impact is significant since their integration is down, affecting operations. \n\nIf the lookup confirms Enterprise status, then P1 applies. The team would be platform since it's an API gateway issue. If there's no account info, maybe default to P1 due to the severity. Need to make sure to route to the correct team and set the right priority.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 1,
+      "tool": "lookup_customer",
+      "input": {
+        "customer_id": "C-710"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "tool": "lookup_customer",
+      "is_error": false,
+      "output": {
+        "customer_id": "C-710",
+        "company": "Kestrel Robotics",
+        "plan": "Enterprise",
+        "seats": 600,
+        "sla_response_hours": 2,
+        "open_tickets": 1
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 2,
+      "text": "Okay, let me process this. The customer C-710 is on an Enterprise plan with a 2-hour SLA. Their ticket is about API 500 errors, which is a critical issue affecting their robot fleet integration. Similar past tickets like PT-023 (API 502s) were P1 outages under the platform team. Since this is an Enterprise customer with a high SLA, and the error is a 500 (internal server error), it's likely a platform outage. The priority should be P1, team platform. The impact is significant with 600 seats affected. I need to propose this as a P1 task.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 2,
+      "tool": "propose_priority_and_task",
+      "input": {
+        "impact_summary": "Enterprise customer's robot fleet integration halted by API 500 errors",
+        "rationale": "Enterprise plan with SLA 2-hour response required for P1; 500 errors indicate platform-side outage",
+        "evidence_ids": [
+          "PT-023",
+          "C-710"
+        ],
+        "ticket_id": "E-027",
+        "priority": "P1",
+        "title": "API 500 Internal Server Error",
+        "owner_team": "platform"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 2,
+      "tool": "propose_priority_and_task",
+      "is_error": false,
+      "output": {
+        "task_id": "TASK-0001",
+        "ticket_id": "E-027",
+        "priority": "P1",
+        "title": "API 500 Internal Server Error",
+        "owner_team": "platform",
+        "impact_summary": "Enterprise customer's robot fleet integration halted by API 500 errors",
+        "rationale": "Enterprise plan with SLA 2-hour response required for P1; 500 errors indicate platform-side outage",
+        "evidence_ids": [
+          "PT-023",
+          "C-710"
+        ],
+        "status": "proposed_pending_pm_review"
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 3,
+      "text": "Okay, let me wrap this up. The customer has a critical issue with their API calls returning 500 errors, which is stopping their robot fleet. Since they're on an Enterprise plan with a 2-hour SLA, this is a P1 priority. The similar past ticket PT-023 also had an API outage and was P1. I proposed the task to the platform team. Now I need to submit the note to the PM with all the details and evidence.\n\nI should make sure the note includes the category as outage, priority P1, team platform, and confidence. The confidence is high because the customer is Enterprise, the error is a 500, and the past ticket supports this. The note needs to be under 90 words, so I'll keep it concise. Also, include the evidence IDs from the lookup and the similar ticket.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 3,
+      "tool": "submit_next_action_note",
+      "input": {
+        "category": "outage",
+        "priority": "P1",
+        "confidence": 0.95,
+        "confidence_reason": "Enterprise SLA + 500 error pattern matches PT-023's P1 outage",
+        "note": "P1 outage: C-710 (Enterprise) API 500 errors halt robot fleet. Task TASK-0001 proposed for platform team. Evidence: PT-023, C-710 lookup.",
+        "ticket_id": "E-027",
+        "action": "task_proposed",
+        "team": "platform",
+        "draft_reply": "",
+        "evidence_ids": [
+          "PT-023",
+          "C-710"
+        ]
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 3,
+      "tool": "submit_next_action_note",
+      "is_error": false,
+      "output": {
+        "status": "note_recorded",
+        "ticket_id": "E-027"
+      }
+    },
+    {
+      "type": "final_note",
+      "step": 3,
+      "note": {
+        "ticket_id": "E-027",
+        "action": "task_proposed",
+        "category": "outage",
+        "priority": "P1",
+        "team": "platform",
+        "confidence": 0.95,
+        "confidence_reason": "Enterprise SLA + 500 error pattern matches PT-023's P1 outage",
+        "note": "P1 outage: C-710 (Enterprise) API 500 errors halt robot fleet. Task TASK-0001 proposed for platform team. Evidence: PT-023, C-710 lookup.",
+        "draft_reply": "",
+        "evidence_ids": [
+          "PT-023",
+          "C-710"
+        ]
+      }
+    }
+  ]
+}

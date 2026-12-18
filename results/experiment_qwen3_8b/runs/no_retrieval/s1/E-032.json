@@ -1,0 +1,205 @@
+{
+  "ticket_id": "E-032",
+  "variant": "no_retrieval",
+  "sample": 1,
+  "status": "completed",
+  "verified": true,
+  "failed_checks": [],
+  "action": "task_proposed",
+  "category": "bug",
+  "priority": "P2",
+  "team": "mobile",
+  "confidence": 0.8,
+  "confidence_reason": "Business plan with SLA impacted 140 users via core feature",
+  "evidence_ids": [
+    "F-06",
+    "TASK-0001"
+  ],
+  "tools_used": [
+    "search_faq",
+    "lookup_customer",
+    "propose_priority_and_task",
+    "submit_next_action_note"
+  ],
+  "text_call_recovered": false,
+  "examples_given": [],
+  "steps": 4,
+  "usage": {
+    "input_tokens": 1737,
+    "output_tokens": 1116
+  },
+  "served_by": "qwen3:8b",
+  "error": null,
+  "expected": {
+    "category": "bug",
+    "priority": "P2",
+    "team": "mobile",
+    "ambiguous": true,
+    "why": "Many users with no workaround (P2) vs single feature (P3); precedent PT-027 says P2."
+  },
+  "events": [
+    {
+      "type": "start",
+      "ticket": {
+        "ticket_id": "E-032",
+        "customer_id": "C-751",
+        "subject": "Android notifications stopped",
+        "body": "Since the last update none of our teachers get notifications on Android."
+      },
+      "fail_tools": []
+    },
+    {
+      "type": "thinking",
+      "step": 1,
+      "text": "Okay, let's tackle this ticket. The customer is saying that after the last update, none of their teachers are getting notifications on Android. First, I need to figure out what category this falls into. The subject is about notifications not working, which sounds like a bug. The body mentions an update, so maybe a recent change caused this issue.\n\nNext, I should check if this is a known issue in the FAQ. Let me call the search_faq function with keywords like \"notifications\" and \"Android\". If there's a matching FAQ entry, I can resolve it with an answer. But if not, I need to proceed further.\n\nSince the customer mentioned an update, it could be a regression or a new bug. The affected users are teachers using Android, which might be a significant group. To determine priority, I need to check the customer's plan and SLA. So I'll use lookup_customer with the customer_id C-751. If they're on a higher plan (like Enterprise), the priority might be P1 or P2. \n\nIf the lookup shows they have a high SLA or many affected users, then it's a P1 or P2. Otherwise, it might be P3. The team responsible would likely be mobile, as it's an Android app issue. If the FAQ doesn't have an answer, I'll need to propose a task to the mobile team. Also, I should check if there's any error message or steps to reproduce mentioned, but the customer didn't provide those. Maybe I need to ask for more details, but since the issue is specific, perhaps it's better to proceed with the task proposal after checking the customer's details.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 1,
+      "tool": "search_faq",
+      "input": {
+        "query": "Android notifications"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "tool": "search_faq",
+      "is_error": false,
+      "output": {
+        "query": "Android notifications",
+        "results": [
+          {
+            "faq_id": "F-06",
+            "score": 0.5,
+            "match": true,
+            "question": "Which mobile app versions are supported?",
+            "answer": "We support the two most recent major versions of the iOS and Android apps. Update from the App Store or Google Play."
+          }
+        ],
+        "summary": "1 matching entries"
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 2,
+      "text": "Okay, the customer's issue is about Android notifications stopping after an update. I first checked the FAQ for any relevant answers. The search found a FAQ entry about supported mobile app versions, but it doesn't directly address notification issues. Since the FAQ doesn't provide a solution, I need to consider other steps.\n\nNext, I should check the customer's account details to determine priority. The customer ID is C-751, so I'll use lookup_customer. If they have a high SLA or are an Enterprise user, the priority might be higher. Even if not, the issue affects multiple teachers, which could justify a higher priority. The team would likely be mobile, as it's an Android app problem. I'll prepare a task proposal for the mobile team, noting the potential impact. Since the FAQ didn't answer, I can't use \"faq_answer\". The next step is to look up the customer's details to assess priority accurately.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 2,
+      "tool": "lookup_customer",
+      "input": {
+        "customer_id": "C-751"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 2,
+      "tool": "lookup_customer",
+      "is_error": false,
+      "output": {
+        "customer_id": "C-751",
+        "company": "Tidewater Schools",
+        "plan": "Business",
+        "seats": 140,
+        "sla_response_hours": 12,
+        "open_tickets": 1
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 3,
+      "text": "Okay, let me process this. The customer is Tidewater Schools on a Business plan with 140 seats. Their SLA is 12 hours, and they have one open ticket. The issue is Android notifications stopping for teachers. Since the problem affects multiple users (140 seats), even though it's not an outage, it's a significant disruption. The previous FAQ didn't help, so I need to route this as a bug. The mobile team owns Android app issues. Priority P2 because it's a core feature (notifications) broken for many users. The task should be for the mobile team to investigate. Confidence is moderate since the exact cause isn't clear yet, but the impact justifies P2. The note should explain this reasoning.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 3,
+      "tool": "propose_priority_and_task",
+      "input": {
+        "rationale": "Core feature (notifications) broken for many users on a paid plan with SLA requirements",
+        "evidence_ids": [
+          "F-06"
+        ],
+        "ticket_id": "E-032",
+        "priority": "P2",
+        "title": "Android notifications failure for Tidewater Schools",
+        "owner_team": "mobile",
+        "impact_summary": "140 Business plan users (teachers) unable to receive critical notifications"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 3,
+      "tool": "propose_priority_and_task",
+      "is_error": false,
+      "output": {
+        "task_id": "TASK-0001",
+        "ticket_id": "E-032",
+        "priority": "P2",
+        "title": "Android notifications failure for Tidewater Schools",
+        "owner_team": "mobile",
+        "impact_summary": "140 Business plan users (teachers) unable to receive critical notifications",
+        "rationale": "Core feature (notifications) broken for many users on a paid plan with SLA requirements",
+        "evidence_ids": [
+          "F-06"
+        ],
+        "status": "proposed_pending_pm_review"
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 4,
+      "text": "Okay, let me wrap this up. The customer ticket E-032 is about Android notifications stopping for Tidewater Schools. After checking the FAQ and customer details, I proposed a P2 priority task for the mobile team. The PM needs to review this. Now, I should submit the next action note with the details. The category is a bug, priority P2, team mobile. Confidence is 0.8 because the customer is on a Business plan with SLA, and the issue affects many users. The note should explain the reasoning and the task proposal.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 4,
+      "tool": "submit_next_action_note",
+      "input": {
+        "confidence": 0.8,
+        "note": "Ticket E-032: Android notifications failed for Tidewater Schools' 140 teachers. Proposed P2 task for mobile team to investigate post-update notification issues. Evidence: FAQ F-06 on app support.",
+        "evidence_ids": [
+          "F-06",
+          "TASK-0001"
+        ],
+        "action": "task_proposed",
+        "confidence_reason": "Business plan with SLA impacted 140 users via core feature",
+        "draft_reply": "",
+        "ticket_id": "E-032",
+        "category": "bug",
+        "priority": "P2",
+        "team": "mobile"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 4,
+      "tool": "submit_next_action_note",
+      "is_error": false,
+      "output": {
+        "status": "note_recorded",
+        "ticket_id": "E-032"
+      }
+    },
+    {
+      "type": "final_note",
+      "step": 4,
+      "note": {
+        "ticket_id": "E-032",
+        "action": "task_proposed",
+        "category": "bug",
+        "priority": "P2",
+        "team": "mobile",
+        "confidence": 0.8,
+        "confidence_reason": "Business plan with SLA impacted 140 users via core feature",
+        "note": "Ticket E-032: Android notifications failed for Tidewater Schools' 140 teachers. Proposed P2 task for mobile team to investigate post-update notification issues. Evidence: FAQ F-06 on app support.",
+        "draft_reply": "",
+        "evidence_ids": [
+          "F-06",
+          "TASK-0001"
+        ]
+      }
+    }
+  ]
+}

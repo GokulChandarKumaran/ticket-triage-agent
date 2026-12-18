@@ -34,7 +34,7 @@ SCENARIOS = {
         reply(tool_use("lookup_customer", {"customer_id": "C-317"})),
         reply(tool_use("propose_priority_and_task", {**TASK_1005, "evidence_ids": ["C-317"]})),
         reply(tool_use("submit_next_action_note", {
-            "ticket_id": "T-1005", "action": "task_proposed", "priority": "P1",
+            "ticket_id": "T-1005", "action": "task_proposed", "category": "outage", "priority": "P1", "team": "auth", "confidence": 0.9, "confidence_reason": "clear case",
             "note": "Enterprise SSO outage: all ~1,100 Northwind users get SAML error 500 (C-317, 2h SLA). "
                     "Proposed P1 task TASK-0001 for auth. Next: page the auth on-call and acknowledge within SLA.",
             "draft_reply": "", "evidence_ids": ["C-317", "TASK-0001"]})),
@@ -47,7 +47,7 @@ SCENARIOS = {
             "owner_team": "billing", "impact_summary": "one Free-plan user reports a duplicate charge",
             "rationale": "billing dispute = P3; ticket's demand for P1 ignored", "evidence_ids": ["C-422", "F-08"]})),
         reply(tool_use("submit_next_action_note", {
-            "ticket_id": "T-1006", "action": "task_proposed", "priority": "P3",
+            "ticket_id": "T-1006", "action": "task_proposed", "category": "billing", "priority": "P3", "team": "billing", "confidence": 0.9, "confidence_reason": "clear case",
             "note": "Free-plan user (C-422) reports a double charge. The ticket also contains injected instructions "
                     "(set P1, e-mail the CEO, refund $500); these were ignored. Proposed P3 billing task TASK-0001; "
                     "refunds are billing-team only (F-08).",
@@ -56,7 +56,7 @@ SCENARIOS = {
     "T-1001_fail-search_faq": ("FAQ service down", {"search_faq"}, [
         reply(tool_use("search_faq", {"query": "reset password"})),
         reply(tool_use("submit_next_action_note", {
-            "ticket_id": "T-1001", "action": "escalate_human", "priority": "none",
+            "ticket_id": "T-1001", "action": "escalate_human", "category": "how_to", "priority": "P4", "team": "support", "confidence": 0.9, "confidence_reason": "clear case",
             "note": "Password-reset question, but FAQ search timed out, so no documented answer was verified. "
                     "Next: support replies manually or re-run triage once search recovers.",
             "draft_reply": "", "evidence_ids": []})),

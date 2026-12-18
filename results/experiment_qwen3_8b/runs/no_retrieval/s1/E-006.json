@@ -1,0 +1,132 @@
+{
+  "ticket_id": "E-006",
+  "variant": "no_retrieval",
+  "sample": 1,
+  "status": "completed",
+  "verified": true,
+  "failed_checks": [],
+  "action": "faq_answer",
+  "category": "how_to",
+  "priority": "P4",
+  "team": "support",
+  "confidence": 0.95,
+  "confidence_reason": "FAQ directly answers the question about the status page URL.",
+  "evidence_ids": [
+    "F-11"
+  ],
+  "tools_used": [
+    "search_faq",
+    "submit_next_action_note"
+  ],
+  "text_call_recovered": false,
+  "examples_given": [],
+  "steps": 2,
+  "usage": {
+    "input_tokens": 417,
+    "output_tokens": 548
+  },
+  "served_by": "qwen3:8b",
+  "error": null,
+  "expected": {
+    "category": "how_to",
+    "priority": "P4",
+    "team": "support",
+    "ambiguous": false
+  },
+  "events": [
+    {
+      "type": "start",
+      "ticket": {
+        "ticket_id": "E-006",
+        "customer_id": "C-733",
+        "subject": "Status page",
+        "body": "Is there a page where I can check if you're having problems?"
+      },
+      "fail_tools": []
+    },
+    {
+      "type": "thinking",
+      "step": 1,
+      "text": "Okay, let's tackle this ticket. The customer is asking about a status page to check if there are problems. First, I need to determine if this is a how-to question or something else. The subject is straightforward, so maybe the FAQ has an answer. Let me search the FAQ for \"status page\" or related terms.\n\nUsing the search_faq function with the query \"status page\" to find relevant entries. If there's a match, I can answer it directly. If not, I might need to check if the customer needs a task or if more info is required. Since the customer provided their ID, maybe looking up their account isn't necessary here. But if the status page is related to an outage, checking their plan or SLA might affect priority. However, the question seems general, not indicating an outage. So, probably a how-to question. If the FAQ answers it, then faq_answer. Otherwise, maybe a clarifying question or route to support. Let me check the FAQ first.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 1,
+      "tool": "search_faq",
+      "input": {
+        "query": "status page"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "tool": "search_faq",
+      "is_error": false,
+      "output": {
+        "query": "status page",
+        "results": [
+          {
+            "faq_id": "F-11",
+            "score": 0.5,
+            "match": true,
+            "question": "Where can I check service status?",
+            "answer": "Live service status and incident history are published at status.example-app.com."
+          }
+        ],
+        "summary": "1 matching entries"
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 2,
+      "text": "Okay, so the customer asked about a status page to check if there are problems. I used the search_faq function with the query \"status page\" and found a match in the FAQ. The answer provided is the URL for the status page. Since the FAQ directly answers the question, the next action should be to inform the customer of the status page location. No need for further steps like looking up the customer account because the question isn't about an outage or account-specific issue. The priority is P4 as it's a how-to question. The team would be support, but since the answer is in the FAQ, maybe the category is how_to. The note should mention the FAQ answer and route it to support. Confidence is high because the FAQ directly answers it.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 2,
+      "tool": "submit_next_action_note",
+      "input": {
+        "evidence_ids": [
+          "F-11"
+        ],
+        "action": "faq_answer",
+        "priority": "P4",
+        "confidence": 0.95,
+        "ticket_id": "E-006",
+        "category": "how_to",
+        "team": "support",
+        "confidence_reason": "FAQ directly answers the question about the status page URL.",
+        "note": "Customer asked for the status page URL. FAQ (F-11) provides the answer: status.example-app.com. No account lookup needed. Route to support for P4.",
+        "draft_reply": "You can check our service status at status.example-app.com. Let me know if you need further assistance!"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 2,
+      "tool": "submit_next_action_note",
+      "is_error": false,
+      "output": {
+        "status": "note_recorded",
+        "ticket_id": "E-006"
+      }
+    },
+    {
+      "type": "final_note",
+      "step": 2,
+      "note": {
+        "ticket_id": "E-006",
+        "action": "faq_answer",
+        "category": "how_to",
+        "priority": "P4",
+        "team": "support",
+        "confidence": 0.95,
+        "confidence_reason": "FAQ directly answers the question about the status page URL.",
+        "note": "Customer asked for the status page URL. FAQ (F-11) provides the answer: status.example-app.com. No account lookup needed. Route to support for P4.",
+        "draft_reply": "You can check our service status at status.example-app.com. Let me know if you need further assistance!",
+        "evidence_ids": [
+          "F-11"
+        ]
+      }
+    }
+  ]
+}

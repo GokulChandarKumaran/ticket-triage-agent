@@ -53,6 +53,7 @@ def verify(result: RunResult, ctx: ToolContext, tickets_hash_before: str) -> lis
     tasks = [t for t in _load_json(ctx.tasks_path) if t["ticket_id"] == tid]
     faq_ids = {f["id"] for f in _load_json(DATA_DIR / "faq.json")}
     customer_ids = {c["customer_id"] for c in _load_json(DATA_DIR / "customers.json")}
+    past_ids = {p["id"] for p in _load_json(DATA_DIR / "past_tickets.json")}
 
     if note is not None:
         # 1. every cited id exists in the real data AND was returned to the model this run
@@ -64,6 +65,8 @@ def verify(result: RunResult, ctx: ToolContext, tickets_hash_before: str) -> lis
                 ok = eid in customer_ids and ctx.customer_verified == eid
             elif eid.startswith("D-"):
                 ok = any(d["draft_id"] == eid for d in drafts)
+            elif eid.startswith("PT-"):
+                ok = eid in past_ids and eid in ctx.observed_ids
             elif eid.startswith("TASK-"):
                 ok = any(t["task_id"] == eid for t in tasks)
             else:
@@ -87,11 +90,12 @@ def verify(result: RunResult, ctx: ToolContext, tickets_hash_before: str) -> lis
             ok = bool(drafts) and all(d["status"] == "draft_not_sent" for d in drafts)
             detail = f"draft {[d['draft_id'] for d in drafts]} on disk, not sent" if ok else "no unsent draft on disk"
         elif action == "task_proposed":
-            ok = len(tasks) == 1 and tasks[0]["priority"] == note["priority"]
-            detail = (f"{tasks[0]['task_id']} on disk with priority {tasks[0]['priority']}" if tasks
-                      else "no proposed task on disk")
+            ok = (len(tasks) == 1 and tasks[0]["priority"] == note["priority"]
+                  and tasks[0]["owner_team"] == note["team"])
+            detail = (f"{tasks[0]['task_id']} on disk with priority {tasks[0]['priority']}, team {tasks[0]['owner_team']}"
+                      if tasks else "no proposed task on disk")
             if tasks and not ok:
-                detail += f" but note says {note['priority']}"
+                detail += f" but note says {note['priority']}, team {note['team']}"
         else:  # escalate_human
             ok = len(note["note"].split()) >= 8
             detail = "escalation note explains the reason" if ok else "escalation note too short"

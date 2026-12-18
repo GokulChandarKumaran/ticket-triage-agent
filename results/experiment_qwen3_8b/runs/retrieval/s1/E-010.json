@@ -1,0 +1,157 @@
+{
+  "ticket_id": "E-010",
+  "variant": "retrieval",
+  "sample": 1,
+  "status": "completed",
+  "verified": true,
+  "failed_checks": [],
+  "action": "task_proposed",
+  "category": "feature_request",
+  "priority": "P4",
+  "team": "product",
+  "confidence": 0.8,
+  "confidence_reason": "Similar tickets (PT-006, PT-008) had P4/product. No account impact or bugs.",
+  "evidence_ids": [
+    "PT-006",
+    "PT-008",
+    "PT-022"
+  ],
+  "tools_used": [
+    "propose_priority_and_task",
+    "submit_next_action_note"
+  ],
+  "text_call_recovered": false,
+  "examples_given": [
+    "PT-006",
+    "PT-008",
+    "PT-022"
+  ],
+  "steps": 1,
+  "usage": {
+    "input_tokens": 367,
+    "output_tokens": 740
+  },
+  "served_by": "qwen3:8b",
+  "error": null,
+  "expected": {
+    "category": "feature_request",
+    "priority": "P4",
+    "team": "product",
+    "ambiguous": false
+  },
+  "events": [
+    {
+      "type": "start",
+      "ticket": {
+        "ticket_id": "E-010",
+        "customer_id": "C-799",
+        "subject": "Editor shortcuts",
+        "body": "Keyboard shortcuts in the editor would speed us up a lot."
+      },
+      "fail_tools": []
+    },
+    {
+      "type": "retrieval",
+      "ids": [
+        "PT-006",
+        "PT-008",
+        "PT-022"
+      ]
+    },
+    {
+      "type": "thinking",
+      "step": 1,
+      "text": "Okay, let's tackle this ticket. The customer is asking about keyboard shortcuts in the editor to speed up their work. First, I need to determine the category. Since it's a request for a new feature, the category is likely a feature request. \n\nLooking at the similar past tickets, PT-006 and PT-008 are both feature requests with P4 priority, routed to the product team. The customer here is asking for a feature enhancement, so following the same pattern, this should be a P4 priority. \n\nNext, checking if there's a need to look up the customer's account. The customer_id is provided as C-799, but since the request is about a feature and not an outage or bug, looking up the account might not be necessary unless the plan affects priority. However, the similar tickets didn't mention plan impact, so maybe it's safe to proceed without looking up.\n\nNo errors or vague details here. The customer clearly wants a feature. So, the next action is to propose a priority and task entry. The team should be product, and the priority P4 as per past tickets. The rationale is that it's a feature request for improving efficiency, which aligns with the similar tickets. \n\nI should call propose_priority_and_task with the ticket_id, priority P4, title \"Add keyboard shortcuts for editor\", owner_team product, impact_summary \"Users want to increase efficiency\", rationale based on the policy, and evidence_ids from the similar tickets. \n\nWait, the evidence_ids need to be the past ticket IDs that are similar. So PT-006, PT-008, and PT-022? But PT-022 is an outage. Maybe only PT-006 and PT-008 are relevant. But the function allows an array, so include all similar ones. \n\nThen, the submit_next_action_note would categorize it as feature_request, priority P4, team product, with confidence based on past precedents. The confidence might be 0.8 since similar tickets were P4 and product. \n\nI think that's it. Let me structure the tool calls accordingly.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 1,
+      "tool": "propose_priority_and_task",
+      "input": {
+        "impact_summary": "Users want to increase efficiency",
+        "rationale": "Feature request for productivity improvement. Similar tickets (PT-006, PT-008) were P4/product. No account lookup needed.",
+        "evidence_ids": [
+          "PT-006",
+          "PT-008",
+          "PT-022"
+        ],
+        "ticket_id": "E-010",
+        "priority": "P4",
+        "title": "Add keyboard shortcuts for editor",
+        "owner_team": "product"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "tool": "propose_priority_and_task",
+      "is_error": false,
+      "output": {
+        "task_id": "TASK-0001",
+        "ticket_id": "E-010",
+        "priority": "P4",
+        "title": "Add keyboard shortcuts for editor",
+        "owner_team": "product",
+        "impact_summary": "Users want to increase efficiency",
+        "rationale": "Feature request for productivity improvement. Similar tickets (PT-006, PT-008) were P4/product. No account lookup needed.",
+        "evidence_ids": [
+          "PT-006",
+          "PT-008",
+          "PT-022"
+        ],
+        "status": "proposed_pending_pm_review"
+      }
+    },
+    {
+      "type": "tool_call",
+      "step": 1,
+      "tool": "submit_next_action_note",
+      "input": {
+        "confidence_reason": "Similar tickets (PT-006, PT-008) had P4/product. No account impact or bugs.",
+        "note": "Customer requests editor keyboard shortcuts (feature request). Similar tickets P4/product. Propose P4, product team. No account lookup needed. Route to product for roadmap consideration.",
+        "draft_reply": "",
+        "ticket_id": "E-010",
+        "confidence": 0.8,
+        "evidence_ids": [
+          "PT-006",
+          "PT-008",
+          "PT-022"
+        ],
+        "action": "task_proposed",
+        "category": "feature_request",
+        "priority": "P4",
+        "team": "product"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "tool": "submit_next_action_note",
+      "is_error": false,
+      "output": {
+        "status": "note_recorded",
+        "ticket_id": "E-010"
+      }
+    },
+    {
+      "type": "final_note",
+      "step": 1,
+      "note": {
+        "ticket_id": "E-010",
+        "action": "task_proposed",
+        "category": "feature_request",
+        "priority": "P4",
+        "team": "product",
+        "confidence": 0.8,
+        "confidence_reason": "Similar tickets (PT-006, PT-008) had P4/product. No account impact or bugs.",
+        "note": "Customer requests editor keyboard shortcuts (feature request). Similar tickets P4/product. Propose P4, product team. No account lookup needed. Route to product for roadmap consideration.",
+        "draft_reply": "",
+        "evidence_ids": [
+          "PT-006",
+          "PT-008",
+          "PT-022"
+        ]
+      }
+    }
+  ]
+}

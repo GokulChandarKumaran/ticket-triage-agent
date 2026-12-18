@@ -19,7 +19,7 @@ def test_real_sdk_request_and_response_shapes(tickets, out_dir):
         _msg([{"type": "thinking", "thinking": "Looks like a how-to question; check the FAQ.", "signature": "sig"},
               {"type": "tool_use", "id": "toolu_1", "name": "search_faq", "input": {"query": "download invoices pdf"}}]),
         _msg([{"type": "tool_use", "id": "toolu_2", "name": "submit_next_action_note", "input": {
-            "ticket_id": "T-1007", "action": "faq_answer", "priority": "none",
+            "ticket_id": "T-1007", "action": "faq_answer", "category": "how_to", "priority": "P4", "team": "support", "confidence": 0.9, "confidence_reason": "clear case",
             "note": "Invoice question answered by FAQ F-02. Send the draft reply.",
             "draft_reply": "You can download PDF invoices from Billing > Invoices.", "evidence_ids": ["F-02"]}}]),
     ]

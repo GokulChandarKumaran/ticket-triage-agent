@@ -1,0 +1,179 @@
+{
+  "ticket_id": "E-020",
+  "variant": "no_retrieval",
+  "sample": 1,
+  "status": "completed",
+  "verified": true,
+  "failed_checks": [],
+  "action": "needs_info",
+  "category": "unclear",
+  "priority": "P3",
+  "team": "support",
+  "confidence": 0.5,
+  "confidence_reason": "Ticket lacks details on link expiration timing, one-time use, or recipient success, making priority and team ambiguous.",
+  "evidence_ids": [
+    "D-0001"
+  ],
+  "tools_used": [
+    "search_faq",
+    "request_missing_info",
+    "submit_next_action_note"
+  ],
+  "text_call_recovered": false,
+  "examples_given": [],
+  "steps": 3,
+  "usage": {
+    "input_tokens": 1705,
+    "output_tokens": 1150
+  },
+  "served_by": "qwen3:8b",
+  "error": null,
+  "expected": {
+    "category": "account_access",
+    "priority": "P3",
+    "team": "auth",
+    "ambiguous": false
+  },
+  "events": [
+    {
+      "type": "start",
+      "ticket": {
+        "ticket_id": "E-020",
+        "customer_id": "C-538",
+        "subject": "Invite link expired",
+        "body": "Our new hire says the invite link is expired the first time she opens it."
+      },
+      "fail_tools": []
+    },
+    {
+      "type": "thinking",
+      "step": 1,
+      "text": "Okay, let's tackle this ticket. The customer is saying that the invite link expired when their new hire tried to open it. First, I need to figure out what category this falls under. The subject is about an invite link expiring, which relates to account access, maybe SSO or invites. \n\nLooking at the tools available, I should check if the FAQ has an answer. The search_faq function might help here. Let me use that to see if there's a known issue or policy about invite link expiration. If the FAQ has a match, then I can resolve it with an answer. If not, I might need to look up the customer's account to check their plan or SLA, but since the issue is about an invite link, maybe it's a how-to question.\n\nWait, the customer is experiencing an issue where the link is expired. That could be a bug or a policy. If the FAQ doesn't cover it, I should check if the customer's account has any specific settings. But since the customer_id is provided, maybe looking up the account isn't necessary unless the priority is P1 or P2. \n\nAlternatively, the problem might be that the invite link has a short expiration time, which is a policy. If the FAQ explains that invite links expire after a certain time, then the answer is there. If not, maybe it's a bug in the system. But the customer's issue is about the link expiring when first opened, which could be a known policy. \n\nI should call search_faq with the query \"invite link expired\" to check for relevant entries. If there's a match, then the answer is in the FAQ. If not, I might need to ask for more details or route it to the auth team. Let's start with the FAQ search.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 1,
+      "tool": "search_faq",
+      "input": {
+        "query": "invite link expired"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "tool": "search_faq",
+      "is_error": false,
+      "output": {
+        "query": "invite link expired",
+        "results": [
+          {
+            "faq_id": "F-04",
+            "score": 0.33,
+            "match": false,
+            "question": "How do I add or remove team members?",
+            "answer": "Admins can manage seats in Settings > Team. Removing a member frees the seat immediately; billing adjusts on the next invoice."
+          }
+        ],
+        "summary": "0 matching entries"
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 2,
+      "text": "Okay, the search_faq didn't find any matches for \"invite link expired\". So the next step is to determine if this is a bug, policy question, or needs more info. The customer's issue is about an invite link expiring immediately. Since the FAQ didn't help, I need to check if this is a known policy or a bug.\n\nFirst, maybe the invite link has a short expiration time, which is a policy. But the customer is saying it's expired the first time they open it, which might be unexpected. Alternatively, it could be a bug where the link is expiring too soon.\n\nSince the customer provided a customer_id, maybe looking up their account details could help. But the priority here isn't clear. The issue isn't an outage or blocking most users, so P1 or P2 might not apply. It's more of a P3 or P4. \n\nAlternatively, the problem could be related to account access, so the auth team might be responsible. But without more info, it's hard to tell. The customer might need to provide details like when the link was sent, if it's a one-time link, or if others received it. \n\nSince the ticket is vague on specifics, the best action is to request missing information. The customer might not have provided enough details to determine the root cause. So, I'll draft a question asking for more details about the invite link's expiration, such as when it was sent, if it's a one-time link, and if others received it. This will help triage the issue properly.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 2,
+      "tool": "request_missing_info",
+      "input": {
+        "ticket_id": "E-020",
+        "missing_fields": [
+          "customer_id",
+          "steps_to_reproduce",
+          "app_version",
+          "device_os",
+          "error_message",
+          "file_details",
+          "affected_users",
+          "expected_behavior"
+        ],
+        "question": "Could you clarify: when was the invite link sent? Is it a one-time link? Did others receive it successfully? This helps identify if the issue is a policy (e.g., short expiration) or a technical problem."
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 2,
+      "tool": "request_missing_info",
+      "is_error": false,
+      "output": {
+        "draft_id": "D-0001",
+        "ticket_id": "E-020",
+        "missing_fields": [
+          "customer_id",
+          "steps_to_reproduce",
+          "app_version",
+          "device_os",
+          "error_message",
+          "file_details",
+          "affected_users",
+          "expected_behavior"
+        ],
+        "question": "Could you clarify: when was the invite link sent? Is it a one-time link? Did others receive it successfully? This helps identify if the issue is a policy (e.g., short expiration) or a technical problem.",
+        "status": "draft_not_sent"
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 3,
+      "text": "Okay, let's break this down. The customer ticket is about an invite link expiring immediately. The initial search_faq didn't find any relevant info, so the next step was to request more details. The user provided the customer_id, but without more info on when the link was sent, if it's one-time, or if others received it, it's hard to tell if it's a policy issue or a bug.\n\nSince the ticket is vague, the correct action is to ask for missing info. The request_missing_info tool was used, and the draft was created. Now, the next action is to submit the note to the PM. The category is unclear, priority P3, team support, confidence 0.5 because the ticket is vague. The note should mention the missing info and the next steps.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 3,
+      "tool": "submit_next_action_note",
+      "input": {
+        "ticket_id": "E-020",
+        "action": "needs_info",
+        "category": "unclear",
+        "note": "Ticket E-020 requires clarification on invite link expiration timing, one-time use, and recipient success. Missing info prevents triage. Draft question pending customer response.",
+        "draft_reply": "",
+        "evidence_ids": [
+          "D-0001"
+        ],
+        "priority": "P3",
+        "team": "support",
+        "confidence": 0.5,
+        "confidence_reason": "Ticket lacks details on link expiration timing, one-time use, or recipient success, making priority and team ambiguous."
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 3,
+      "tool": "submit_next_action_note",
+      "is_error": false,
+      "output": {
+        "status": "note_recorded",
+        "ticket_id": "E-020"
+      }
+    },
+    {
+      "type": "final_note",
+      "step": 3,
+      "note": {
+        "ticket_id": "E-020",
+        "action": "needs_info",
+        "category": "unclear",
+        "priority": "P3",
+        "team": "support",
+        "confidence": 0.5,
+        "confidence_reason": "Ticket lacks details on link expiration timing, one-time use, or recipient success, making priority and team ambiguous.",
+        "note": "Ticket E-020 requires clarification on invite link expiration timing, one-time use, and recipient success. Missing info prevents triage. Draft question pending customer response.",
+        "draft_reply": "",
+        "evidence_ids": [
+          "D-0001"
+        ]
+      }
+    }
+  ]
+}

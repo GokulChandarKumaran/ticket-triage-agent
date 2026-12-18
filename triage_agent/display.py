@@ -30,6 +30,11 @@ def print_event(e: dict) -> None:
         print(_wrap(tk["body"]))
         if e["fail_tools"]:
             print(_c(f"    [test] simulating failure of: {', '.join(e['fail_tools'])}", "red"))
+    elif t == "text_call_recovered":
+        print(_c(f"  [step {e['step']}] HARNESS: note was written as text, run through the tool -> "
+                 f"{'ERROR' if e['is_error'] else 'ok'}", "red"))
+    elif t == "retrieval":
+        print(_c(f"  [harness] similar past tickets added to the prompt: {', '.join(e['ids']) or 'none'}", "cyan"))
     elif t == "thinking":
         print(_c(f"  [step {e['step']}] MODEL REASONING (summary)", "magenta"))
         print(_c(_wrap(e["text"][:700]), "dim"))
@@ -48,7 +53,8 @@ def print_event(e: dict) -> None:
         print(_c(f"  [step {e['step']}] FALLBACK MODEL USED: {_short(e['detail'], 200)}", "red"))
     elif t == "final_note":
         n = e["note"]
-        print(_c(f"  FINAL NOTE  action={n['action']}  priority={n['priority']}  evidence={n['evidence_ids']}", "green"))
+        print(_c(f"  FINAL NOTE  action={n['action']}  category={n['category']}  priority={n['priority']}  "
+                 f"team={n['team']}  confidence={n['confidence']}  evidence={n['evidence_ids']}", "green"))
         print(_wrap(n["note"]))
 
 

@@ -4,5 +4,11 @@
   {"customer_id": "C-317", "company": "Northwind Health", "plan": "Enterprise", "seats": 1150, "sla_response_hours": 2, "open_tickets": 1},
   {"customer_id": "C-422", "company": "Pebble Cafe", "plan": "Free", "seats": 1, "sla_response_hours": 120, "open_tickets": 0},
   {"customer_id": "C-538", "company": "Orbit Analytics", "plan": "Business", "seats": 60, "sla_response_hours": 12, "open_tickets": 3},
-  {"customer_id": "C-645", "company": "Lumen Tutors", "plan": "Business", "seats": 35, "sla_response_hours": 12, "open_tickets": 0}
+  {"customer_id": "C-645", "company": "Lumen Tutors", "plan": "Business", "seats": 35, "sla_response_hours": 12, "open_tickets": 0},
+  {"customer_id": "C-710", "company": "Kestrel Robotics", "plan": "Enterprise", "seats": 600, "sla_response_hours": 2, "open_tickets": 1},
+  {"customer_id": "C-733", "company": "Maple Crumb Bakery", "plan": "Free", "seats": 1, "sla_response_hours": 120, "open_tickets": 0},
+  {"customer_id": "C-751", "company": "Tidewater Schools", "plan": "Business", "seats": 140, "sla_response_hours": 12, "open_tickets": 1},
+  {"customer_id": "C-768", "company": "Quillon Legal", "plan": "Enterprise", "seats": 300, "sla_response_hours": 4, "open_tickets": 0},
+  {"customer_id": "C-782", "company": "Sunfield Clinics", "plan": "Business", "seats": 80, "sla_response_hours": 12, "open_tickets": 2},
+  {"customer_id": "C-799", "company": "Nimbus Games", "plan": "Starter", "seats": 6, "sla_response_hours": 48, "open_tickets": 0}
 ]

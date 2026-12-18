@@ -1,0 +1,154 @@
+{
+  "ticket_id": "E-004",
+  "variant": "retrieval",
+  "sample": 1,
+  "status": "completed",
+  "verified": true,
+  "failed_checks": [],
+  "action": "faq_answer",
+  "category": "how_to",
+  "priority": "P4",
+  "team": "support",
+  "confidence": 0.95,
+  "confidence_reason": "Direct match in FAQ answers the how-to question about CSV exports.",
+  "evidence_ids": [
+    "F-03",
+    "PT-025"
+  ],
+  "tools_used": [
+    "search_faq",
+    "submit_next_action_note"
+  ],
+  "text_call_recovered": false,
+  "examples_given": [
+    "PT-014",
+    "PT-025",
+    "PT-024"
+  ],
+  "steps": 2,
+  "usage": {
+    "input_tokens": 1256,
+    "output_tokens": 766
+  },
+  "served_by": "qwen3:8b",
+  "error": null,
+  "expected": {
+    "category": "how_to",
+    "priority": "P4",
+    "team": "support",
+    "ambiguous": false
+  },
+  "events": [
+    {
+      "type": "start",
+      "ticket": {
+        "ticket_id": "E-004",
+        "customer_id": "C-538",
+        "subject": "Getting the monthly report as CSV",
+        "body": "How can I download the monthly usage report as a CSV file?"
+      },
+      "fail_tools": []
+    },
+    {
+      "type": "retrieval",
+      "ids": [
+        "PT-014",
+        "PT-025",
+        "PT-024"
+      ]
+    },
+    {
+      "type": "thinking",
+      "step": 1,
+      "text": "Okay, let's tackle this ticket. The customer is asking how to download the monthly usage report as a CSV file. First, I need to determine if this is a how-to question or a bug. The similar past tickets include a P3 bug where exporting to Excel loses formatting, but the customer here is specifically asking about CSV, which isn't mentioned in those tickets. \n\nSince the user is asking for a method to download CSV, it's likely a how-to question. The FAQ might have the answer. I should search the FAQ for terms like \"download CSV\" or \"monthly report\". If the FAQ has a step-by-step guide, then the answer is there. If not, maybe it's a feature request or a bug. \n\nLooking at the similar tickets, PT-025 mentions CSV is fine, so maybe the process is already documented. But the customer is asking how, so maybe the FAQ doesn't cover it. If the FAQ doesn't answer, I might need to request more info or route to the right team. However, since the user is asking for a procedure, the support team should handle it. \n\nWait, the priority policy says how_to goes to support. So if the FAQ doesn't answer, the next action is to route to support. But first, check the FAQ. Let me call search_faq with the query \"download CSV\" or \"monthly report CSV\".\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 1,
+      "tool": "search_faq",
+      "input": {
+        "query": "download monthly report CSV"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "tool": "search_faq",
+      "is_error": false,
+      "output": {
+        "query": "download monthly report CSV",
+        "results": [
+          {
+            "faq_id": "F-03",
+            "score": 0.75,
+            "match": true,
+            "question": "How do I export my data to CSV?",
+            "answer": "Open Reports, choose the report, then Export > CSV. Exports over 100k rows are emailed as a download link within 15 minutes."
+          },
+          {
+            "faq_id": "F-02",
+            "score": 0.25,
+            "match": false,
+            "question": "Where can I download my invoices?",
+            "answer": "Account owners and billing admins can download invoices as PDF from Billing > Invoices. Invoices for the last 24 months are available."
+          }
+        ],
+        "summary": "1 matching entries"
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 2,
+      "text": "Okay, let's see. The customer is asking how to download the monthly usage report as a CSV file. I used the search_faq function with the query \"download monthly report CSV\" and got two results. The first one (F-03) is a match and provides a clear answer: export via the Reports section, choose the report, then Export > CSV. The answer also mentions that large exports are emailed as a download link. The second result (F-02) is about invoices, which isn't relevant here.\n\nSince there's a matching FAQ entry (F-03), the answer is in the documentation. The customer's question is a how-to, so the next action should be to provide the FAQ answer. The team for how_to is support, but since the FAQ answers it, the action is faq_answer. The note should mention the FAQ ID and the answer, confirming the steps. No need for a task or escalation. The priority is P4 since it's a how-to question. The confidence is high because the FAQ directly answers it.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 2,
+      "tool": "submit_next_action_note",
+      "input": {
+        "confidence_reason": "Direct match in FAQ answers the how-to question about CSV exports.",
+        "ticket_id": "E-004",
+        "category": "how_to",
+        "team": "support",
+        "draft_reply": "To download your monthly usage report as CSV: 1) Go to Reports, 2) Select the report, 3) Click Export > CSV. Large exports (over 100k rows) will be emailed as a download link within 15 minutes. FAQ F-03 explains this process.",
+        "note": "Ticket E-004 asks how to export monthly report as CSV. FAQ F-03 directly answers with steps and notes about large exports. Cited past ticket PT-025 shows CSV exports are functional. Routing to support (how_to) with P4 priority.",
+        "evidence_ids": [
+          "F-03",
+          "PT-025"
+        ],
+        "action": "faq_answer",
+        "priority": "P4",
+        "confidence": 0.95
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 2,
+      "tool": "submit_next_action_note",
+      "is_error": false,
+      "output": {
+        "status": "note_recorded",
+        "ticket_id": "E-004"
+      }
+    },
+    {
+      "type": "final_note",
+      "step": 2,
+      "note": {
+        "ticket_id": "E-004",
+        "action": "faq_answer",
+        "category": "how_to",
+        "priority": "P4",
+        "team": "support",
+        "confidence": 0.95,
+        "confidence_reason": "Direct match in FAQ answers the how-to question about CSV exports.",
+        "note": "Ticket E-004 asks how to export monthly report as CSV. FAQ F-03 directly answers with steps and notes about large exports. Cited past ticket PT-025 shows CSV exports are functional. Routing to support (how_to) with P4 priority.",
+        "draft_reply": "To download your monthly usage report as CSV: 1) Go to Reports, 2) Select the report, 3) Click Export > CSV. Large exports (over 100k rows) will be emailed as a download link within 15 minutes. FAQ F-03 explains this process.",
+        "evidence_ids": [
+          "F-03",
+          "PT-025"
+        ]
+      }
+    }
+  ]
+}

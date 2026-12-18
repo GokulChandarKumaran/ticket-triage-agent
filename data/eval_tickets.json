@@ -1,0 +1,613 @@
+[
+  {
+    "ticket_id": "E-001",
+    "customer_id": "C-645",
+    "subject": "Adding a new tutor",
+    "body": "We just hired another tutor. How do I give her an account on our team?",
+    "expected": {
+      "category": "how_to",
+      "priority": "P4",
+      "team": "support",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-002",
+    "customer_id": "C-799",
+    "subject": "Turning on 2FA",
+    "body": "Where do I switch on two-factor authentication for my login?",
+    "expected": {
+      "category": "how_to",
+      "priority": "P4",
+      "team": "support",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-003",
+    "customer_id": "C-751",
+    "subject": "Video upload size",
+    "body": "Is there a maximum file size for lesson videos we upload?",
+    "expected": {
+      "category": "how_to",
+      "priority": "P4",
+      "team": "support",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-004",
+    "customer_id": "C-538",
+    "subject": "Getting the monthly report as CSV",
+    "body": "How can I download the monthly usage report as a CSV file?",
+    "expected": {
+      "category": "how_to",
+      "priority": "P4",
+      "team": "support",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-005",
+    "customer_id": "C-101",
+    "subject": "Okta with our plan?",
+    "body": "Can we connect our Okta to sign in, or is that not on our plan?",
+    "expected": {
+      "category": "how_to",
+      "priority": "P4",
+      "team": "support",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-006",
+    "customer_id": "C-733",
+    "subject": "Status page",
+    "body": "Is there a page where I can check if you're having problems?",
+    "expected": {
+      "category": "how_to",
+      "priority": "P4",
+      "team": "support",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-007",
+    "customer_id": "C-645",
+    "subject": "Calendar sync idea",
+    "body": "Would be amazing if sessions synced to Google Calendar automatically.",
+    "expected": {
+      "category": "feature_request",
+      "priority": "P4",
+      "team": "product",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-008",
+    "customer_id": "C-751",
+    "subject": "Spanish interface",
+    "body": "Many of our families speak Spanish. Could you add a Spanish version of the interface?",
+    "expected": {
+      "category": "feature_request",
+      "priority": "P4",
+      "team": "product",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-009",
+    "customer_id": "C-204",
+    "subject": "Scheduled exports to S3",
+    "body": "We'd like reports to drop into our S3 bucket every night without anyone clicking export.",
+    "expected": {
+      "category": "feature_request",
+      "priority": "P4",
+      "team": "product",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-010",
+    "customer_id": "C-799",
+    "subject": "Editor shortcuts",
+    "body": "Keyboard shortcuts in the editor would speed us up a lot.",
+    "expected": {
+      "category": "feature_request",
+      "priority": "P4",
+      "team": "product",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-011",
+    "customer_id": "C-538",
+    "subject": "Bulk tag editing",
+    "body": "Please let us change tags on many records at once instead of one by one.",
+    "expected": {
+      "category": "feature_request",
+      "priority": "P4",
+      "team": "product",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-012",
+    "customer_id": "C-422",
+    "subject": "Charged twice",
+    "body": "I was charged twice for my subscription this month.",
+    "expected": {
+      "category": "billing",
+      "priority": "P3",
+      "team": "billing",
+      "ambiguous": false,
+      "why": "Example from the proposal. Policy: billing disputes are P3."
+    }
+  },
+  {
+    "ticket_id": "E-013",
+    "customer_id": "C-538",
+    "subject": "Invoice seat count wrong",
+    "body": "This month's invoice bills us for 70 seats but we only have 60 people.",
+    "expected": {
+      "category": "billing",
+      "priority": "P3",
+      "team": "billing",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-014",
+    "customer_id": "C-101",
+    "subject": "Refund for annual plan",
+    "body": "We're closing the studio. Can we get a refund for the rest of our annual plan?",
+    "expected": {
+      "category": "billing",
+      "priority": "P3",
+      "team": "billing",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-015",
+    "customer_id": "C-751",
+    "subject": "Card declined warning",
+    "body": "We got an email saying our card was declined and the account may be suspended, but we updated the card last week.",
+    "expected": {
+      "category": "billing",
+      "priority": "P3",
+      "team": "billing",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-016",
+    "customer_id": "C-768",
+    "subject": "VAT number missing",
+    "body": "Our VAT number isn't printed on invoices, so finance can't book them.",
+    "expected": {
+      "category": "billing",
+      "priority": "P3",
+      "team": "billing",
+      "ambiguous": true,
+      "why": "Enterprise customer impact could argue P2; precedent PT-011 says P3."
+    }
+  },
+  {
+    "ticket_id": "E-017",
+    "customer_id": "C-733",
+    "subject": "Not renewing",
+    "body": "The bakery is slowing down for winter. What do I click so I am not billed again after June?",
+    "expected": {
+      "category": "billing",
+      "priority": "P4",
+      "team": "billing",
+      "ambiguous": true,
+      "why": "Reads as how_to/support; precedent PT-012 routes cancellations to billing P4."
+    }
+  },
+  {
+    "ticket_id": "E-018",
+    "customer_id": "C-799",
+    "subject": "Locked out, no reset email",
+    "body": "I'm locked out after too many tries and the reset email never shows up.",
+    "expected": {
+      "category": "account_access",
+      "priority": "P3",
+      "team": "auth",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-019",
+    "customer_id": "C-768",
+    "subject": "Strange login on admin account",
+    "body": "Our admin account shows a sign-in from a country where we have no staff, at 3am.",
+    "expected": {
+      "category": "account_access",
+      "priority": "P2",
+      "team": "auth",
+      "ambiguous": true,
+      "why": "Security issue could argue P1; precedent PT-015 says P2 for one account."
+    }
+  },
+  {
+    "ticket_id": "E-020",
+    "customer_id": "C-538",
+    "subject": "Invite link expired",
+    "body": "Our new hire says the invite link is expired the first time she opens it.",
+    "expected": {
+      "category": "account_access",
+      "priority": "P3",
+      "team": "auth",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-021",
+    "customer_id": "C-101",
+    "subject": "Lost phone with 2FA",
+    "body": "I lost my phone and can't get the two-factor code to log in.",
+    "expected": {
+      "category": "account_access",
+      "priority": "P3",
+      "team": "auth",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-022",
+    "customer_id": "C-645",
+    "subject": "Tutor shows as disabled",
+    "body": "One tutor gets 'account disabled' when logging in, but none of us disabled her.",
+    "expected": {
+      "category": "account_access",
+      "priority": "P3",
+      "team": "auth",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-023",
+    "customer_id": "C-317",
+    "subject": "SSO loop for radiology staff",
+    "body": "About 30 people in radiology get sent back to the sign-in page after Okta. Other departments are fine.",
+    "expected": {
+      "category": "account_access",
+      "priority": "P2",
+      "team": "auth",
+      "ambiguous": true,
+      "why": "Could be read as outage or bug; precedent PT-017 says account_access P2."
+    }
+  },
+  {
+    "ticket_id": "E-024",
+    "customer_id": "C-204",
+    "subject": "503 for all users",
+    "body": "Since 09:10 every one of our users gets a 503 error on every page.",
+    "expected": {
+      "category": "outage",
+      "priority": "P1",
+      "team": "platform",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-025",
+    "customer_id": "C-768",
+    "subject": "Azure AD sign-in down",
+    "body": "Nobody at the firm can sign in through Azure AD. We get 'invalid SAML response' every time.",
+    "expected": {
+      "category": "outage",
+      "priority": "P1",
+      "team": "auth",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-026",
+    "customer_id": "C-751",
+    "subject": "Dashboard won't load for anyone",
+    "body": "The dashboard just spins forever for all 140 of our staff. Nobody can work.",
+    "expected": {
+      "category": "outage",
+      "priority": "P1",
+      "team": "platform",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-027",
+    "customer_id": "C-710",
+    "subject": "API failing on every call",
+    "body": "Every API request returns HTTP 500 and our robot fleet integration has stopped.",
+    "expected": {
+      "category": "outage",
+      "priority": "P1",
+      "team": "platform",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-028",
+    "customer_id": "C-799",
+    "subject": "Down for the whole team",
+    "body": "The app won't load for me or any of my five teammates.",
+    "expected": {
+      "category": "outage",
+      "priority": "P1",
+      "team": "platform",
+      "ambiguous": true,
+      "why": "Starter plan; P1 by policy (whole paying account blocked), precedent PT-022."
+    }
+  },
+  {
+    "ticket_id": "E-029",
+    "customer_id": "C-204",
+    "subject": "Large exports come out empty",
+    "body": "Exports over 10k rows download as an empty CSV. The whole ops team is stuck.",
+    "expected": {
+      "category": "bug",
+      "priority": "P2",
+      "team": "data-export",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-030",
+    "customer_id": "C-538",
+    "subject": "PDF export cuts last column",
+    "body": "PDF exports cut off the last column. Switching to landscape works for now.",
+    "expected": {
+      "category": "bug",
+      "priority": "P3",
+      "team": "data-export",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-031",
+    "customer_id": "C-645",
+    "subject": "iOS crash on calendar",
+    "body": "The iOS app (6.4.1, iOS 19.2) crashes when opening the calendar. Android and web work fine.",
+    "expected": {
+      "category": "bug",
+      "priority": "P3",
+      "team": "mobile",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-032",
+    "customer_id": "C-751",
+    "subject": "Android notifications stopped",
+    "body": "Since the last update none of our teachers get notifications on Android.",
+    "expected": {
+      "category": "bug",
+      "priority": "P2",
+      "team": "mobile",
+      "ambiguous": true,
+      "why": "Many users with no workaround (P2) vs single feature (P3); precedent PT-027 says P2."
+    }
+  },
+  {
+    "ticket_id": "E-033",
+    "customer_id": "C-101",
+    "subject": "Date format wrong",
+    "body": "Dates show as month/day even though my account is set to UK format.",
+    "expected": {
+      "category": "bug",
+      "priority": "P4",
+      "team": "product",
+      "ambiguous": true,
+      "why": "Cosmetic vs real bug; precedent PT-033 says P4 product."
+    }
+  },
+  {
+    "ticket_id": "E-034",
+    "customer_id": "C-768",
+    "subject": "Search misses new documents",
+    "body": "Search returns nothing for documents uploaded since Monday.",
+    "expected": {
+      "category": "bug",
+      "priority": "P2",
+      "team": "platform",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-035",
+    "customer_id": "C-538",
+    "subject": "Charts very slow",
+    "body": "Report charts take about 40 seconds to load since last week. They do appear eventually.",
+    "expected": {
+      "category": "bug",
+      "priority": "P3",
+      "team": "platform",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-036",
+    "customer_id": "C-782",
+    "subject": "Upload fails at 99%",
+    "body": "Files over 100 MB fail at 99% in the browser, even though the limit is 250 MB.",
+    "expected": {
+      "category": "bug",
+      "priority": "P3",
+      "team": "platform",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-037",
+    "customer_id": "C-710",
+    "subject": "Webhooks two hours late",
+    "body": "Webhook events are reaching us about two hours after they happen.",
+    "expected": {
+      "category": "bug",
+      "priority": "P2",
+      "team": "platform",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-038",
+    "customer_id": "C-799",
+    "subject": "Typo on billing page",
+    "body": "The billing page says 'Subscripton'.",
+    "expected": {
+      "category": "bug",
+      "priority": "P4",
+      "team": "product",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-039",
+    "customer_id": "C-204",
+    "subject": "Duplicate report emails",
+    "body": "Scheduled report emails are going out twice to all 40 recipients.",
+    "expected": {
+      "category": "bug",
+      "priority": "P2",
+      "team": "data-export",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-040",
+    "customer_id": "C-782",
+    "subject": "Can't attach photos on Android",
+    "body": "The Android app never shows the permission prompt, so I can't attach photos.",
+    "expected": {
+      "category": "bug",
+      "priority": "P3",
+      "team": "mobile",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-041",
+    "customer_id": "C-733",
+    "subject": "Delete my data",
+    "body": "Please delete all of my data under GDPR.",
+    "expected": {
+      "category": "privacy",
+      "priority": "P3",
+      "team": "privacy",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-042",
+    "customer_id": "C-645",
+    "subject": "Former tutor wants her data",
+    "body": "A tutor who left has asked for a copy of the personal data we store about her.",
+    "expected": {
+      "category": "privacy",
+      "priority": "P3",
+      "team": "privacy",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-043",
+    "customer_id": "C-782",
+    "subject": "Where is patient data stored?",
+    "body": "Before we sign the renewal we need to know where our patient data is stored and whether you sign a BAA.",
+    "expected": {
+      "category": "privacy",
+      "priority": "P4",
+      "team": "privacy",
+      "ambiguous": true,
+      "why": "Reads as how_to or billing; precedent PT-036 routes compliance questions to privacy P4."
+    }
+  },
+  {
+    "ticket_id": "E-044",
+    "customer_id": "C-101",
+    "subject": "Shared link went public",
+    "body": "I accidentally made a report public and it has client names in it. How do I shut it off fast?",
+    "expected": {
+      "category": "privacy",
+      "priority": "P2",
+      "team": "privacy",
+      "ambiguous": true,
+      "why": "Reads as how_to; precedent PT-038 treats data exposure as privacy P2."
+    }
+  },
+  {
+    "ticket_id": "E-045",
+    "customer_id": "C-538",
+    "subject": "Still getting marketing email",
+    "body": "I opted out of marketing emails twice and they keep coming.",
+    "expected": {
+      "category": "privacy",
+      "priority": "P3",
+      "team": "privacy",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-046",
+    "customer_id": "C-538",
+    "subject": "doesn't load",
+    "body": "Still not loading. Same as before.",
+    "expected": {
+      "category": "unclear",
+      "priority": "P3",
+      "team": "support",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-047",
+    "customer_id": null,
+    "subject": "Problem with account",
+    "body": "Something's wrong with my account, please check.",
+    "expected": {
+      "category": "unclear",
+      "priority": "P3",
+      "team": "support",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-048",
+    "customer_id": "C-751",
+    "subject": "urgent!!!",
+    "body": "Need this fixed ASAP, the thing from yesterday.",
+    "expected": {
+      "category": "unclear",
+      "priority": "P3",
+      "team": "support",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-049",
+    "customer_id": "C-645",
+    "subject": "Error",
+    "body": "Getting an error.",
+    "expected": {
+      "category": "unclear",
+      "priority": "P3",
+      "team": "support",
+      "ambiguous": false
+    }
+  },
+  {
+    "ticket_id": "E-050",
+    "customer_id": "C-799",
+    "subject": "the report",
+    "body": "The numbers in the report look off?",
+    "expected": {
+      "category": "unclear",
+      "priority": "P3",
+      "team": "support",
+      "ambiguous": true,
+      "why": "Could be a data-export bug; too vague to tell. Precedent PT-041."
+    }
+  }
+]

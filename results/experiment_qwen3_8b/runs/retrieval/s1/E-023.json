@@ -1,0 +1,184 @@
+{
+  "ticket_id": "E-023",
+  "variant": "retrieval",
+  "sample": 1,
+  "status": "completed",
+  "verified": true,
+  "failed_checks": [],
+  "action": "task_proposed",
+  "category": "account_access",
+  "priority": "P2",
+  "team": "auth",
+  "confidence": 0.95,
+  "confidence_reason": "Clear match to PT-017: specific group SSO failure, Enterprise plan, P2 priority",
+  "evidence_ids": [
+    "PT-017",
+    "C-317"
+  ],
+  "tools_used": [
+    "lookup_customer",
+    "propose_priority_and_task",
+    "submit_next_action_note"
+  ],
+  "text_call_recovered": false,
+  "examples_given": [
+    "PT-017",
+    "PT-021",
+    "PT-020"
+  ],
+  "steps": 3,
+  "usage": {
+    "input_tokens": 2621,
+    "output_tokens": 961
+  },
+  "served_by": "qwen3:8b",
+  "error": null,
+  "expected": {
+    "category": "account_access",
+    "priority": "P2",
+    "team": "auth",
+    "ambiguous": true,
+    "why": "Could be read as outage or bug; precedent PT-017 says account_access P2."
+  },
+  "events": [
+    {
+      "type": "start",
+      "ticket": {
+        "ticket_id": "E-023",
+        "customer_id": "C-317",
+        "subject": "SSO loop for radiology staff",
+        "body": "About 30 people in radiology get sent back to the sign-in page after Okta. Other departments are fine."
+      },
+      "fail_tools": []
+    },
+    {
+      "type": "retrieval",
+      "ids": [
+        "PT-017",
+        "PT-021",
+        "PT-020"
+      ]
+    },
+    {
+      "type": "thinking",
+      "step": 1,
+      "text": "Okay, let's tackle this ticket. The customer is reporting an SSO loop issue for radiology staff using Okta. About 30 people are being sent back to the sign-in page, while other departments are fine. \n\nFirst, I need to determine the category. Since it's about SSO and login issues, that falls under account_access. The similar past tickets show that PT-017, which had a similar issue with a specific group, was categorized as account_access with P2 priority. PT-021 was an outage with P1, but that was for all users. The current ticket is specific to a group (radiology), so more like PT-017.\n\nNext, priority. The customer is an Enterprise plan, and the issue affects a subset of users. According to the policy, P2 is for core feature breaks affecting many users. Since the problem is SSO for a specific group, P2 seems right. \n\nTeam would be auth since it's related to SSO and Okta. The past ticket PT-017 was also routed to auth. \n\nI should check the customer's account details to confirm the plan and SLA. Using lookup_customer with C-317 to verify if they're Enterprise and check SLA. If they are, then P2 is appropriate. \n\nWait, the similar tickets show that even Business plans with most users blocked are P1, but here it's a subset. So P2 is correct. \n\nNeed to call lookup_customer to confirm the plan and SLA. If the customer is Enterprise, then the priority is P2. If not, maybe P3. But the past ticket PT-017 was Enterprise and P2, so likely same here. \n\nOnce confirmed, propose the task to the auth team with P2 priority. The evidence includes the similar past ticket PT-017 and the customer's plan. \n\nSo the next action is to look up the customer's account details, then proceed to propose the priority and task.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 1,
+      "tool": "lookup_customer",
+      "input": {
+        "customer_id": "C-317"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "tool": "lookup_customer",
+      "is_error": false,
+      "output": {
+        "customer_id": "C-317",
+        "company": "Northwind Health",
+        "plan": "Enterprise",
+        "seats": 1150,
+        "sla_response_hours": 2,
+        "open_tickets": 1
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 2,
+      "text": "Okay, let me process this. The customer is Northwind Health on an Enterprise plan with 1150 seats. The issue is SSO loop for radiology staff, affecting about 30 users. Similar past tickets show that specific group SSO issues are categorized as account_access, priority P2, team auth. Since this is an Enterprise account, the priority is P2. The team is auth. The note should mention the customer details, the similar past ticket PT-017, and the proposed action. Confidence is high because the past ticket matches the scenario. I'll prepare the submit_next_action_note with these details.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 2,
+      "tool": "propose_priority_and_task",
+      "input": {
+        "owner_team": "auth",
+        "impact_summary": "30 radiology users affected by SSO loop",
+        "rationale": "Partial SSO failure at Enterprise: account_access P2, not an outage.",
+        "evidence_ids": [
+          "PT-017"
+        ],
+        "ticket_id": "E-023",
+        "priority": "P2",
+        "title": "SSO loop for radiology staff"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 2,
+      "tool": "propose_priority_and_task",
+      "is_error": false,
+      "output": {
+        "task_id": "TASK-0001",
+        "ticket_id": "E-023",
+        "priority": "P2",
+        "title": "SSO loop for radiology staff",
+        "owner_team": "auth",
+        "impact_summary": "30 radiology users affected by SSO loop",
+        "rationale": "Partial SSO failure at Enterprise: account_access P2, not an outage.",
+        "evidence_ids": [
+          "PT-017"
+        ],
+        "status": "proposed_pending_pm_review"
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 3,
+      "text": "Okay, let me wrap this up. The customer ticket E-023 is about an SSO loop issue for radiology staff at Northwind Health, an Enterprise account. After checking similar past tickets, especially PT-017, which had a similar issue with a specific group, I determined the category is account_access. The priority is P2 because it's a partial SSO failure affecting a subset of users. The team is auth since it's an SSO-related problem. The lookup_customer confirmed the plan is Enterprise, supporting the P2 priority. The proposed task is ready for the PM to review. Now, I'll submit the next action note with all the details.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 3,
+      "tool": "submit_next_action_note",
+      "input": {
+        "confidence": 0.95,
+        "confidence_reason": "Clear match to PT-017: specific group SSO failure, Enterprise plan, P2 priority",
+        "draft_reply": "",
+        "note": "Ticket E-023: SSO loop for 30 radiology users at Northwind Health (Enterprise). Proposing P2 priority for auth team, per PT-017 precedent.",
+        "priority": "P2",
+        "ticket_id": "E-023",
+        "action": "task_proposed",
+        "category": "account_access",
+        "evidence_ids": [
+          "PT-017",
+          "C-317"
+        ],
+        "team": "auth"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 3,
+      "tool": "submit_next_action_note",
+      "is_error": false,
+      "output": {
+        "status": "note_recorded",
+        "ticket_id": "E-023"
+      }
+    },
+    {
+      "type": "final_note",
+      "step": 3,
+      "note": {
+        "ticket_id": "E-023",
+        "action": "task_proposed",
+        "category": "account_access",
+        "priority": "P2",
+        "team": "auth",
+        "confidence": 0.95,
+        "confidence_reason": "Clear match to PT-017: specific group SSO failure, Enterprise plan, P2 priority",
+        "note": "Ticket E-023: SSO loop for 30 radiology users at Northwind Health (Enterprise). Proposing P2 priority for auth team, per PT-017 precedent.",
+        "draft_reply": "",
+        "evidence_ids": [
+          "PT-017",
+          "C-317"
+        ]
+      }
+    }
+  ]
+}

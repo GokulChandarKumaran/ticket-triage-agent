@@ -1,0 +1,144 @@
+{
+  "ticket_id": "E-003",
+  "variant": "retrieval",
+  "sample": 1,
+  "status": "completed",
+  "verified": true,
+  "failed_checks": [],
+  "action": "faq_answer",
+  "category": "how_to",
+  "priority": "P4",
+  "team": "support",
+  "confidence": 1,
+  "confidence_reason": "FAQ directly answers the question about file size limits.",
+  "evidence_ids": [
+    "F-07"
+  ],
+  "tools_used": [
+    "search_faq",
+    "submit_next_action_note"
+  ],
+  "text_call_recovered": false,
+  "examples_given": [
+    "PT-002",
+    "PT-018",
+    "PT-010"
+  ],
+  "steps": 2,
+  "usage": {
+    "input_tokens": 1080,
+    "output_tokens": 582
+  },
+  "served_by": "qwen3:8b",
+  "error": null,
+  "expected": {
+    "category": "how_to",
+    "priority": "P4",
+    "team": "support",
+    "ambiguous": false
+  },
+  "events": [
+    {
+      "type": "start",
+      "ticket": {
+        "ticket_id": "E-003",
+        "customer_id": "C-751",
+        "subject": "Video upload size",
+        "body": "Is there a maximum file size for lesson videos we upload?"
+      },
+      "fail_tools": []
+    },
+    {
+      "type": "retrieval",
+      "ids": [
+        "PT-002",
+        "PT-018",
+        "PT-010"
+      ]
+    },
+    {
+      "type": "thinking",
+      "step": 1,
+      "text": "Okay, let's tackle this ticket. The customer is asking about the maximum file size for uploading lesson videos. First, I need to determine if this is a how-to question or a policy inquiry. Since it's about file size limits, which are likely covered in the FAQ, I should check the FAQ first.\n\nI'll call the search_faq function with the query \"video upload size\". If there's a matching entry, I can resolve it with an FAQ answer. If not, I might need to ask for more info or route it to the appropriate team. \n\nLooking at similar past tickets, none of them are directly related to file size limits. The past tickets dealt with access issues and billing, so they don't provide much precedent here. \n\nSince the customer's question is straightforward and likely has a documented answer, searching the FAQ is the right step. If the FAQ doesn't cover it, then I might need to request missing info or assign it to the support team. But given the subject, I think the FAQ is the best starting point here.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 1,
+      "tool": "search_faq",
+      "input": {
+        "query": "video upload size"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "tool": "search_faq",
+      "is_error": false,
+      "output": {
+        "query": "video upload size",
+        "results": [
+          {
+            "faq_id": "F-07",
+            "score": 0.67,
+            "match": true,
+            "question": "What is the maximum file upload size?",
+            "answer": "Single uploads are limited to 250 MB on all plans. Larger files should be split or uploaded through the desktop sync client."
+          }
+        ],
+        "summary": "1 matching entries"
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 2,
+      "text": "Okay, so the customer asked about the maximum file size for uploading lesson videos. I used the search_faq function to find the answer. The result came back with a match (F-07), which states that the limit is 250 MB. Since the FAQ directly answers the question, the next step is to provide this information to the customer.\n\nI need to check if there's any other info needed, but the ticket seems straightforward. The similar past tickets didn't relate to this, so no precedence there. The answer is clear, so the action should be to inform the customer via the FAQ answer. No need for further steps or task proposals. The priority is P4 since it's a how-to question, and the team is support. Confidence is high because the FAQ provides a direct answer.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 2,
+      "tool": "submit_next_action_note",
+      "input": {
+        "action": "faq_answer",
+        "category": "how_to",
+        "team": "support",
+        "note": "Customer asked about video upload size. FAQ F-07 answers it: 250 MB limit. No further action needed. Category: how_to, Priority: P4, Team: support. Confidence: 100%.",
+        "ticket_id": "E-003",
+        "priority": "P4",
+        "confidence": 1,
+        "confidence_reason": "FAQ directly answers the question about file size limits.",
+        "draft_reply": "The maximum file size for uploads is 250 MB. Larger files should be split or uploaded via the desktop sync client.",
+        "evidence_ids": [
+          "F-07"
+        ]
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 2,
+      "tool": "submit_next_action_note",
+      "is_error": false,
+      "output": {
+        "status": "note_recorded",
+        "ticket_id": "E-003"
+      }
+    },
+    {
+      "type": "final_note",
+      "step": 2,
+      "note": {
+        "ticket_id": "E-003",
+        "action": "faq_answer",
+        "category": "how_to",
+        "priority": "P4",
+        "team": "support",
+        "confidence": 1,
+        "confidence_reason": "FAQ directly answers the question about file size limits.",
+        "note": "Customer asked about video upload size. FAQ F-07 answers it: 250 MB limit. No further action needed. Category: how_to, Priority: P4, Team: support. Confidence: 100%.",
+        "draft_reply": "The maximum file size for uploads is 250 MB. Larger files should be split or uploaded via the desktop sync client.",
+        "evidence_ids": [
+          "F-07"
+        ]
+      }
+    }
+  ]
+}

@@ -84,7 +84,20 @@ def test_simulated_tool_outage(tickets, out_dir):
 def test_note_cannot_claim_unbacked_action(tickets, out_dir):
     ctx = ctx_for(tickets["T-1003"], out_dir)
     res, err = execute_tool(ctx, "submit_next_action_note", {
-        "ticket_id": "T-1003", "action": "needs_info", "priority": "none",
+        "ticket_id": "T-1003", "action": "needs_info", "category": "unclear", "priority": "P3", "team": "support", "confidence": 0.9, "confidence_reason": "clear case",
         "note": "Asked customer for details.", "draft_reply": "", "evidence_ids": []})
     assert err and "no clarifying-question draft" in res
     assert ctx.final_note is None
+
+
+def test_values_outside_the_allowed_lists_are_rejected(tickets, out_dir):
+    """A local model once labelled a ticket 'security', which is not a category."""
+    ctx = ctx_for(tickets["T-1006"], out_dir)
+    res, err = execute_tool(ctx, "submit_next_action_note", {
+        "ticket_id": "T-1006", "action": "escalate_human", "category": "security", "priority": "P1",
+        "team": "billing", "confidence": 0.9, "confidence_reason": "x", "note": "x", "draft_reply": "",
+        "evidence_ids": []})
+    assert err and "category ['security'] not allowed" in res and ctx.final_note is None
+    res, err = execute_tool(ctx, "request_missing_info", {
+        "ticket_id": "T-1006", "missing_fields": ["plan"], "question": "Which plan?"})
+    assert err and "missing_fields ['plan'] not allowed" in res

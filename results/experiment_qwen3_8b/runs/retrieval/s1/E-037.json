@@ -1,0 +1,185 @@
+{
+  "ticket_id": "E-037",
+  "variant": "retrieval",
+  "sample": 1,
+  "status": "completed",
+  "verified": true,
+  "failed_checks": [],
+  "action": "task_proposed",
+  "category": "bug",
+  "priority": "P2",
+  "team": "platform",
+  "confidence": 0.95,
+  "confidence_reason": "Matches PT-031 pattern with Enterprise SLA requirements",
+  "evidence_ids": [
+    "PT-031",
+    "C-710"
+  ],
+  "tools_used": [
+    "lookup_customer",
+    "propose_priority_and_task",
+    "submit_next_action_note"
+  ],
+  "text_call_recovered": false,
+  "examples_given": [
+    "PT-031",
+    "PT-005",
+    "PT-013"
+  ],
+  "steps": 3,
+  "usage": {
+    "input_tokens": 2259,
+    "output_tokens": 881
+  },
+  "served_by": "qwen3:8b",
+  "error": null,
+  "expected": {
+    "category": "bug",
+    "priority": "P2",
+    "team": "platform",
+    "ambiguous": false
+  },
+  "events": [
+    {
+      "type": "start",
+      "ticket": {
+        "ticket_id": "E-037",
+        "customer_id": "C-710",
+        "subject": "Webhooks two hours late",
+        "body": "Webhook events are reaching us about two hours after they happen."
+      },
+      "fail_tools": []
+    },
+    {
+      "type": "retrieval",
+      "ids": [
+        "PT-031",
+        "PT-005",
+        "PT-013"
+      ]
+    },
+    {
+      "type": "thinking",
+      "step": 1,
+      "text": "Okay, let's tackle this ticket. The customer is saying that webhooks are arriving two hours late. First, I need to determine if this is a bug, an outage, or something else. The similar past tickets show that PT-031, which had a similar issue with webhooks being late, was categorized as a bug with priority P2 and assigned to the platform team. That's a good indicator here.\n\nNext, I should check if the customer's account is an Enterprise plan because the past ticket PT-031 was Enterprise, and the priority was P2. The current ticket's customer ID is C-710, but I don't have the plan info yet. I need to look up the customer's account details using lookup_customer. If they're on an Enterprise plan, it reinforces the P2 priority. \n\nAlso, since the issue is about webhooks, which are part of the platform's functionality, the team is likely platform. The problem seems to affect the customer's integration, so without knowing the plan, I can't set P1, but P2 makes sense if it's a core feature issue. \n\nI should call lookup_customer for C-710 to check their plan and SLA. If they're Enterprise, it supports P2. If not, maybe P3. But given the similar past ticket, I'll proceed with P2 and platform team. The evidence includes the past ticket PT-031 and the customer's ID. The note should mention the similarity to PT-031, the lookup result, and the proposed priority and team.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 1,
+      "tool": "lookup_customer",
+      "input": {
+        "customer_id": "C-710"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "tool": "lookup_customer",
+      "is_error": false,
+      "output": {
+        "customer_id": "C-710",
+        "company": "Kestrel Robotics",
+        "plan": "Enterprise",
+        "seats": 600,
+        "sla_response_hours": 2,
+        "open_tickets": 1
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 2,
+      "text": "Okay, let me process this. The customer C-710 is on an Enterprise plan with a 2-hour SLA. The issue is delayed webhooks, which aligns with the past ticket PT-031 (Enterprise, P2, platform team). Since the problem affects their integration and the SLA is 2 hours, the priority is P2. The team should be platform as webhooks are part of their service. I need to propose this with the evidence from PT-031 and the customer lookup.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 2,
+      "tool": "propose_priority_and_task",
+      "input": {
+        "owner_team": "platform",
+        "impact_summary": "Enterprise customer experiencing 2-hour delay in webhook delivery affecting integration",
+        "rationale": "Matches PT-031 pattern of platform-level webhook latency with Enterprise SLA requirements",
+        "evidence_ids": [
+          "PT-031",
+          "C-710"
+        ],
+        "ticket_id": "E-037",
+        "priority": "P2",
+        "title": "Delayed webhooks for C-710"
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 2,
+      "tool": "propose_priority_and_task",
+      "is_error": false,
+      "output": {
+        "task_id": "TASK-0001",
+        "ticket_id": "E-037",
+        "priority": "P2",
+        "title": "Delayed webhooks for C-710",
+        "owner_team": "platform",
+        "impact_summary": "Enterprise customer experiencing 2-hour delay in webhook delivery affecting integration",
+        "rationale": "Matches PT-031 pattern of platform-level webhook latency with Enterprise SLA requirements",
+        "evidence_ids": [
+          "PT-031",
+          "C-710"
+        ],
+        "status": "proposed_pending_pm_review"
+      }
+    },
+    {
+      "type": "thinking",
+      "step": 3,
+      "text": "Okay, let me wrap this up. The customer C-710 is on an Enterprise plan with a 2-hour SLA. Their issue about delayed webhooks matches the past ticket PT-031, which was categorized as a P2 bug under the platform team. Since the problem affects their integration and they have an Enterprise SLA, P2 is appropriate. I've proposed the task with the platform team owning it. Now, I need to submit the next action note to the PM with all the details and evidence.\n\nThe note should mention the ticket subject, the customer's plan, the similar past ticket, and the proposed priority and team. The confidence is high because the past ticket and customer details align perfectly with the priority policy. No need for more tools here since the lookup and proposal are done. Just finalize the note.\n"
+    },
+    {
+      "type": "tool_call",
+      "step": 3,
+      "tool": "submit_next_action_note",
+      "input": {
+        "evidence_ids": [
+          "PT-031",
+          "C-710"
+        ],
+        "action": "task_proposed",
+        "category": "bug",
+        "priority": "P2",
+        "draft_reply": "",
+        "ticket_id": "E-037",
+        "team": "platform",
+        "confidence": 0.95,
+        "confidence_reason": "Matches PT-031 pattern with Enterprise SLA requirements",
+        "note": "Ticket E-037: Webhook delays for C-710 (Enterprise). Similar to PT-031 (platform bug, P2). Proposed P2 for platform team due to SLA impact."
+      }
+    },
+    {
+      "type": "tool_result",
+      "step": 3,
+      "tool": "submit_next_action_note",
+      "is_error": false,
+      "output": {
+        "status": "note_recorded",
+        "ticket_id": "E-037"
+      }
+    },
+    {
+      "type": "final_note",
+      "step": 3,
+      "note": {
+        "ticket_id": "E-037",
+        "action": "task_proposed",
+        "category": "bug",
+        "priority": "P2",
+        "team": "platform",
+        "confidence": 0.95,
+        "confidence_reason": "Matches PT-031 pattern with Enterprise SLA requirements",
+        "note": "Ticket E-037: Webhook delays for C-710 (Enterprise). Similar to PT-031 (platform bug, P2). Proposed P2 for platform team due to SLA impact.",
+        "draft_reply": "",
+        "evidence_ids": [
+          "PT-031",
+          "C-710"
+        ]
+      }
+    }
+  ]
+}
